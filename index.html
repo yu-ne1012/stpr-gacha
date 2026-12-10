@@ -3167,64 +3167,108 @@
 
     async function fetchMasterBundleFromCsv() {
       try {
-        const [songsRes, colorsRes] = await Promise.all([
-          fetch(SHEET_CSV_URLS[0] + '&t=' + Date.now()),
-          fetch(SHEET_CSV_URLS[1] + '&t=' + Date.now())
-        ]);
-        if (!songsRes.ok || !colorsRes.ok) {
-          throw new Error('スプレッドシートCSVの取得に失敗しました');
+        const responses = await Promise.all(
+          SHEET_CSV_URLS.map(function(u) { return fetch(u + '&t=' + Date.now()); })
+        );
+        for (let i = 0; i < responses.length; i++) {
+          if (!responses[i].ok) throw new Error('CSV取得失敗: HTTP ' + responses[i].status);
         }
-        const [songsCsv, colorsCsv] = await Promise.all([
-          songsRes.text(),
-          colorsRes.text()
-        ]);
+        const csvTexts = await Promise.all(responses.map(function(r) { return r.text(); }));
+        const parsedTables = csvTexts.map(parseCsvRows);
 
-        const songRows = parseCsvRows(songsCsv);
-        const colorRows = parseCsvRows(colorsCsv);
+        let songRows = null;
+        let colorRows = null;
+
+        /* ヘッダー行または行数から曲シートとカラーシートを自動判別 */
+        parsedTables.forEach(function(rows) {
+          if (!rows || rows.length < 2) return;
+          const headStr = rows[0].join(',').toLowerCase();
+          if (headStr.indexOf('video') !== -1 || headStr.indexOf('タイトル') !== -1 || rows.length > 100) {
+            songRows = rows;
+          } else {
+            colorRows = rows;
+          }
+        });
+
+        if (!songRows) songRows = parsedTables[0];
+        if (!colorRows && parsedTables.length > 1) colorRows = parsedTables[1];
 
         const groupColors = {};
         const artistColors = {};
         const groupMembers = {};
 
-        for (let i = 1; i < colorRows.length; i++) {
-          const r = colorRows[i];
-          if (!r || r.length < 3) continue;
-          const kind = String(r[0] || '').trim();
-          const name = String(r[1] || '').trim();
-          const hex = String(r[2] || '').trim();
-          const grp = String(r[3] || '').trim();
-          if (!name || !hex) continue;
-          if (kind === 'グループ') {
-            groupColors[name] = hex;
-          } else if (kind === '個人') {
-            artistColors[name] = hex;
-            if (grp) {
-              if (!groupMembers[grp]) groupMembers[grp] = [];
-              if (groupMembers[grp].indexOf(hex) === -1) groupMembers[grp].push(hex);
+        if (colorRows) {
+          for (let i = 1; i < colorRows.length; i++) {
+            const r = colorRows[i];
+            if (!r || r.length < 3) continue;
+            const kind = String(r[0] || '').trim();
+            const name = String(r[1] || '').trim();
+            const hex = String(r[2] || '').trim();
+            const grp = String(r[3] || '').trim();
+            if (!name || !hex) continue;
+            if (kind === 'グループ') {
+              groupColors[name] = hex;
+            } else if (kind === '個人') {
+              artistColors[name] = hex;
+              if (grp) {
+                if (!groupMembers[grp]) groupMembers[grp] = [];
+                if (groupMembers[grp].indexOf(hex) === -1) groupMembers[grp].push(hex);
+              }
             }
           }
         }
 
+        /* 曲シートのヘッダー位置を自動検出 */
+        const h = songRows[0].map(function(col) { return String(col || '').trim().toLowerCase(); });
+        const idxDate = h.findIndex(function(c) { return c.indexOf('投稿') !== -1 || c.indexOf('date') !== -1 || c.indexOf('posted') !== -1; });
+        const idxGroup = h.findIndex(function(c) { return c.indexOf('グループ') !== -1 || c === 'group'; });
+        const idxArtist = h.findIndex(function(c) { return c.indexOf('個人') !== -1 || c.indexOf('アーティスト') !== -1 || c.indexOf('クリエイター') !== -1 || c === 'artist'; });
+        const idxType = h.findIndex(function(c) { return c.indexOf('名義') !== -1 || c.indexOf('種別') !== -1 || c === 'type'; });
+        const idxTitle = h.findIndex(function(c) { return c.indexOf('曲名') !== -1 || c.indexOf('タイトル') !== -1 || c === 'title'; });
+        const idxCat = h.findIndex(function(c) { return c.indexOf('ジャンル') !== -1 || c.indexOf('カテゴリ') !== -1 || c.indexOf('区分') !== -1 || c === 'category'; });
+        const idxVid = h.findIndex(function(c) { return c.indexOf('video') !== -1 || c === 'id'; });
+        const idxActive = h.findIndex(function(c) { return c.indexOf('有効') !== -1 || c.indexOf('表示') !== -1 || c.indexOf('active') !== -1 || c.indexOf('対象') !== -1; });
+
+        const cDate = idxDate !== -1 ? idxDate : 0;
+        const cGroup = idxGroup !== -1 ? idxGroup : 1;
+        const cArtist = idxArtist !== -1 ? idxArtist : 2;
+        const cType = idxType !== -1 ? idxType : 3;
+        const cTitle = idxTitle !== -1 ? idxTitle : 4;
+        const cCat = idxCat !== -1 ? idxCat : 6;
+        const cVid = idxVid !== -1 ? idxVid : 7;
+        const cActive = idxActive !== -1 ? idxActive : 9;
+
         const songs = [];
         for (let i = 1; i < songRows.length; i++) {
           const r = songRows[i];
-          if (!r || r.length < 10) continue;
-          const isActive = String(r[9] || '').trim().toUpperCase();
-          if (isActive !== 'TRUE') continue;
+          if (!r || r.length <= Math.max(cTitle, cVid)) continue;
 
-          const videoId = String(r[7] || '').trim();
-          const title = String(r[4] || '').trim();
+          if (r.length > cActive && String(r[cActive] || '').trim() !== '') {
+            const flag = String(r[cActive] || '').trim().toUpperCase();
+            if (flag === 'FALSE' || flag === '0' || flag === '×') continue;
+          }
+
+          let videoId = String(r[cVid] || '').trim();
+          const title = String(r[cTitle] || '').trim();
           if (!videoId || !title) continue;
 
+          /* URLが直接入っていた場合は11桁のIDを抽出 */
+          const ytMatch = videoId.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([0-9A-Za-z_-]{11})/);
+          if (ytMatch) videoId = ytMatch[1];
+
           songs.push({
-            d: String(r[0] || '').trim(),
-            g: String(r[1] || '').trim(),
-            a: String(r[2] || '').trim(),
-            t: String(r[3] || '').trim(),
+            d: String(r[cDate] || '').trim(),
+            g: String(r[cGroup] || '').trim(),
+            a: String(r[cArtist] || '').trim(),
+            t: String(r[cType] || '').trim(),
             n: title,
-            c: String(r[6] || '').trim(),
+            c: String(r[cCat] || '').trim(),
             v: videoId
           });
+        }
+
+        if (songs.length === 0) {
+          throw new Error('有効な楽曲が0件でした（ヘッダー: ' + songRows[0].join('/') + '）');
         }
 
         cachedBundle = {
