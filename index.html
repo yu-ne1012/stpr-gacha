@@ -2074,7 +2074,7 @@
       100% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) + 9deg)); }
     }
 
-    /* ステージ中央の輝きコア（幕が開くと奥に見える光源） */
+    /* ステージ中央の輝きコア */
     .stage-center-glow {
       position: absolute;
       top: 26%;
@@ -2228,7 +2228,7 @@
       opacity: 0;
     }
 
-    /* 上部のステージ幕飾り（バランス／アーチ） */
+    /* 上部のステージ幕飾り */
     .curtain-top-valance {
       position: absolute;
       top: 0;
@@ -3059,6 +3059,8 @@
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=1003&single=true&output=csv'
     ];
+
+    /* 報告・リクエスト受信用のGASウェブアプリURL */
     const GAS_REPORT_API_URL = 'https://script.google.com/macros/s/AKfycbxE0rx_0D6CzItKQrvlcvcawDCkmiFAsY-prA_r463Ocde0zMbJK0s2fWabKfbPLSd78Q/exec';
 
     const OLD_FAV_KEY = 'stpr_gacha_favorites_v1';
@@ -3070,7 +3072,7 @@
     const DRAW_COUNT_KEY = 'stpr_gacha_draw_count_v1';
     const PINNED_CREATORS_KEY = 'stpr_gacha_pinned_creators_v1';
     const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
-    const BUNDLE_CACHE_KEY = 'stpr_gacha_bundle_cache_v3';
+    const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v1';
 
     let cachedBundle = null;
     let arenaBuilt = false;
@@ -3111,192 +3113,259 @@
 
     window.addEventListener('load', function() {
       const localCached = loadJson(BUNDLE_CACHE_KEY, null);
-      if (localCached && localCached.songs && localCached.songs.length > 0) {
+      if (localCached && Array.isArray(localCached.songs) && localCached.songs.length > 0) {
         cachedBundle = localCached;
         renderAll();
         updateFilterPreviewCount();
       }
-      fetchMasterBundleFromCsv();
+
+      loadBundleFromGoogleSheetsCsv()
+        .then(function(bundle) {
+          cachedBundle = bundle;
+          saveJson(BUNDLE_CACHE_KEY, bundle);
+          renderAll();
+          updateFilterPreviewCount();
+        })
+        .catch(function(err) {
+          if (!cachedBundle) {
+            showError('楽曲データの読み込みに失敗しました: ' + err.message);
+          }
+        });
     });
 
+    /* GASウェブアプリへPOST送信する共通関数 */
+    async function postToGasApi(payload) {
+      const res = await fetch(GAS_REPORT_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status);
+      }
+      return await res.json();
+    }
+
+    /* CSVテキストパーサー（ダブルクォート・カンマ・改行対応） */
     function parseCsvRows(text) {
       const rows = [];
       let row = [];
-      let cur = '';
+      let cell = '';
       let inQuotes = false;
+
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
         const next = text[i + 1];
+
         if (inQuotes) {
           if (ch === '"' && next === '"') {
-            cur += '"';
+            cell += '"';
             i++;
           } else if (ch === '"') {
             inQuotes = false;
           } else {
-            cur += ch;
+            cell += ch;
           }
         } else {
           if (ch === '"') {
             inQuotes = true;
           } else if (ch === ',') {
-            row.push(cur);
-            cur = '';
+            row.push(cell);
+            cell = '';
           } else if (ch === '\r' && next === '\n') {
-            row.push(cur);
+            row.push(cell);
             rows.push(row);
             row = [];
-            cur = '';
+            cell = '';
             i++;
           } else if (ch === '\n' || ch === '\r') {
-            row.push(cur);
+            row.push(cell);
             rows.push(row);
             row = [];
-            cur = '';
+            cell = '';
           } else {
-            cur += ch;
+            cell += ch;
           }
         }
       }
-      if (cur.length > 0 || row.length > 0) {
-        row.push(cur);
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
         rows.push(row);
       }
       return rows;
     }
 
-    async function fetchMasterBundleFromCsv() {
-      try {
-        const responses = await Promise.all(
-          SHEET_CSV_URLS.map(function(u) { return fetch(u + '&t=' + Date.now()); })
-        );
-        for (let i = 0; i < responses.length; i++) {
-          if (!responses[i].ok) throw new Error('CSV取得失敗: HTTP ' + responses[i].status);
+    function getDefaultColorConfig() {
+      return {
+        group: {
+          'すとぷり': '#FF6B95',
+          '騎士X - Knight X -': '#3D424D',
+          'Knight A - 騎士A -': '#3D424D',
+          'AMPTAKxCOLORS': '#FFA01C',
+          'Meteorites': '#9B6BFF',
+          'すにすて': '#7CE0FF',
+          'とぅるりぷ': '#F23838',
+          'other': '#FFFFFF'
+        },
+        artist: {
+          'ころん': '#00B2FF',
+          'るぅと': '#FFE000',
+          'ジェル': '#FF6D00',
+          '莉犬': '#FF1736',
+          'しゆん': '#00C875',
+          'タケヤキ翔': '#F8FAFC',
+          'ばぁう': '#D90036',
+          'てるとくん': '#FF5CA8',
+          'あっきぃ': '#FED600',
+          'まぜ太': '#7850FF',
+          'ぷりっつ': '#65E600',
+          'ちぐさくん': '#00AADD',
+          'あっと': '#E60000',
+          'けちゃ': '#FE629F',
+          '心音': '#8A2BE2',
+          'ロゼ': '#FF002B',
+          'Lapis': '#1CC5FF',
+          'メルト・ダ・テンシ': '#F8FAFC',
+          'みかさくん': '#FF3B9A',
+          '明雷らいと': '#FFD000',
+          'にしき': '#FFFFFF',
+          'らお': '#FF2438',
+          'だいきり': '#FFE100',
+          'たちばな': '#0055FF',
+          'ゆたくん': '#00C8FF',
+          'やなと': '#FFE600',
+          'おさでい': '#1ED4FF',
+          'そあら': '#38BDF8',
+          'ものくろ': '#F4F7FA',
+          'パルオ': '#FF5789',
+          'つきしろやしろ。': '#8E3DFF',
+          'はりま': '#FF5E1A',
+          'まひろまる。': '#FFC800',
+          'さとみ': '#FF75B5',
+          'ななもり。': '#9B51E0',
+          'まひとくん': '#29D0FF'
+        },
+        groupMembers: {
+          'すとぷり': ['#00B2FF', '#FFE000', '#FF6D00', '#FF1736'],
+          '騎士X - Knight X -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
+          'Knight A - 騎士A -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
+          'AMPTAKxCOLORS': ['#FED600', '#7850FF', '#65E600', '#00AADD', '#E60000', '#FE629F'],
+          'Meteorites': ['#8A2BE2', '#FF002B', '#1CC5FF', '#F8FAFC', '#FF3B9A', '#FFD000'],
+          'すにすて': ['#FFFFFF', '#FF2438', '#FFE100', '#0055FF', '#00C8FF', '#FFE600', '#1ED4FF'],
+          'とぅるりぷ': ['#38BDF8', '#F4F7FA', '#FF5789', '#8E3DFF', '#FF5E1A', '#FFC800']
         }
-        const csvTexts = await Promise.all(responses.map(function(r) { return r.text(); }));
-        const parsedTables = csvTexts.map(parseCsvRows);
+      };
+    }
 
-        let songRows = null;
-        let colorRows = null;
+    async function loadBundleFromGoogleSheetsCsv() {
+      const texts = await Promise.all(
+        SHEET_CSV_URLS.map(async function(url) {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.text();
+        })
+      );
 
-        /* ヘッダー行または行数から曲シートとカラーシートを自動判別 */
-        parsedTables.forEach(function(rows) {
-          if (!rows || rows.length < 2) return;
-          const headStr = rows[0].join(',').toLowerCase();
-          if (headStr.indexOf('video') !== -1 || headStr.indexOf('タイトル') !== -1 || rows.length > 100) {
-            songRows = rows;
-          } else {
-            colorRows = rows;
-          }
-        });
+      let songRows = null;
+      let colorRows = null;
 
-        if (!songRows) songRows = parsedTables[0];
-        if (!colorRows && parsedTables.length > 1) colorRows = parsedTables[1];
+      texts.forEach(function(csvText) {
+        const parsed = parseCsvRows(csvText);
+        if (!parsed || parsed.length < 2) return;
+        const header = parsed[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
+        if (header.indexOf('対象名') !== -1 || header.indexOf('カラーコード') !== -1) {
+          colorRows = parsed;
+        } else {
+          songRows = parsed;
+        }
+      });
 
-        const groupColors = {};
-        const artistColors = {};
-        const groupMembers = {};
+      if (!songRows || songRows.length < 2) {
+        throw new Error('楽曲CSVデータが空です');
+      }
 
-        if (colorRows) {
-          for (let i = 1; i < colorRows.length; i++) {
-            const r = colorRows[i];
-            if (!r || r.length < 3) continue;
-            const kind = String(r[0] || '').trim();
-            const name = String(r[1] || '').trim();
-            const hex = String(r[2] || '').trim();
-            const grp = String(r[3] || '').trim();
-            if (!name || !hex) continue;
+      const colors = getDefaultColorConfig();
+      if (colorRows && colorRows.length >= 2) {
+        const dynamicMembers = {};
+        for (let i = 1; i < colorRows.length; i++) {
+          const r = colorRows[i];
+          const name = String(r[0] || '').trim();
+          const kind = String(r[1] || '').trim();
+          const hex = String(r[3] || '').trim();
+          const belongsTo = String(r[5] || '').trim();
+
+          if (name && hex.indexOf('#') === 0) {
             if (kind === 'グループ') {
-              groupColors[name] = hex;
-            } else if (kind === '個人') {
-              artistColors[name] = hex;
-              if (grp) {
-                if (!groupMembers[grp]) groupMembers[grp] = [];
-                if (groupMembers[grp].indexOf(hex) === -1) groupMembers[grp].push(hex);
+              colors.group[name] = hex;
+            } else {
+              colors.artist[name] = hex;
+              if (belongsTo) {
+                if (!dynamicMembers[belongsTo]) dynamicMembers[belongsTo] = [];
+                if (dynamicMembers[belongsTo].indexOf(hex) === -1) {
+                  dynamicMembers[belongsTo].push(hex);
+                }
               }
             }
           }
         }
-
-        /* 曲シートのヘッダー位置を自動検出 */
-        const h = songRows[0].map(function(col) { return String(col || '').trim().toLowerCase(); });
-        const idxDate = h.findIndex(function(c) { return c.indexOf('投稿') !== -1 || c.indexOf('date') !== -1 || c.indexOf('posted') !== -1; });
-        const idxGroup = h.findIndex(function(c) { return c.indexOf('グループ') !== -1 || c === 'group'; });
-        const idxArtist = h.findIndex(function(c) { return c.indexOf('個人') !== -1 || c.indexOf('アーティスト') !== -1 || c.indexOf('クリエイター') !== -1 || c === 'artist'; });
-        const idxType = h.findIndex(function(c) { return c.indexOf('名義') !== -1 || c.indexOf('種別') !== -1 || c === 'type'; });
-        const idxTitle = h.findIndex(function(c) { return c.indexOf('曲名') !== -1 || c.indexOf('タイトル') !== -1 || c === 'title'; });
-        const idxCat = h.findIndex(function(c) { return c.indexOf('ジャンル') !== -1 || c.indexOf('カテゴリ') !== -1 || c.indexOf('区分') !== -1 || c === 'category'; });
-        const idxVid = h.findIndex(function(c) { return c.indexOf('video') !== -1 || c === 'id'; });
-        const idxActive = h.findIndex(function(c) { return c.indexOf('有効') !== -1 || c.indexOf('表示') !== -1 || c.indexOf('active') !== -1 || c.indexOf('対象') !== -1; });
-
-        const cDate = idxDate !== -1 ? idxDate : 0;
-        const cGroup = idxGroup !== -1 ? idxGroup : 1;
-        const cArtist = idxArtist !== -1 ? idxArtist : 2;
-        const cType = idxType !== -1 ? idxType : 3;
-        const cTitle = idxTitle !== -1 ? idxTitle : 4;
-        const cCat = idxCat !== -1 ? idxCat : 6;
-        const cVid = idxVid !== -1 ? idxVid : 7;
-        const cActive = idxActive !== -1 ? idxActive : 9;
-
-        const songs = [];
-        for (let i = 1; i < songRows.length; i++) {
-          const r = songRows[i];
-          if (!r || r.length <= Math.max(cTitle, cVid)) continue;
-
-          if (r.length > cActive && String(r[cActive] || '').trim() !== '') {
-            const flag = String(r[cActive] || '').trim().toUpperCase();
-            if (flag === 'FALSE' || flag === '0' || flag === '×') continue;
+        Object.keys(dynamicMembers).forEach(function(gKey) {
+          if (dynamicMembers[gKey].length > 0) {
+            colors.groupMembers[gKey] = dynamicMembers[gKey];
           }
-
-          let videoId = String(r[cVid] || '').trim();
-          const title = String(r[cTitle] || '').trim();
-          if (!videoId || !title) continue;
-
-          /* URLが直接入っていた場合は11桁のIDを抽出 */
-          const ytMatch = videoId.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([0-9A-Za-z_-]{11})/);
-          if (ytMatch) videoId = ytMatch[1];
-
-          songs.push({
-            d: String(r[cDate] || '').trim(),
-            g: String(r[cGroup] || '').trim(),
-            a: String(r[cArtist] || '').trim(),
-            t: String(r[cType] || '').trim(),
-            n: title,
-            c: String(r[cCat] || '').trim(),
-            v: videoId
-          });
-        }
-
-        if (songs.length === 0) {
-          throw new Error('有効な楽曲が0件でした（ヘッダー: ' + songRows[0].join('/') + '）');
-        }
-
-        cachedBundle = {
-          songs: songs,
-          colors: {
-            group: groupColors,
-            artist: artistColors,
-            groupMembers: groupMembers
-          }
-        };
-        saveJson(BUNDLE_CACHE_KEY, cachedBundle);
-        renderAll();
-        updateFilterPreviewCount();
-      } catch (err) {
-        if (!cachedBundle) {
-          showError('楽曲データの読み込みに失敗しました: ' + err.message);
-        }
+        });
       }
-    }
 
-    async function postToGasApi(payload) {
-      const res = await fetch(GAS_REPORT_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
+      /* ヘッダー自動検出（7列公開シート・10列マスタどちらにも対応） */
+      const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
+      let colPosted = h0.indexOf('posted_at');
+      let colGroup = h0.indexOf('group');
+      let colArtist = h0.indexOf('artist');
+      let colType = h0.indexOf('type');
+      let colTitle = h0.indexOf('title');
+      let colVideoId = h0.indexOf('video_id');
+      let colSubCat = h0.indexOf('sub_category');
+      let colActive = h0.indexOf('is_active');
+
+      if (colTitle === -1) {
+        colPosted = 0; colGroup = 1; colArtist = 2; colType = 3;
+        colTitle = 4; colVideoId = 5; colSubCat = 6;
+      }
+
+      const songs = [];
+      for (let i = 1; i < songRows.length; i++) {
+        const row = songRows[i];
+        if (!row || row.length < 5) continue;
+
+        if (colActive !== -1 && colActive < row.length) {
+          const act = String(row[colActive] || '').trim().toUpperCase();
+          if (act === 'FALSE' || act === '0' || act === '無効') continue;
+        }
+
+        const videoId = String(row[colVideoId] || '').trim();
+        const title = String(row[colTitle] || '').trim();
+        if (!videoId || !title) continue;
+
+        const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
+        const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
+        const artist = (colArtist !== -1) ? (String(row[colArtist] || group).trim() || group) : group;
+        let type = (colType !== -1) ? String(row[colType] || '').trim() : '';
+        if (!type) type = (artist === group) ? 'グループ' : '個人';
+        const subCategory = (colSubCat !== -1) ? (String(row[colSubCat] || 'その他・未分類').trim() || 'その他・未分類') : 'その他・未分類';
+
+        songs.push({
+          d: postedAt,
+          g: group,
+          a: artist,
+          t: type,
+          n: title,
+          v: videoId,
+          c: subCategory
+        });
+      }
+
+      return { songs: songs, colors: colors };
     }
 
     function initState() {
