@@ -1361,6 +1361,7 @@
     }
     .secondary-btn:hover { background: #24283d; }
 
+    /* 下部ナビゲーションバー */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1828,6 +1829,126 @@
       0% { transform: translate(-50%, -50%) translateY(4px) scale(0.92); }
       100% { transform: translate(-50%, -50%) translateY(-8px) scale(1.12); }
     }
+
+    /* 報告ボタン・収録確認モーダル */
+    .report-link-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .report-link-btn:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+    .report-link-btn:disabled {
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
+      cursor: default;
+    }
+    .report-reason-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .report-reason-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: #0c0f19;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .report-reason-opt input[type="radio"] {
+      accent-color: #ff4d8d;
+      width: 17px;
+      height: 17px;
+    }
+    .catalog-result-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      min-height: 44px;
+      flex-shrink: 0;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .catalog-hit-item {
+      background: #0c0f19;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3.5px solid var(--hit-color, #64748b);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .catalog-hit-item:hover {
+      border-color: rgba(255, 77, 141, 0.55);
+    }
+    .catalog-hit-item.is-unexplored {
+      cursor: default;
+      opacity: 0.88;
+    }
+    .catalog-hit-item.is-unexplored:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .catalog-hit-meta {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+    }
+    .catalog-hit-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+    .catalog-status-bar {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .catalog-status-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .catalog-status-badge.unexplored {
+      background: rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+    }
+    .catalog-status-badge.discovered {
+      background: rgba(255, 77, 141, 0.18);
+      color: #fda4af;
+    }
+    .request-box-divider {
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
@@ -1914,9 +2035,12 @@
   <div id="historyScreen" class="screen">
     <div class="panel">
       <div class="discovery-box">
-        <div class="discovery-numbers">
+        <div class="discovery-numbers" style="align-items:center; gap:8px;">
           <span>出会った曲 <strong id="histDiscoveredCount">0</strong>曲</span>
-          <span class="section-sub" id="histUnexploredCount">未遭遇 読み込み中...</span>
+          <div style="display:flex; align-items:center; gap:8px; margin-left:auto;">
+            <span class="section-sub" id="histUnexploredCount">未遭遇 読み込み中...</span>
+            <button class="ghost-btn" type="button" style="padding:5px 10px; font-size:0.72rem; white-space:nowrap;" onclick="openCatalogModal()">収録確認</button>
+          </div>
         </div>
         <div class="progress-track">
           <div id="discoveryProgressFill" class="progress-fill"></div>
@@ -1991,7 +2115,7 @@
 
       <div id="historyListContainer"></div>
 
-      <div id="adminResetWrap" style="display:none; margin-top:4px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); text-align:right;">
+      <div id="adminResetWrap" style="margin-top:4px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); text-align:right;">
         <button class="clear-filter-btn show" type="button" onclick="resetHistoryData()" style="font-size:0.72rem; opacity:0.65;">
           履歴をリセット
         </button>
@@ -2023,7 +2147,10 @@
 
       <div class="card-footer-links">
         <span id="resultVisitStatus" class="visit-status-note"></span>
-        <a id="ytExternalLink" class="youtube-link" href="#" target="_blank" rel="noopener" onclick="recordSongVisit(currentSong)">YouTubeで聴く</a>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+          <button id="reportVideoBtn" class="report-link-btn" type="button" onclick="openReportModal()">動画を報告</button>
+          <a id="ytExternalLink" class="youtube-link" href="#" target="_blank" rel="noopener" onclick="recordSongVisit(currentSong)">YouTubeで聴く</a>
+        </div>
       </div>
     </div>
 
@@ -2174,6 +2301,137 @@
     </div>
   </div>
 
+  <div id="reportModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'reportModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">動画の不具合・対象外を報告</div>
+        <button class="modal-close" type="button" onclick="closeModal('reportModal')">x</button>
+      </div>
+      <div id="reportTargetSongTitle" class="section-sub"></div>
+      <div class="field-group">
+        <label class="field-label">該当する理由を選択してください</label>
+        <div class="report-reason-list">
+          <label class="report-reason-opt">
+            <input type="radio" name="reportReason" value="ショート動画・予告" checked>
+            <span>ショート動画・予告・切り抜き</span>
+          </label>
+          <label class="report-reason-opt">
+            <input type="radio" name="reportReason" value="実況・雑談（歌以外）">
+            <span>実況・雑談など歌以外の動画</span>
+          </label>
+          <label class="report-reason-opt">
+            <input type="radio" name="reportReason" value="再生できない・非公開">
+            <span>動画が再生できない・非公開になっている</span>
+          </label>
+          <label class="report-reason-opt">
+            <input type="radio" name="reportReason" value="その他">
+            <span>その他の不具合・対象外</span>
+          </label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="reportDetailInput">補足メモ（任意・100文字まで）</label>
+        <input id="reportDetailInput" class="text-input" type="text" maxlength="100" placeholder="例：〇〇の曲ではなく雑談配信でした">
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" type="button" onclick="closeModal('reportModal')">キャンセル</button>
+        <button id="submitReportBtn" class="primary-btn" type="button" style="padding:12px;" onclick="submitVideoReport()">報告を送信</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="catalogModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'catalogModal')">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <div class="modal-title">収録曲の確認 / 追加リクエスト</div>
+        <button class="modal-close" type="button" onclick="closeModal('catalogModal')">x</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="catalogWhoSelect">1. グループ・クリエイターで絞る（任意）</label>
+        <select id="catalogWhoSelect" onchange="searchCatalogSongs()">
+          <option value="ALL">すべてのクリエイター</option>
+          <optgroup label="グループ名義">
+            <option value="G:すとぷり">すとぷり</option>
+            <option value="G:騎士X - Knight X -">騎士X - Knight X -</option>
+            <option value="G:AMPTAKxCOLORS">AMPTAKxCOLORS</option>
+            <option value="G:Meteorites">Meteorites</option>
+            <option value="G:すにすて">すにすて</option>
+            <option value="G:とぅるりぷ">とぅるりぷ</option>
+          </optgroup>
+          <optgroup label="個人クリエイター">
+            <option value="A:ころん">ころん</option>
+            <option value="A:るぅと">るぅと</option>
+            <option value="A:ジェル">ジェル</option>
+            <option value="A:莉犬">莉犬</option>
+            <option value="A:しゆん">しゆん</option>
+            <option value="A:タケヤキ翔">タケヤキ翔</option>
+            <option value="A:ばぁう">ばぁう</option>
+            <option value="A:てるとくん">てるとくん</option>
+            <option value="A:あっきぃ">あっきぃ</option>
+            <option value="A:まぜ太">まぜ太</option>
+            <option value="A:ぷりっつ">ぷりっつ</option>
+            <option value="A:ちぐさくん">ちぐさくん</option>
+            <option value="A:あっと">あっと</option>
+            <option value="A:けちゃ">けちゃ</option>
+            <option value="A:心音">心音</option>
+            <option value="A:ロゼ">ロゼ</option>
+            <option value="A:Lapis">Lapis</option>
+            <option value="A:メルト・ダ・テンシ">メルト・ダ・テンシ</option>
+            <option value="A:みかさくん">みかさくん</option>
+            <option value="A:明雷らいと">明雷らいと</option>
+            <option value="A:にしき">にしき</option>
+            <option value="A:らお">らお</option>
+            <option value="A:だいきり">だいきり</option>
+            <option value="A:たちばな">たちばな</option>
+            <option value="A:ゆたくん">ゆたくん</option>
+            <option value="A:やなと">やなと</option>
+            <option value="A:おさでい">おさでい</option>
+            <option value="A:そあら">そあら</option>
+            <option value="A:ものくろ">ものくろ</option>
+            <option value="A:パルオ">パルオ</option>
+            <option value="A:つきしろやしろ。">つきしろやしろ。</option>
+            <option value="A:はりま">はりま</option>
+            <option value="A:まひろまる。">まひろまる。</option>
+            <option value="A:さとみ">さとみ</option>
+            <option value="A:ななもり。">ななもり。</option>
+            <option value="A:まひとくん">まひとくん</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="catalogSearchInput">2. 曲名キーワードで検索</label>
+        <input id="catalogSearchInput" class="text-input" type="search" placeholder="例：敗北ヒーロー / シャルル など" oninput="searchCatalogSongs()">
+      </div>
+
+      <div class="catalog-status-bar">
+        <span id="catalogMatchSummary">収録曲データを読み込み中...</span>
+        <button id="toggleRequestFormBtn" class="ghost-btn" type="button" onclick="toggleRequestSection()">未収録曲をリクエスト</button>
+      </div>
+
+      <div id="catalogResultList" class="catalog-result-box"></div>
+
+      <div id="requestFormSection" class="request-box-divider" style="display:none;">
+        <div class="section-title" style="font-size:0.86rem;">未収録曲の追加リクエスト</div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqYoutubeUrlInput">YouTubeのリンクを貼る（これだけでOK！）</label>
+          <input id="reqYoutubeUrlInput" class="text-input" type="url" maxlength="160" placeholder="https://youtu.be/... または youtube.com/...">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reqSongTitleInput">リンクがない場合は曲名・歌い手名（任意）</label>
+          <input id="reqSongTitleInput" class="text-input" type="text" maxlength="80" placeholder="例：ころん / 〇〇（歌ってみた）">
+        </div>
+
+        <button id="submitRequestBtn" class="primary-btn" type="button" style="padding:12px;" onclick="submitSongRequest()">
+          リクエスト送信
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="liveOverlay" class="live-overlay">
     <div class="arena-camera">
       <div class="stage-sunburst"></div>
@@ -2198,12 +2456,16 @@
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=1003&single=true&output=csv'
     ];
 
+    /* 報告・リクエスト受信用のGASウェブアプリURL */
+    const GAS_REPORT_API_URL = 'https://script.google.com/macros/s/AKfycbxE0rx_0D6CzItKQrvlcvcawDCkmiFAsY-prA_r463Ocde0zMbJK0s2fWabKfbPLSd78Q/exec';
+
     const OLD_FAV_KEY = 'stpr_gacha_favorites_v1';
     const SETLISTS_KEY = 'stpr_gacha_setlists_v2';
     const HISTORY_KEY = 'stpr_gacha_history_v2';
     const TOP_FAV_KEY = 'stpr_gacha_top_fav_v2';
     const VISITS_KEY = 'stpr_gacha_visits_v1';
     const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v1';
+    const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
 
     let cachedBundle = null;
     let arenaBuilt = false;
@@ -2222,8 +2484,10 @@
     let historyList = [];
     let topFavorite = null;
     let visitMap = {};
+    let reportedVideoSet = new Set();
 
     let historyDisplayLimit = 10;
+    let lastRequestSentAt = 0;
 
     let pickerTargetSong = null;
     let setlistEditMode = 'create';
@@ -2256,6 +2520,21 @@
           }
         });
     });
+
+    /* GASウェブアプリへPOST送信する共通関数 */
+    async function postToGasApi(payload) {
+      const res = await fetch(GAS_REPORT_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status);
+      }
+      return await res.json();
+    }
 
     /* CSVテキストパーサー（ダブルクォート・カンマ・改行対応） */
     function parseCsvRows(text) {
@@ -2481,6 +2760,7 @@
       historyList = loadJson(HISTORY_KEY, []);
       topFavorite = loadJson(TOP_FAV_KEY, null);
       visitMap = loadJson(VISITS_KEY, {});
+      reportedVideoSet = new Set(loadJson(REPORTED_VIDEOS_KEY, []));
       setlists = loadJson(SETLISTS_KEY, null);
 
       if (!Array.isArray(setlists) || setlists.length === 0) {
@@ -3750,11 +4030,238 @@
 
       updateResultTopFavBtn();
       updateResultVisitStatus();
+      updateReportBtnState();
       navigateTo('result');
 
       card.style.animation = 'none';
       void card.offsetWidth;
       card.style.animation = '';
+    }
+
+    function updateReportBtnState() {
+      const btn = document.getElementById('reportVideoBtn');
+      if (!btn || !currentSong) return;
+      const already = reportedVideoSet.has(currentSong.videoId);
+      btn.disabled = already;
+      btn.textContent = already ? '報告済み' : '動画を報告';
+    }
+
+    function openReportModal() {
+      if (!currentSong) return;
+      if (reportedVideoSet.has(currentSong.videoId)) {
+        showToast('この動画はすでに報告済みです');
+        return;
+      }
+      document.getElementById('reportTargetSongTitle').textContent = '対象：' + currentSong.title;
+      document.getElementById('reportDetailInput').value = '';
+      const firstRadio = document.querySelector('input[name="reportReason"]');
+      if (firstRadio) firstRadio.checked = true;
+      openModal('reportModal');
+    }
+
+    async function submitVideoReport() {
+      if (!currentSong) return;
+      const checkedRadio = document.querySelector('input[name="reportReason"]:checked');
+      const reason = checkedRadio ? checkedRadio.value : 'ショート動画・予告';
+      const detail = (document.getElementById('reportDetailInput').value || '').trim();
+      const submitBtn = document.getElementById('submitReportBtn');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送信中...';
+
+      const payload = {
+        action: 'report_video',
+        video_id: currentSong.videoId,
+        group: currentSong.group,
+        artist: currentSong.artist,
+        title: currentSong.title,
+        reason: reason,
+        detail: detail
+      };
+
+      try {
+        const res = await postToGasApi(payload);
+        if (res && res.ok) {
+          reportedVideoSet.add(currentSong.videoId);
+          saveJson(REPORTED_VIDEOS_KEY, Array.from(reportedVideoSet));
+          updateReportBtnState();
+          closeModal('reportModal');
+          showToast('報告を送信しました！ありがとうございます');
+        } else {
+          showToast('送信に失敗しました: ' + ((res && res.error) || '不明なエラー'));
+        }
+      } catch (err) {
+        showToast('通信エラー: ' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '報告を送信';
+      }
+    }
+
+    function openCatalogModal() {
+      document.getElementById('catalogWhoSelect').value = 'ALL';
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('requestFormSection').style.display = 'none';
+      searchCatalogSongs();
+      openModal('catalogModal');
+    }
+
+    function toggleRequestSection(forceOpen) {
+      const sec = document.getElementById('requestFormSection');
+      const listEl = document.getElementById('catalogResultList');
+      const toggleBtn = document.getElementById('toggleRequestFormBtn');
+      const nextShow = (typeof forceOpen === 'boolean') ? forceOpen : (sec.style.display === 'none');
+
+      sec.style.display = nextShow ? 'flex' : 'none';
+      listEl.style.display = nextShow ? 'none' : 'flex';
+      if (toggleBtn) {
+        toggleBtn.textContent = nextShow ? '検索結果に戻る' : '未収録曲をリクエスト';
+      }
+
+      if (nextShow) {
+        const kw = (document.getElementById('catalogSearchInput').value || '').trim();
+        const titleInput = document.getElementById('reqSongTitleInput');
+        if (kw && !titleInput.value) {
+          titleInput.value = kw;
+        }
+      }
+    }
+
+    function searchCatalogSongs() {
+      const summaryEl = document.getElementById('catalogMatchSummary');
+      const listEl = document.getElementById('catalogResultList');
+      const sec = document.getElementById('requestFormSection');
+      const toggleBtn = document.getElementById('toggleRequestFormBtn');
+
+      if (sec) sec.style.display = 'none';
+      if (listEl) listEl.style.display = 'flex';
+      if (toggleBtn) toggleBtn.textContent = '未収録曲をリクエスト';
+
+      if (!cachedBundle || !cachedBundle.songs) {
+        summaryEl.textContent = '楽曲データを読み込み中...';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const whoVal = document.getElementById('catalogWhoSelect').value;
+      const kw = (document.getElementById('catalogSearchInput').value || '').trim().toLowerCase();
+
+      const matched = cachedBundle.songs.filter(function(s) {
+        if (whoVal.indexOf('G:') === 0 && !matchHistoryGroup(s.g, whoVal.slice(2))) return false;
+        if (whoVal.indexOf('A:') === 0 && !(s.t === '個人' && s.a === whoVal.slice(2))) return false;
+        if (!kw) return true;
+        const hay = (s.n + ' ' + s.a + ' ' + s.g).toLowerCase();
+        return hay.indexOf(kw) !== -1;
+      });
+
+      if (!kw && whoVal === 'ALL') {
+        summaryEl.textContent = '現在の収録数：全 ' + cachedBundle.songs.length + ' 曲（検索すると一覧が出ます）';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      if (matched.length === 0) {
+        summaryEl.textContent = '該当する収録曲は見つかりませんでした（0件）';
+        listEl.innerHTML = '<div class="empty-note" style="padding:14px 8px;">ガチャにまだ入っていない可能性があります。<br>右上の「未収録曲をリクエスト」から追加依頼を送れます！</div>';
+        return;
+      }
+
+      const seenSet = getHistoryIdSet();
+      summaryEl.textContent = '収録済み：' + matched.length + ' 件見つかりました' + (matched.length > 30 ? '（上位30件を表示）' : '');
+      listEl.innerHTML = '';
+
+      matched.slice(0, 30).forEach(function(s) {
+        const isDiscovered = seenSet.has(s.v);
+        const gColor = (cachedBundle.colors && cachedBundle.colors.group[s.g]) || '#64748b';
+        const aColor = (cachedBundle.colors && cachedBundle.colors.artist[s.a]) || gColor;
+        const hitColor = (s.t === 'グループ') ? gColor : aColor;
+
+        const item = document.createElement('div');
+        item.className = 'catalog-hit-item' + (isDiscovered ? '' : ' is-unexplored');
+        item.style.setProperty('--hit-color', hitColor);
+
+        if (isDiscovered) {
+          item.onclick = function() {
+            closeModal('catalogModal');
+            openSongResult({
+              postedAt: s.d,
+              group: s.g,
+              artist: s.a,
+              type: s.t,
+              title: s.n,
+              videoId: s.v,
+              subCategory: s.c,
+              groupColor: gColor,
+              artistColor: aColor
+            });
+          };
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'catalog-hit-meta';
+        const singer = (s.t === 'グループ') ? s.g : (s.a + '（' + s.g + '）');
+        meta.textContent = s.c + ' / ' + singer + (s.d ? ' / ' + s.d : '');
+
+        const statusBadge = document.createElement('span');
+        statusBadge.className = 'catalog-status-badge ' + (isDiscovered ? 'discovered' : 'unexplored');
+        statusBadge.textContent = isDiscovered ? '出会い済み（タップで再生）' : '収録済み（未遭遇）';
+        meta.appendChild(statusBadge);
+
+        const title = document.createElement('div');
+        title.className = 'catalog-hit-title';
+        title.textContent = s.n;
+
+        item.appendChild(meta);
+        item.appendChild(title);
+        listEl.appendChild(item);
+      });
+    }
+
+    async function submitSongRequest() {
+      const now = Date.now();
+      if (now - lastRequestSentAt < 15000) {
+        showToast('連続送信を防ぐため、少し時間を空けてから送信してください');
+        return;
+      }
+
+      const youtubeUrl = (document.getElementById('reqYoutubeUrlInput').value || '').trim();
+      const songTitle = (document.getElementById('reqSongTitleInput').value || '').trim();
+
+      if (!youtubeUrl && !songTitle) {
+        showToast('YouTubeリンクか曲名のどちらかを入力してください');
+        return;
+      }
+
+      const btn = document.getElementById('submitRequestBtn');
+      btn.disabled = true;
+      btn.textContent = '送信中...';
+
+      const payload = {
+        action: 'request_song',
+        group: '',
+        creator: 'リンク指定',
+        song_title: songTitle || youtubeUrl,
+        category: '',
+        youtube_url: youtubeUrl
+      };
+
+      try {
+        const res = await postToGasApi(payload);
+        if (res && res.ok) {
+          lastRequestSentAt = Date.now();
+          document.getElementById('reqYoutubeUrlInput').value = '';
+          document.getElementById('reqSongTitleInput').value = '';
+          closeModal('catalogModal');
+          showToast('リクエストを送信しました！ありがとうございます');
+        } else {
+          showToast('送信に失敗しました: ' + ((res && res.error) || '不明なエラー'));
+        }
+      } catch (err) {
+        showToast('通信エラー: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'リクエスト送信';
+      }
     }
 
     function isKnightXGroup(groupName) {
