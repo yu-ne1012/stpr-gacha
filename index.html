@@ -32,7 +32,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 22px 16px 96px;
+      padding: 24px 16px 118px;
       overflow-x: hidden;
     }
 
@@ -61,25 +61,27 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+      padding-top: 4px;
       width: 100%;
       max-width: 640px;
     }
 
     .header-sub {
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       letter-spacing: 0.28em;
       color: #a78bfa;
-      font-weight: 700;
-      margin-bottom: 3px;
+      font-weight: 800;
+      margin-bottom: 5px;
       text-transform: uppercase;
     }
 
     h1 {
-      font-size: 1.55rem;
+      font-size: 1.9rem;
+      font-weight: 900;
       letter-spacing: 0.1em;
       cursor: pointer;
-      text-shadow: 0 0 24px rgba(255, 77, 141, 0.35);
+      text-shadow: 0 0 28px rgba(255, 77, 141, 0.42);
     }
 
     .error-banner {
@@ -96,25 +98,34 @@
 
     .toast {
       position: fixed;
-      bottom: 86px;
+      bottom: 98px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: rgba(15, 23, 42, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #fff;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       z-index: 1200;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+    .toast.is-stamp {
+      border-color: rgba(255, 208, 0, 0.75);
+      background: linear-gradient(135deg, rgba(30, 27, 46, 0.98), rgba(20, 24, 38, 0.98));
+      color: #fde047;
     }
 
     .screen {
@@ -266,12 +277,12 @@
     }
 
     .ticket-btn.is-tearing .ticket-main {
-      animation: ticketMainPull 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: ticketMainPull 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .ticket-btn.is-tearing .ticket-stub {
       border-left-color: rgba(255, 255, 255, 0.98);
-      animation: ticketStubTear 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: ticketStubTear 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes ticketMainPull {
@@ -282,22 +293,10 @@
     }
 
     @keyframes ticketStubTear {
-      0% {
-        transform: translate(0, 0) rotate(0deg);
-        opacity: 1;
-      }
-      25% {
-        transform: translate(4px, 0) rotate(1.5deg);
-        opacity: 1;
-      }
-      62% {
-        transform: translate(12px, 10px) rotate(15deg);
-        opacity: 0.95;
-      }
-      100% {
-        transform: translate(20px, 32px) rotate(26deg);
-        opacity: 0;
-      }
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      25% { transform: translate(4px, 0) rotate(1.5deg); opacity: 1; }
+      62% { transform: translate(12px, 10px) rotate(15deg); opacity: 0.95; }
+      100% { transform: translate(20px, 32px) rotate(26deg); opacity: 0; }
     }
 
     .ticket-top-meta {
@@ -342,23 +341,11 @@
     }
     .ticket-stamp.show { display: inline-block; }
 
-    .mini-ticket-btn .ticket-main {
-      padding: 14px 16px 14px 20px;
-    }
-    .mini-ticket-btn .ticket-headline {
-      font-size: 1.08rem;
-    }
-    .mini-ticket-btn .ticket-subline {
-      font-size: 0.72rem;
-    }
-    .mini-ticket-btn .ticket-stub {
-      width: 88px;
-      padding: 10px 8px;
-    }
-    .mini-ticket-btn .ticket-stub-cta {
-      font-size: 0.84rem;
-      letter-spacing: 0.1em;
-    }
+    .mini-ticket-btn .ticket-main { padding: 14px 16px 14px 20px; }
+    .mini-ticket-btn .ticket-headline { font-size: 1.08rem; }
+    .mini-ticket-btn .ticket-subline { font-size: 0.72rem; }
+    .mini-ticket-btn .ticket-stub { width: 88px; padding: 10px 8px; }
+    .mini-ticket-btn .ticket-stub-cta { font-size: 0.84rem; letter-spacing: 0.1em; }
 
     .ticket-headline {
       font-size: 1.38rem;
@@ -418,9 +405,7 @@
       --ticket-text: #fffbeb;
       --ticket-border: rgba(255, 245, 180, 0.9);
     }
-    .ticket-btn.mode-original .ticket-shell {
-      --ticket-glow: rgba(255, 208, 0, 0.45);
-    }
+    .ticket-btn.mode-original .ticket-shell { --ticket-glow: rgba(255, 208, 0, 0.45); }
 
     .ticket-btn.mode-cover .ticket-main {
       background: linear-gradient(135deg, #64748b 0%, #cbd5e1 48%, #475569 100%);
@@ -432,9 +417,7 @@
       --ticket-text: #f8fafc;
       --ticket-border: rgba(248, 250, 252, 0.85);
     }
-    .ticket-btn.mode-cover .ticket-shell {
-      --ticket-glow: rgba(203, 213, 225, 0.35);
-    }
+    .ticket-btn.mode-cover .ticket-shell { --ticket-glow: rgba(203, 213, 225, 0.35); }
 
     .ticket-btn.mode-knightx .ticket-main {
       background: linear-gradient(135deg, #181c28 0%, #3D424D 55%, #0f111a 100%);
@@ -447,9 +430,7 @@
       --ticket-text: #f8fafc;
       --ticket-border: rgba(241, 245, 249, 0.85);
     }
-    .ticket-btn.mode-knightx .ticket-shell {
-      --ticket-glow: rgba(226, 232, 240, 0.35);
-    }
+    .ticket-btn.mode-knightx .ticket-shell { --ticket-glow: rgba(226, 232, 240, 0.35); }
 
     .stage-subbar {
       display: flex;
@@ -467,10 +448,7 @@
       align-items: center;
       gap: 6px;
     }
-    .unexplored-pill strong {
-      color: #e2e8f0;
-      font-weight: 700;
-    }
+    .unexplored-pill strong { color: #e2e8f0; font-weight: 700; }
 
     .filter-trigger-group {
       display: flex;
@@ -489,10 +467,7 @@
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    .ghost-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
+    .ghost-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
     .ghost-btn.is-filtered {
       border-color: rgba(255, 77, 141, 0.65);
       background: rgba(255, 77, 141, 0.14);
@@ -510,6 +485,7 @@
     }
     .clear-filter-btn.show { display: inline-block; }
 
+    /* MY #1 FAVORITE ＋ デコレーションスタイル */
     .top-fav-showcase {
       position: relative;
       background: linear-gradient(180deg, #151929 0%, #0e111d 100%);
@@ -527,6 +503,97 @@
 
     .top-fav-showcase.is-original {
       background: linear-gradient(155deg, #1b172b 0%, #241934 50%, #141726 100%);
+    }
+
+    .top-fav-showcase.deco-frame-gold {
+      border-color: #ffd000;
+      box-shadow: 0 0 38px rgba(255, 208, 0, 0.42), inset 0 0 0 3px rgba(255, 215, 0, 0.35);
+    }
+    .top-fav-showcase.deco-frame-gold::before {
+      content: "";
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 215, 0, 0.14) 55deg, transparent 110deg);
+      animation: rotateShine 7s linear infinite;
+      pointer-events: none;
+    }
+
+    .top-fav-showcase.deco-frame-ticket {
+      border-style: dashed;
+      border-width: 2.5px;
+      outline: 2px solid var(--fav-color, #ff4d8d);
+      outline-offset: -7px;
+    }
+
+    .top-fav-showcase.deco-frame-neon {
+      box-shadow:
+        0 0 18px var(--fav-color, #ff4d8d),
+        0 0 42px var(--fav-glow, rgba(255, 77, 141, 0.55)),
+        inset 0 0 18px var(--fav-glow, rgba(255, 77, 141, 0.35));
+    }
+
+    .fav-deco-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .fav-particle {
+      position: absolute;
+      opacity: 0;
+      animation: floatDecoParticle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    .fav-particle.sparkle {
+      width: var(--sz, 6px);
+      height: var(--sz, 6px);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px var(--fav-color, #ffd000), 0 0 18px #fff;
+    }
+    .fav-particle.confetti {
+      width: 8px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--p-col, #ffd000);
+      transform: rotate(var(--rot, 25deg));
+    }
+    .fav-particle.symbol {
+      font-size: 0.88rem;
+      color: var(--fav-color, #ffd000);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes floatDecoParticle {
+      0% { transform: translateY(12px) scale(0.8); opacity: 0; }
+      35% { opacity: var(--op, 0.65); }
+      75% { opacity: var(--op, 0.65); }
+      100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+    }
+
+    .fav-ribbon-note {
+      position: relative;
+      z-index: 2;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--fav-color, #ff4d8d);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.03em;
+    }
+
+    .top-fav-showcase > .badges,
+    .top-fav-showcase > .top-fav-title,
+    .top-fav-showcase > .top-fav-meta,
+    .top-fav-showcase > .top-fav-thumb-wrap,
+    .top-fav-showcase > .top-fav-yt-btn {
+      position: relative;
+      z-index: 2;
     }
 
     .top-fav-title {
@@ -561,9 +628,7 @@
       transition: transform 0.25s ease;
     }
 
-    .top-fav-thumb-wrap:hover img {
-      transform: scale(1.03);
-    }
+    .top-fav-thumb-wrap:hover img { transform: scale(1.03); }
 
     .top-fav-yt-btn {
       display: flex;
@@ -581,11 +646,7 @@
       box-shadow: 0 4px 18px var(--fav-glow, rgba(255, 77, 141, 0.4));
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
-
-    .top-fav-yt-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.92;
-    }
+    .top-fav-yt-btn:hover { transform: translateY(-1px); opacity: 0.92; }
 
     .top-fav-empty {
       text-align: center;
@@ -598,6 +659,151 @@
       border: 1px dashed rgba(255, 255, 255, 0.12);
     }
 
+    .deco-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .deco-choice-btn {
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0c0f19;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .deco-choice-btn.selected {
+      border-color: #ff4d8d;
+      background: rgba(255, 77, 141, 0.18);
+      color: #fff;
+    }
+
+    /* TODAY'S PICK（今日の一曲） */
+    .daily-pick-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-sub);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--pick-color, #ff4d8d);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .daily-pick-card:hover {
+      background: #1a2036;
+      transform: translateX(2px);
+    }
+    .daily-pick-thumb {
+      width: 96px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #000;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .daily-pick-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .daily-pick-meta {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .daily-pick-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+
+    /* NEW（今月の新曲ページ） */
+    .new-song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .new-song-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--card-sub);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--new-color, #475569);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .new-song-card.is-discovered {
+      cursor: pointer;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .new-song-card.is-discovered:hover {
+      background: #1a2036;
+      transform: translateX(2px);
+    }
+    .new-song-card.is-locked {
+      opacity: 0.78;
+      cursor: default;
+    }
+    .new-song-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .new-song-top {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .new-song-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.38;
+    }
+    .new-song-status {
+      flex-shrink: 0;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .new-song-status.unlocked {
+      background: rgba(255, 77, 141, 0.18);
+      border: 1px solid rgba(255, 77, 141, 0.5);
+      color: #fda4af;
+    }
+    .new-song-status.locked {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+    }
+
+    /* セトリ関連 */
     .setlist-tabs-wrap {
       display: flex;
       align-items: center;
@@ -636,9 +842,7 @@
       white-space: nowrap;
       cursor: pointer;
     }
-    .setlist-add-pill:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
+    .setlist-add-pill:hover { background: rgba(255, 255, 255, 0.08); }
 
     .setlist-meta-box {
       display: flex;
@@ -734,9 +938,7 @@
       cursor: pointer;
       transition: background 0.15s, transform 0.15s;
     }
-    .track-item:hover {
-      background: #1a2036;
-    }
+    .track-item:hover { background: #1a2036; }
 
     .track-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -746,11 +948,7 @@
       min-width: 28px;
     }
 
-    .track-info {
-      flex: 1;
-      min-width: 0;
-    }
-
+    .track-info { flex: 1; min-width: 0; }
     .track-meta {
       font-size: 0.72rem;
       color: var(--text-sub);
@@ -759,7 +957,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .track-title {
       font-size: 0.88rem;
       font-weight: 600;
@@ -789,14 +986,8 @@
       justify-content: center;
       transition: all 0.15s;
     }
-    .icon-mini-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-    }
-    .icon-mini-btn:disabled {
-      opacity: 0.25;
-      cursor: not-allowed;
-    }
+    .icon-mini-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .icon-mini-btn:disabled { opacity: 0.25; cursor: not-allowed; }
     .icon-mini-btn.is-star {
       color: #ffd000;
       border-color: rgba(255, 208, 0, 0.55);
@@ -808,6 +999,290 @@
       background: rgba(255, 77, 141, 0.14);
     }
 
+    /* HISTORY サブタブ（半券一覧 ／ ログアルバム） */
+    .history-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(13, 16, 27, 0.8);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .history-subtab-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .history-subtab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.28), rgba(139, 61, 255, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    /* ログアルバム（スタンプ帳） */
+    .album-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .album-page-select {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d101b;
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    #albumPageBody {
+      width: 100%;
+      min-width: 0;
+    }
+    .album-page-card {
+      width: 100%;
+      min-width: 0;
+      background: linear-gradient(180deg, rgba(16, 20, 34, 0.96) 0%, rgba(10, 13, 24, 0.98) 100%);
+      border: 1.5px solid var(--album-accent, rgba(255, 255, 255, 0.16));
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+    }
+    .album-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+    .album-page-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--album-accent, #a78bfa);
+    }
+    .album-page-heading {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .album-stamp-counter {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .album-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .album-stat-box {
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+    .album-stat-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .album-stat-lbl {
+      font-size: 0.65rem;
+      color: var(--text-sub);
+      line-height: 1.25;
+    }
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      width: 100%;
+    }
+    @media (max-width: 360px) {
+      .stamp-grid { grid-template-columns: 1fr; }
+    }
+    .stamp-badge-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      padding: 12px 8px;
+      border-radius: 13px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.02);
+      opacity: 0.48;
+    }
+    .stamp-badge-card.unlocked {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--stamp-accent, #ffd000);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(15, 23, 42, 0.6) 100%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .stamp-seal {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 2px solid currentColor;
+      outline: 1px dashed currentColor;
+      outline-offset: -3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      transform: rotate(-3deg);
+      color: var(--stamp-accent, #94a3b8);
+    }
+    .stamp-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .stamp-desc {
+      font-size: 0.66rem;
+      color: var(--text-sub);
+    }
+    .comp-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .comp-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* 個人クリエイターページ用：グループ絞り込みチップ＆2列カード */
+    .creator-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .creator-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .creator-chip.active {
+      background: var(--chip-col, #38bdf8);
+      border-color: transparent;
+      color: #0f172a;
+    }
+    .creator-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    @media (max-width: 380px) {
+      .creator-cards-grid { grid-template-columns: 1fr; }
+    }
+    .creator-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 3.5px solid var(--c-accent, #38bdf8);
+    }
+    .creator-card.is-pinned {
+      background: rgba(255, 208, 0, 0.07);
+      border-color: rgba(255, 208, 0, 0.35);
+    }
+    .creator-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .creator-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .creator-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--c-accent, #38bdf8);
+      flex-shrink: 0;
+    }
+    .creator-name-txt {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .creator-card-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-sub);
+    }
+    .creator-group-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 92px;
+    }
+
     /* ヒストリー絞り込みバー */
     .history-filter-bar {
       display: grid;
@@ -815,12 +1290,8 @@
       gap: 7px;
     }
     @media (max-width: 480px) {
-      .history-filter-bar {
-        grid-template-columns: 1fr 1fr;
-      }
-      .history-filter-bar select:first-child {
-        grid-column: 1 / -1;
-      }
+      .history-filter-bar { grid-template-columns: 1fr 1fr; }
+      .history-filter-bar select:first-child { grid-column: 1 / -1; }
     }
 
     .hist-filter-select {
@@ -844,7 +1315,7 @@
       margin-top: 4px;
     }
 
-    /* ヒストリー半券デザイン（券面カラー維持 ＋ 裏地模様＆枠構造で4種識別） */
+    /* ヒストリー半券デザイン */
     .stub-list {
       display: flex;
       flex-direction: column;
@@ -902,9 +1373,7 @@
     .stub-ticket::before {
       content: "";
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
+      left: 0; top: 0; bottom: 0;
       width: 9px;
       background: var(--stub-band, rgba(0, 0, 0, 0.25));
     }
@@ -955,10 +1424,7 @@
       color: var(--stub-subtext, rgba(255, 255, 255, 0.85));
     }
 
-    .stub-no {
-      font-weight: 900;
-      color: var(--stub-text, #ffffff);
-    }
+    .stub-no { font-weight: 900; color: var(--stub-text, #ffffff); }
 
     .stub-cat-tag {
       padding: 1px 6px;
@@ -983,16 +1449,8 @@
       color: var(--stub-subtext, rgba(255, 255, 255, 0.82));
     }
 
-    .stub-date-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .stub-date-label {
-      opacity: 0.72;
-      font-weight: 800;
-    }
+    .stub-date-chip { display: inline-flex; align-items: center; gap: 3px; }
+    .stub-date-label { opacity: 0.72; font-weight: 800; }
 
     .stub-song-title {
       font-size: 0.9rem;
@@ -1028,9 +1486,7 @@
       color: #f8fafc;
       backdrop-filter: blur(4px);
     }
-    .stub-ticket .icon-mini-btn:hover {
-      background: rgba(15, 23, 42, 0.9);
-    }
+    .stub-ticket .icon-mini-btn:hover { background: rgba(15, 23, 42, 0.9); }
     .stub-ticket .icon-mini-btn.is-star {
       color: #ffd000;
       border-color: #ffd000;
@@ -1044,7 +1500,6 @@
       font-size: 0.72rem;
     }
 
-    /* 海外の郵便消印風・円形スタンプ */
     .postmark-stamp {
       position: absolute;
       right: 112px;
@@ -1086,13 +1541,7 @@
       opacity: 0.75;
     }
 
-    .postmark-top {
-      font-size: 0.44rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      opacity: 0.85;
-    }
-
+    .postmark-top { font-size: 0.44rem; font-weight: 800; letter-spacing: 0.14em; opacity: 0.85; }
     .postmark-date {
       font-size: 0.56rem;
       font-weight: 900;
@@ -1102,16 +1551,8 @@
       border-top: 1px solid var(--pm-ink, rgba(255, 255, 255, 0.7));
       border-bottom: 1px solid var(--pm-ink, rgba(255, 255, 255, 0.7));
     }
-
-    .postmark-count {
-      font-size: 0.48rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-    }
-
-    .postmark-stamp.is-vip {
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.55);
-    }
+    .postmark-count { font-size: 0.48rem; font-weight: 900; letter-spacing: 0.06em; }
+    .postmark-stamp.is-vip { box-shadow: 0 0 12px rgba(255, 215, 0, 0.55); }
 
     .empty-note {
       text-align: center;
@@ -1121,22 +1562,14 @@
       line-height: 1.65;
     }
 
-    .discovery-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .discovery-box { display: flex; flex-direction: column; gap: 8px; }
     .discovery-numbers {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       font-size: 0.82rem;
     }
-    .discovery-numbers strong {
-      font-size: 1.02rem;
-      color: #fff;
-    }
+    .discovery-numbers strong { font-size: 1.02rem; color: #fff; }
 
     .progress-track {
       width: 100%;
@@ -1164,10 +1597,9 @@
       font-size: 0.9rem;
       outline: none;
     }
-    .search-input:focus {
-      border-color: var(--accent-pink);
-    }
+    .search-input:focus { border-color: var(--accent-pink); }
 
+    /* 結果カード＆余韻パーティクル */
     .result-card {
       background: linear-gradient(180deg, #151929 0%, #0e111d 100%);
       border-radius: 22px;
@@ -1189,6 +1621,29 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
+    .result-afterglow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .afterglow-mote {
+      position: absolute;
+      bottom: -10px;
+      width: var(--sz, 6px);
+      height: var(--sz, 6px);
+      border-radius: 50%;
+      background: var(--mote-col, #fff);
+      box-shadow: 0 0 10px var(--mote-col, #fff);
+      animation: riseAfterglow var(--dur, 2.2s) ease-out forwards;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes riseAfterglow {
+      0% { transform: translateY(0) scale(1); opacity: 0.95; }
+      100% { transform: translateY(-280px) scale(0.2); opacity: 0; }
+    }
+
     .result-card.is-original {
       background: linear-gradient(155deg, #1b172b 0%, #241934 50%, #141726 100%);
     }
@@ -1208,9 +1663,7 @@
       pointer-events: none;
     }
 
-    @keyframes rotateShine {
-      100% { transform: rotate(360deg); }
-    }
+    @keyframes rotateShine { 100% { transform: rotate(360deg); } }
 
     .badges {
       display: flex;
@@ -1308,10 +1761,7 @@
       z-index: 1;
     }
 
-    .visit-status-note {
-      font-size: 0.74rem;
-      color: var(--text-sub);
-    }
+    .visit-status-note { font-size: 0.74rem; color: var(--text-sub); }
 
     .youtube-link {
       font-size: 0.8rem;
@@ -1326,10 +1776,7 @@
       flex-shrink: 0;
       transition: background 0.15s;
     }
-    .youtube-link:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-    }
+    .youtube-link:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
 
     .primary-btn {
       width: 100%;
@@ -1361,51 +1808,64 @@
     }
     .secondary-btn:hover { background: #24283d; }
 
-    /* 下部ナビゲーションバー */
+    /* 下部ナビゲーションバー（4タブ・大型2行構成） */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(11, 14, 24, 0.92);
+      background: rgba(11, 14, 24, 0.95);
       backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       justify-content: center;
       z-index: 500;
-      padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px));
     }
 
     .bottom-nav-inner {
       width: 100%;
       max-width: 640px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
     }
 
     .nav-item {
-      background: transparent;
-      border: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
       color: var(--text-sub);
-      padding: 9px 4px;
-      border-radius: 12px;
+      padding: 12px 4px;
+      min-height: 64px;
+      border-radius: 15px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      gap: 4px;
       font-family: inherit;
-      transition: color 0.15s, background 0.15s;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
     }
 
-    .nav-item .nav-icon { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.1em; }
+    .nav-item .nav-icon {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .nav-item .nav-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
 
     .nav-item.active {
       color: #fff;
-      background: rgba(255, 77, 141, 0.16);
+      background: rgba(255, 77, 141, 0.2);
+      border-color: rgba(255, 77, 141, 0.52);
     }
 
+    /* モーダル共通 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1434,15 +1894,8 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; }
+    .modal-title { font-size: 1rem; font-weight: 700; }
     .modal-close {
       background: transparent;
       border: none;
@@ -1453,16 +1906,8 @@
     }
     .modal-close:hover { color: #fff; }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .field-label {
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      font-weight: 600;
-    }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.78rem; color: var(--text-sub); font-weight: 600; }
 
     select, .text-input, .text-area {
       width: 100%;
@@ -1475,14 +1920,8 @@
       font-family: inherit;
       outline: none;
     }
-    select:focus, .text-input:focus, .text-area:focus {
-      border-color: var(--accent-pink);
-    }
-    .text-area {
-      min-height: 92px;
-      resize: vertical;
-      line-height: 1.5;
-    }
+    select:focus, .text-input:focus, .text-area:focus { border-color: var(--accent-pink); }
+    .text-area { min-height: 92px; resize: vertical; line-height: 1.5; }
 
     .switch-row {
       display: flex;
@@ -1495,24 +1934,12 @@
       border-radius: 12px;
       cursor: pointer;
     }
-    .switch-row-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .switch-row-text { display: flex; flex-direction: column; gap: 2px; }
     .switch-row-title { font-size: 0.88rem; font-weight: 600; }
     .switch-row-desc { font-size: 0.74rem; color: var(--text-sub); }
-    .switch-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: #ff4d8d;
-      cursor: pointer;
-    }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: #ff4d8d; cursor: pointer; }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-    }
+    .modal-actions { display: flex; gap: 10px; }
 
     .picker-list {
       display: flex;
@@ -1535,35 +1962,43 @@
       font-weight: 600;
     }
     .picker-item:hover { border-color: rgba(255, 77, 141, 0.6); }
-    .picker-item.in-list {
-      border-color: #ff4d8d;
-      background: rgba(255, 77, 141, 0.14);
-    }
+    .picker-item.in-list { border-color: #ff4d8d; background: rgba(255, 77, 141, 0.14); }
 
-    .char-counter {
-      text-align: right;
-      font-size: 0.76rem;
-      color: var(--text-sub);
-    }
+    .char-counter { text-align: right; font-size: 0.76rem; color: var(--text-sub); }
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
-    /* ライブステージ演出 */
+    /* =========================================================
+       新ライブ開幕・特効演出（ステージ幕開け＆ペンライトの海）
+    ========================================================= */
     .live-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(ellipse 95% 70% at 50% 25%, #0b0e1a 0%, #030408 100%);
+      background: radial-gradient(ellipse 95% 70% at 50% 25%, #090c18 0%, #020307 100%);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 999;
       opacity: 0;
       overflow: hidden;
-      transition: opacity 0.16s ease;
+      transition: opacity 0.18s ease;
     }
 
     .live-overlay.show {
       display: flex;
       opacity: 1;
+    }
+
+    .stage-flash-veil {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.22s ease;
+    }
+    .live-overlay.phase-flash .stage-flash-veil {
+      opacity: 0.96;
     }
 
     .arena-camera {
@@ -1574,40 +2009,35 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: 14vh;
-      transform: scale(1) translateY(0);
-      transition: transform 0.42s cubic-bezier(0.55, 0.05, 0.68, 0.19), opacity 0.36s ease;
-      will-change: transform, opacity;
+      transform: scale(1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-
     .live-overlay.zoom-in .arena-camera {
-      transform: scale(2.8) translateY(12%);
-      opacity: 0;
+      transform: scale(1.22);
     }
 
+    /* 奥のステージ光＆スポットライト */
     .stage-sunburst {
       position: absolute;
-      top: -12%;
+      top: -10%;
       left: 50%;
       transform: translateX(-50%);
-      width: 140vw;
-      height: 82vh;
+      width: 145vw;
+      height: 85vh;
       background:
         repeating-conic-gradient(
-          from -6deg at 50% 34%,
-          var(--stage-ray, rgba(255, 255, 255, 0.08)) 0deg 4deg,
-          transparent 4deg 20deg
+          from -6deg at 50% 30%,
+          var(--stage-ray, rgba(255, 255, 255, 0.12)) 0deg 4deg,
+          transparent 4deg 18deg
         ),
-        radial-gradient(ellipse 68% 54% at 50% 34%, var(--stage-ambient, transparent) 0%, transparent 72%);
+        radial-gradient(ellipse 65% 52% at 50% 30%, var(--stage-ambient, rgba(255, 77, 141, 0.35)) 0%, transparent 72%);
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.4s ease;
       pointer-events: none;
       z-index: 1;
     }
-
-    .live-overlay.lit .stage-sunburst {
-      opacity: 1;
-    }
+    .live-overlay.phase-curtain .stage-sunburst { opacity: 1; }
 
     .laser-web {
       position: absolute;
@@ -1615,14 +2045,13 @@
       pointer-events: none;
       z-index: 2;
       opacity: 0;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.32s ease;
     }
-
-    .live-overlay.lit .laser-web { opacity: 1; }
+    .live-overlay.phase-curtain .laser-web { opacity: 1; }
 
     .laser-beam {
       position: absolute;
-      top: 16%;
+      top: 12%;
       left: 50%;
       width: 3px;
       height: 115vh;
@@ -1630,174 +2059,271 @@
       transform: translateX(-50%) rotate(var(--angle, 0deg));
       background: linear-gradient(
         180deg,
-        var(--stage-laser, rgba(255, 255, 255, 0.7)) 0%,
-        var(--stage-laser-soft, rgba(255, 255, 255, 0.25)) 52%,
+        var(--stage-laser, rgba(255, 255, 255, 0.82)) 0%,
+        var(--stage-laser-soft, rgba(255, 255, 255, 0.28)) 52%,
         transparent 100%
       );
-      box-shadow: 0 0 12px var(--stage-laser, rgba(255, 255, 255, 0.5));
-      filter: blur(0.6px);
+      box-shadow: 0 0 14px var(--stage-laser, rgba(255, 255, 255, 0.65));
+      filter: blur(0.5px);
+      animation: sweepLaser 1.5s ease-in-out infinite alternate;
+      animation-delay: var(--ldelay, 0s);
     }
 
-    .stage-screen-frame {
-      position: relative;
-      width: min(430px, 84vw);
-      aspect-ratio: 16 / 9;
-      border-radius: 18px;
-      background-color: #080a12;
-      background-image:
-        radial-gradient(circle at 50% 50%, var(--stage-screen-core, rgba(255, 77, 141, 0.34)) 0%, transparent 68%),
-        linear-gradient(160deg, var(--stage-screen-tint, rgba(139, 61, 255, 0.35)) 0%, rgba(8, 10, 18, 0.96) 60%, var(--stage-screen-tint, rgba(139, 61, 255, 0.28)) 100%);
-      border: 2.5px solid var(--stage-border, #f8fafc);
-      box-shadow:
-        0 0 34px var(--stage-glow, rgba(255, 255, 255, 0.45)),
-        0 0 76px var(--stage-ambient, rgba(255, 77, 141, 0.28)),
-        inset 0 0 28px rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      z-index: 5;
-      transform: scale(0.95);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    @keyframes sweepLaser {
+      0% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) - 9deg)); }
+      100% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) + 9deg)); }
     }
 
-    .live-overlay.lit .stage-screen-frame {
-      transform: scale(1);
+    /* ステージ中央の輝きコア（幕が開くと奥に見える光源） */
+    .stage-center-glow {
+      position: absolute;
+      top: 26%;
+      left: 50%;
+      width: 220px;
+      height: 220px;
+      transform: translate(-50%, -50%) scale(0.7);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        var(--stage-border, #ff4d8d) 36%,
+        transparent 72%
+      );
+      filter: blur(12px);
+      opacity: 0.35;
+      z-index: 2;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+    }
+    .live-overlay.phase-curtain .stage-center-glow {
+      transform: translate(-50%, -50%) scale(1.45);
+      opacity: 0.92;
     }
 
-    .stage-screen-frame::before {
-      content: "";
+    /* 左右に開くステージ幕（人が手で引いたような上下の時間差・たわみ表現） */
+    .stage-curtain-wrap {
       position: absolute;
       inset: 0;
-      background: repeating-linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.04) 0px 1px,
-        transparent 1px 4px
-      );
       pointer-events: none;
-      z-index: 2;
+      z-index: 5;
+      overflow: hidden;
     }
 
-    .live-overlay.is-original .stage-screen-frame::after {
-      content: "";
+    .curtain-panel {
       position: absolute;
-      inset: 7px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255, 224, 102, 0.85);
-      box-shadow: inset 0 0 14px rgba(255, 215, 0, 0.35);
-      pointer-events: none;
-      z-index: 3;
+      top: -4%;
+      bottom: -4%;
+      width: 51%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.24) 0px,
+          rgba(255, 255, 255, 0.16) 15px,
+          rgba(0, 0, 0, 0.32) 32px,
+          rgba(255, 255, 255, 0.08) 48px
+        ),
+        linear-gradient(
+          180deg,
+          var(--curtain-dark, #1e1b2e) 0%,
+          var(--curtain-main, #ff4d8d) 35%,
+          var(--curtain-main, #ff4d8d) 70%,
+          var(--curtain-dark, #0f172a) 100%
+        );
+      will-change: transform, clip-path;
     }
 
-    .hud-countdown-wrap {
-      position: relative;
-      width: 150px;
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 620px;
-      transform-style: preserve-3d;
-      z-index: 4;
+    .curtain-left {
+      left: 0;
+      transform-origin: top left;
+      border-right: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.55));
+      box-shadow:
+        inset -16px 0 28px rgba(0, 0, 0, 0.55),
+        4px 0 22px var(--stage-glow, rgba(255, 77, 141, 0.5));
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
 
-    .hud-ring-outer {
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 2px solid var(--stage-border, #fff);
-      border-top-color: transparent;
-      border-bottom-color: transparent;
-      box-shadow: 0 0 22px var(--stage-glow, rgba(255, 255, 255, 0.55));
-      animation: spinHudOuter 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    .curtain-right {
+      right: 0;
+      transform-origin: top right;
+      border-left: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.55));
+      box-shadow:
+        inset 16px 0 28px rgba(0, 0, 0, 0.55),
+        -4px 0 22px var(--stage-glow, rgba(255, 77, 141, 0.5));
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
 
-    .hud-ring-inner {
-      position: absolute;
-      inset: 20px;
-      border-radius: 50%;
-      border: 1.5px dashed var(--stage-border, rgba(255, 255, 255, 0.8));
-      opacity: 0.72;
-      animation: spinHudInner 2.4s linear infinite reverse;
+    .live-overlay.phase-curtain .curtain-left {
+      animation: humanPullCurtainLeft 1.35s cubic-bezier(0.25, 0.9, 0.3, 1) forwards;
+    }
+    .live-overlay.phase-curtain .curtain-right {
+      animation: humanPullCurtainRight 1.35s cubic-bezier(0.25, 0.9, 0.3, 1) forwards;
     }
 
-    .hud-crosshair-h,
-    .hud-crosshair-v {
-      position: absolute;
-      background: var(--stage-border, rgba(255, 255, 255, 0.45));
-      opacity: 0.36;
-    }
-    .hud-crosshair-h {
-      width: 176px;
-      height: 1px;
-    }
-    .hud-crosshair-v {
-      width: 1px;
-      height: 176px;
-    }
-
-    .hud-count-num {
-      position: relative;
-      font-family: "Arial Black", "Impact", ui-sans-serif, system-ui, sans-serif;
-      font-size: 3.1rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      transform-style: preserve-3d;
-      text-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.85),
-        0 2px 0 rgba(203, 213, 225, 0.75),
-        0 3px 0 rgba(148, 163, 184, 0.65),
-        0 4px 0 rgba(100, 116, 139, 0.55),
-        0 5px 0 rgba(51, 65, 85, 0.5),
-        0 6px 10px rgba(0, 0, 0, 0.75),
-        0 0 18px var(--stage-border, #ffffff),
-        0 0 36px var(--stage-glow, rgba(255, 255, 255, 0.85));
-      will-change: transform, opacity;
-    }
-
-    .hud-count-num.spin-3d {
-      animation: count3DSpinInOut 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes count3DSpinInOut {
+    @keyframes humanPullCurtainLeft {
       0% {
-        opacity: 0;
-        transform: translateZ(-140px) rotateY(-165deg) rotateX(18deg) scale(0.45);
+        transform: translateX(0%) scaleX(1);
+        clip-path: polygon(0 0, 100% 0, 100% 55%, 100% 100%, 0 100%);
       }
       24% {
-        opacity: 1;
-        transform: translateZ(24px) rotateY(10deg) rotateX(-4deg) scale(1.14);
+        transform: translateX(-8%) scaleX(0.94);
+        clip-path: polygon(0 0, 96% 0, 82% 58%, 74% 100%, 0 100%);
       }
-      42% {
-        opacity: 1;
-        transform: translateZ(14px) rotateY(-3deg) rotateX(0deg) scale(1.04);
+      58% {
+        transform: translateX(-38%) scaleX(0.76);
+        clip-path: polygon(0 0, 92% 0, 72% 55%, 62% 100%, 0 100%);
       }
-      76% {
-        opacity: 1;
-        transform: translateZ(18px) rotateY(8deg) rotateX(2deg) scale(1.06);
+      85% {
+        transform: translateX(-74%) scaleX(0.56);
+        clip-path: polygon(0 0, 96% 0, 88% 55%, 84% 100%, 0 100%);
       }
       100% {
-        opacity: 0;
-        transform: translateZ(-90px) rotateY(150deg) rotateX(-14deg) scale(0.6);
+        transform: translateX(-88%) scaleX(0.46);
+        clip-path: polygon(0 0, 100% 0, 96% 55%, 94% 100%, 0 100%);
       }
     }
 
-    @keyframes spinHudOuter {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes humanPullCurtainRight {
+      0% {
+        transform: translateX(0%) scaleX(1);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 55%);
+      }
+      24% {
+        transform: translateX(8%) scaleX(0.94);
+        clip-path: polygon(4% 0, 100% 0, 100% 100%, 26% 100%, 18% 58%);
+      }
+      58% {
+        transform: translateX(38%) scaleX(0.76);
+        clip-path: polygon(8% 0, 100% 0, 100% 100%, 38% 100%, 28% 55%);
+      }
+      85% {
+        transform: translateX(74%) scaleX(0.56);
+        clip-path: polygon(4% 0, 100% 0, 100% 100%, 16% 100%, 12% 55%);
+      }
+      100% {
+        transform: translateX(88%) scaleX(0.46);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 6% 100%, 4% 55%);
+      }
     }
 
-    @keyframes spinHudInner {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* 幕が開く前の合わせ目の光漏れ */
+    .curtain-seam-light {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      transform: translateX(-50%);
+      background: #ffffff;
+      box-shadow: 0 0 22px 6px var(--stage-border, #ff4d8d), 0 0 44px 12px #ffffff;
+      opacity: 0.85;
+      animation: seamPulse 0.45s ease-in-out infinite alternate;
+      transition: opacity 0.2s ease;
+      z-index: 6;
+    }
+    @keyframes seamPulse {
+      0% { opacity: 0.45; transform: translateX(-50%) scaleX(0.8); }
+      100% { opacity: 1; transform: translateX(-50%) scaleX(1.6); }
     }
 
+    .live-overlay.phase-curtain .curtain-seam-light {
+      opacity: 0;
+    }
+
+    /* 上部のステージ幕飾り（バランス／アーチ） */
+    .curtain-top-valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: linear-gradient(180deg, rgba(5, 7, 14, 0.96) 0%, var(--curtain-dark, #1e1b2e) 85%, transparent 100%);
+      border-bottom: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.35));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      z-index: 7;
+    }
+
+    /* オリジナル曲（ORIGINAL MV）専用のゴールド豪華演出 */
+    .live-overlay.is-original .curtain-left,
+    .live-overlay.is-original .curtain-right {
+      border-color: #ffd000;
+      box-shadow:
+        inset 0 0 36px rgba(255, 208, 0, 0.28),
+        0 0 28px rgba(255, 208, 0, 0.65);
+    }
+    .live-overlay.is-original .curtain-top-valance {
+      border-bottom: 3px solid #ffd000;
+      box-shadow: 0 8px 28px rgba(255, 208, 0, 0.45);
+    }
+    .live-overlay.is-original .curtain-seam-light {
+      width: 6px;
+      background: #fffbeb;
+      box-shadow: 0 0 26px 8px #ffd000, 0 0 54px 16px #ff9900;
+    }
+    .live-overlay.is-original .stage-sunburst {
+      background:
+        repeating-conic-gradient(
+          from -6deg at 50% 30%,
+          rgba(255, 215, 0, 0.24) 0deg 5deg,
+          transparent 5deg 18deg
+        ),
+        radial-gradient(ellipse 70% 55% at 50% 30%, rgba(255, 208, 0, 0.48) 0%, transparent 72%);
+    }
+    .live-overlay.is-original .laser-beam {
+      background: linear-gradient(180deg, #ffd000 0%, rgba(255, 180, 0, 0.35) 55%, transparent 100%);
+      box-shadow: 0 0 16px rgba(255, 208, 0, 0.85);
+    }
+
+    /* ヒラヒラ舞い落ちる紙吹雪レイヤー（3D回転＋左右スイング） */
+    .stage-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+      overflow: hidden;
+      perspective: 600px;
+    }
+    .fx-confetti {
+      position: absolute;
+      top: -18px;
+      left: var(--fx-x, 50%);
+      width: var(--fx-w, 10px);
+      height: var(--fx-h, 6px);
+      border-radius: 2px;
+      background: var(--fx-col, #ffd000);
+      box-shadow: 0 0 6px var(--fx-col, #ffd000);
+      opacity: 0;
+      animation: confettiFlutter var(--fx-dur, 2.2s) ease-in-out forwards;
+      animation-delay: var(--fx-delay, 0s);
+    }
+    @keyframes confettiFlutter {
+      0% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      30% {
+        transform: translate3d(var(--sway1, 26px), 24vh, 20px) rotateX(160deg) rotateY(90deg) rotateZ(45deg);
+      }
+      58% {
+        transform: translate3d(var(--sway2, -30px), 50vh, -15px) rotateX(340deg) rotateY(210deg) rotateZ(-35deg);
+      }
+      84% {
+        transform: translate3d(var(--sway3, 22px), 74vh, 15px) rotateX(510deg) rotateY(310deg) rotateZ(55deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(var(--sway4, -14px), 96vh, 0px) rotateX(680deg) rotateY(420deg) rotateZ(-20deg);
+        opacity: 0;
+      }
+    }
+
+    /* 客席のペンライトの海（幕の手前に配置） */
     .audience-sea {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 3;
+      z-index: 9;
     }
 
     .light-orb {
@@ -1814,12 +2340,13 @@
         var(--orb-glow, rgba(255, 77, 141, 0)) 74%
       );
       filter: blur(var(--blur, 2px));
-      transform: translate(-50%, -50%) scale(0.5);
+      transform: translate(-50%, -50%) scale(0.3);
       opacity: 0;
-      transition: opacity 0.24s ease, transform 0.28s ease;
+      transition: opacity 0.3s ease, transform 0.34s ease;
+      transition-delay: var(--wave-delay, 0s);
     }
 
-    .live-overlay.lit .light-orb {
+    .live-overlay.phase-lights .light-orb {
       opacity: var(--op, 0.85);
       animation: floatBokeh var(--dur, 1.1s) ease-in-out infinite alternate;
       animation-delay: var(--delay, 0s);
@@ -1827,7 +2354,7 @@
 
     @keyframes floatBokeh {
       0% { transform: translate(-50%, -50%) translateY(4px) scale(0.92); }
-      100% { transform: translate(-50%, -50%) translateY(-8px) scale(1.12); }
+      100% { transform: translate(-50%, -50%) translateY(-9px) scale(1.14); }
     }
 
     /* 報告ボタン・収録確認モーダル */
@@ -1853,11 +2380,7 @@
       border-color: rgba(255, 255, 255, 0.12);
       cursor: default;
     }
-    .report-reason-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .report-reason-list { display: flex; flex-direction: column; gap: 8px; }
     .report-reason-opt {
       display: flex;
       align-items: center;
@@ -1871,11 +2394,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .report-reason-opt input[type="radio"] {
-      accent-color: #ff4d8d;
-      width: 17px;
-      height: 17px;
-    }
+    .report-reason-opt input[type="radio"] { accent-color: #ff4d8d; width: 17px; height: 17px; }
+
     .catalog-result-box {
       display: flex;
       flex-direction: column;
@@ -1897,26 +2417,11 @@
       gap: 3px;
       cursor: pointer;
     }
-    .catalog-hit-item:hover {
-      border-color: rgba(255, 77, 141, 0.55);
-    }
-    .catalog-hit-item.is-unexplored {
-      cursor: default;
-      opacity: 0.88;
-    }
-    .catalog-hit-item.is-unexplored:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-    .catalog-hit-meta {
-      font-size: 0.7rem;
-      color: var(--text-sub);
-    }
-    .catalog-hit-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.35;
-    }
+    .catalog-hit-item:hover { border-color: rgba(255, 77, 141, 0.55); }
+    .catalog-hit-item.is-unexplored { cursor: default; opacity: 0.88; }
+    .catalog-hit-item.is-unexplored:hover { border-color: rgba(255, 255, 255, 0.12); }
+    .catalog-hit-meta { font-size: 0.7rem; color: var(--text-sub); }
+    .catalog-hit-title { font-size: 0.84rem; font-weight: 700; color: #f8fafc; line-height: 1.35; }
     .catalog-status-bar {
       font-size: 0.78rem;
       color: #cbd5e1;
@@ -1934,14 +2439,8 @@
       font-weight: 700;
       vertical-align: middle;
     }
-    .catalog-status-badge.unexplored {
-      background: rgba(255, 255, 255, 0.1);
-      color: #94a3b8;
-    }
-    .catalog-status-badge.discovered {
-      background: rgba(255, 77, 141, 0.18);
-      color: #fda4af;
-    }
+    .catalog-status-badge.unexplored { background: rgba(255, 255, 255, 0.1); color: #94a3b8; }
+    .catalog-status-badge.discovered { background: rgba(255, 77, 141, 0.18); color: #fda4af; }
     .request-box-divider {
       border-top: 1px dashed rgba(255, 255, 255, 0.16);
       padding-top: 14px;
@@ -1964,6 +2463,7 @@
     <div id="errorBanner" class="error-banner"></div>
   </header>
 
+  <!-- STAGE画面（ホーム） -->
   <div id="stageScreen" class="screen active">
     <div class="ticket-stage-wrap">
       <button id="ticketDrawBtn" class="ticket-btn" type="button" onclick="drawGacha()">
@@ -1995,15 +2495,43 @@
       </div>
     </div>
 
+    <!-- MY #1 FAVORITE（お気に入り＋デコ） -->
     <div class="panel">
       <div class="section-title-row">
         <div class="section-title">MY #1 FAVORITE</div>
-        <div class="section-sub">一番お気に入りの1曲</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="section-sub">一番お気に入りの1曲</span>
+          <button id="openFavDecoBtn" class="ghost-btn" type="button" style="display:none; padding:4px 10px; font-size:0.72rem;" onclick="openFavDecoModal()">デコる</button>
+        </div>
       </div>
       <div id="topFavContainer"></div>
     </div>
+
+    <!-- TODAY'S PICK（今日の一曲） -->
+    <div class="panel">
+      <div class="section-title-row">
+        <div class="section-title">TODAY'S PICK</div>
+        <div class="section-sub" id="dailyPickDateLabel">今日の一曲</div>
+      </div>
+      <div id="dailyPickContainer"></div>
+    </div>
   </div>
 
+  <!-- NEW画面（今月の新曲） -->
+  <div id="newScreen" class="screen">
+    <div class="panel">
+      <div class="section-title-row">
+        <div class="section-title" id="newScreenTitle">今月の新曲</div>
+        <div class="section-sub" id="newScreenCount">読み込み中...</div>
+      </div>
+      <div class="section-sub" style="line-height:1.5;">
+        今月アップされた楽曲の一覧です。ガチャで引き当てて「DISCOVERED」になると、ここからいつでも再生できるようになります！
+      </div>
+      <div id="newSongsContainer"></div>
+    </div>
+  </div>
+
+  <!-- SETLIST画面 -->
   <div id="setlistScreen" class="screen">
     <div class="setlist-tabs-wrap" id="setlistTabsWrap"></div>
 
@@ -2032,8 +2560,15 @@
     </div>
   </div>
 
+  <!-- HISTORY画面（チケット半券 ＋ ログアルバム切り替え） -->
   <div id="historyScreen" class="screen">
-    <div class="panel">
+    <div class="history-subtabs">
+      <button id="tabStubsBtn" class="history-subtab-btn active" type="button" onclick="switchHistorySubTab('stubs')">チケット半券</button>
+      <button id="tabAlbumBtn" class="history-subtab-btn" type="button" onclick="switchHistorySubTab('album')">ログアルバム</button>
+    </div>
+
+    <!-- サブタブ1：チケット半券一覧 -->
+    <div id="historyStubsView" class="panel">
       <div class="discovery-box">
         <div class="discovery-numbers" style="align-items:center; gap:8px;">
           <span>出会った曲 <strong id="histDiscoveredCount">0</strong>曲</span>
@@ -2115,16 +2650,28 @@
 
       <div id="historyListContainer"></div>
 
-      <div id="adminResetWrap" style="margin-top:4px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); text-align:right;">
+      <div style="margin-top:4px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); text-align:right;">
         <button class="clear-filter-btn show" type="button" onclick="resetHistoryData()" style="font-size:0.72rem; opacity:0.65;">
           履歴をリセット
         </button>
       </div>
     </div>
+
+    <!-- サブタブ2：ログアルバム（スタンプ帳） -->
+    <div id="historyAlbumView" class="panel" style="display:none;">
+      <div class="album-nav-bar">
+        <button id="albumPrevBtn" class="ghost-btn" type="button" onclick="turnAlbumPage(-1)">◀ 前へ</button>
+        <select id="albumPageSelect" class="album-page-select" onchange="jumpAlbumPage(this.value)"></select>
+        <button id="albumNextBtn" class="ghost-btn" type="button" onclick="turnAlbumPage(1)">次へ ▶</button>
+      </div>
+      <div id="albumPageBody"></div>
+    </div>
   </div>
 
+  <!-- RESULT画面 -->
   <div id="resultScreen" class="screen">
     <div id="resultCard" class="result-card">
+      <div id="resultAfterglowLayer" class="result-afterglow-layer"></div>
       <div class="badges" id="badgesArea"></div>
       <div class="song-title" id="songTitle"></div>
       <div class="song-meta" id="songMeta"></div>
@@ -2177,20 +2724,29 @@
     </div>
   </div>
 
+  <!-- 下部ナビゲーション（4タブ大型） -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button id="navStage" class="nav-item active" type="button" onclick="navigateTo('stage')">
         <span class="nav-icon">STAGE</span>
+        <span class="nav-sub">ガチャ</span>
+      </button>
+      <button id="navNew" class="nav-item" type="button" onclick="navigateTo('new')">
+        <span class="nav-icon">NEW</span>
+        <span class="nav-sub">今月の新曲</span>
       </button>
       <button id="navSetlist" class="nav-item" type="button" onclick="navigateTo('setlist')">
         <span class="nav-icon">SETLIST</span>
+        <span class="nav-sub">セトリ</span>
       </button>
       <button id="navHistory" class="nav-item" type="button" onclick="navigateTo('history')">
         <span class="nav-icon">HISTORY</span>
+        <span class="nav-sub">履歴・図鑑</span>
       </button>
     </div>
   </nav>
 
+  <!-- 絞り込みモーダル -->
   <div id="filterModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'filterModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -2238,6 +2794,47 @@
     </div>
   </div>
 
+  <!-- お気に入りデコレーションモーダル -->
+  <div id="favDecoModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'favDecoModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">お気に入りカードをデコる</div>
+        <button class="modal-close" type="button" onclick="closeModal('favDecoModal')">x</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">フレームスタイル</label>
+        <div class="deco-choice-grid" id="decoFrameChoices">
+          <button type="button" class="deco-choice-btn" data-val="normal" onclick="selectFavDecoFrame('normal')">ノーマル発光枠</button>
+          <button type="button" class="deco-choice-btn" data-val="gold" onclick="selectFavDecoFrame('gold')">ゴールドステージ</button>
+          <button type="button" class="deco-choice-btn" data-val="ticket" onclick="selectFavDecoFrame('ticket')">ライブチケット風</button>
+          <button type="button" class="deco-choice-btn" data-val="neon" onclick="selectFavDecoFrame('neon')">ネオンサイン</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">舞うエフェクト</label>
+        <div class="deco-choice-grid" id="decoEffectChoices">
+          <button type="button" class="deco-choice-btn" data-val="none" onclick="selectFavDecoEffect('none')">なし</button>
+          <button type="button" class="deco-choice-btn" data-val="sparkle" onclick="selectFavDecoEffect('sparkle')">キラキラ光粉</button>
+          <button type="button" class="deco-choice-btn" data-val="confetti" onclick="selectFavDecoEffect('confetti')">紙吹雪</button>
+          <button type="button" class="deco-choice-btn" data-val="symbol" onclick="selectFavDecoEffect('symbol')">音符・星</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="favDecoRibbonInput">推しコメント帯（任意・30文字まで）</label>
+        <input id="favDecoRibbonInput" class="text-input" type="text" maxlength="30" placeholder="例：サビのハモリが最高すぎる1曲！">
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary-btn" type="button" onclick="resetFavDeco()">初期に戻す</button>
+        <button class="primary-btn" type="button" style="padding:12px;" onclick="saveFavDeco()">デコを保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- セトリ追加モーダル -->
   <div id="addToSetlistModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'addToSetlistModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -2252,6 +2849,7 @@
     </div>
   </div>
 
+  <!-- セトリ作成・編集モーダル -->
   <div id="setlistEditModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'setlistEditModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -2273,6 +2871,7 @@
     </div>
   </div>
 
+  <!-- シェアモーダル -->
   <div id="shareModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'shareModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -2301,6 +2900,7 @@
     </div>
   </div>
 
+  <!-- 動画報告モーダル -->
   <div id="reportModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'reportModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -2340,6 +2940,7 @@
     </div>
   </div>
 
+  <!-- 収録確認＆リクエストモーダル -->
   <div id="catalogModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'catalogModal')">
     <div class="modal-card" style="max-width: 500px;">
       <div class="modal-header">
@@ -2432,20 +3033,23 @@
     </div>
   </div>
 
+  <!-- 新ライブ開幕・特効演出オーバーレイ -->
   <div id="liveOverlay" class="live-overlay">
+    <div class="stage-flash-veil"></div>
     <div class="arena-camera">
       <div class="stage-sunburst"></div>
       <div class="laser-web" id="laserWeb"></div>
-      <div class="audience-sea" id="audienceSea"></div>
-      <div class="stage-screen-frame">
-        <div class="hud-countdown-wrap">
-          <div class="hud-ring-outer"></div>
-          <div class="hud-ring-inner"></div>
-          <div class="hud-crosshair-h"></div>
-          <div class="hud-crosshair-v"></div>
-          <div class="hud-count-num" id="hudCountNum">03</div>
-        </div>
+      <div class="stage-center-glow"></div>
+
+      <div class="stage-curtain-wrap">
+        <div class="curtain-top-valance"></div>
+        <div class="curtain-panel curtain-left"></div>
+        <div class="curtain-panel curtain-right"></div>
+        <div class="curtain-seam-light"></div>
       </div>
+
+      <div class="stage-fx-layer" id="stageFxLayer"></div>
+      <div class="audience-sea" id="audienceSea"></div>
     </div>
   </div>
 
@@ -2455,21 +3059,23 @@
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=1003&single=true&output=csv'
     ];
-
-    /* 報告・リクエスト受信用のGASウェブアプリURL */
     const GAS_REPORT_API_URL = 'https://script.google.com/macros/s/AKfycbxE0rx_0D6CzItKQrvlcvcawDCkmiFAsY-prA_r463Ocde0zMbJK0s2fWabKfbPLSd78Q/exec';
 
     const OLD_FAV_KEY = 'stpr_gacha_favorites_v1';
     const SETLISTS_KEY = 'stpr_gacha_setlists_v2';
     const HISTORY_KEY = 'stpr_gacha_history_v2';
     const TOP_FAV_KEY = 'stpr_gacha_top_fav_v2';
+    const TOP_FAV_DECO_KEY = 'stpr_gacha_top_fav_deco_v1';
     const VISITS_KEY = 'stpr_gacha_visits_v1';
-    const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v1';
+    const DRAW_COUNT_KEY = 'stpr_gacha_draw_count_v1';
+    const PINNED_CREATORS_KEY = 'stpr_gacha_pinned_creators_v1';
     const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
+    const BUNDLE_CACHE_KEY = 'stpr_gacha_bundle_cache_v3';
 
     let cachedBundle = null;
     let arenaBuilt = false;
     let currentSong = null;
+    let isCurrentSongDailyPick = false;
     let activePage = 'stage';
     let previousPage = 'stage';
 
@@ -2483,9 +3089,15 @@
     let activeSetlistId = null;
     let historyList = [];
     let topFavorite = null;
+    let topFavDeco = { frame: 'normal', effect: 'none', ribbon: '' };
+    let tempDecoDraft = { frame: 'normal', effect: 'none', ribbon: '' };
     let visitMap = {};
+    let totalDrawsCount = 0;
+    let pinnedCreators = [];
     let reportedVideoSet = new Set();
 
+    let historySubTab = 'stubs';
+    let currentAlbumPageIndex = 0;
     let historyDisplayLimit = 10;
     let lastRequestSentAt = 0;
 
@@ -2499,267 +3111,157 @@
 
     window.addEventListener('load', function() {
       const localCached = loadJson(BUNDLE_CACHE_KEY, null);
-      if (localCached && Array.isArray(localCached.songs) && localCached.songs.length > 0) {
+      if (localCached && localCached.songs && localCached.songs.length > 0) {
         cachedBundle = localCached;
-        renderStage();
-        renderHistoryPage();
+        renderAll();
         updateFilterPreviewCount();
       }
-
-      loadBundleFromGoogleSheetsCsv()
-        .then(function(bundle) {
-          cachedBundle = bundle;
-          saveJson(BUNDLE_CACHE_KEY, bundle);
-          renderStage();
-          renderHistoryPage();
-          updateFilterPreviewCount();
-        })
-        .catch(function(err) {
-          if (!cachedBundle) {
-            showError('楽曲データの読み込みに失敗しました: ' + err.message);
-          }
-        });
+      fetchMasterBundleFromCsv();
     });
 
-    /* GASウェブアプリへPOST送信する共通関数 */
-    async function postToGasApi(payload) {
-      const res = await fetch(GAS_REPORT_API_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        throw new Error('HTTP ' + res.status);
-      }
-      return await res.json();
-    }
-
-    /* CSVテキストパーサー（ダブルクォート・カンマ・改行対応） */
     function parseCsvRows(text) {
       const rows = [];
       let row = [];
-      let cell = '';
+      let cur = '';
       let inQuotes = false;
-
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
         const next = text[i + 1];
-
         if (inQuotes) {
           if (ch === '"' && next === '"') {
-            cell += '"';
+            cur += '"';
             i++;
           } else if (ch === '"') {
             inQuotes = false;
           } else {
-            cell += ch;
+            cur += ch;
           }
         } else {
           if (ch === '"') {
             inQuotes = true;
           } else if (ch === ',') {
-            row.push(cell);
-            cell = '';
+            row.push(cur);
+            cur = '';
           } else if (ch === '\r' && next === '\n') {
-            row.push(cell);
+            row.push(cur);
             rows.push(row);
             row = [];
-            cell = '';
+            cur = '';
             i++;
           } else if (ch === '\n' || ch === '\r') {
-            row.push(cell);
+            row.push(cur);
             rows.push(row);
             row = [];
-            cell = '';
+            cur = '';
           } else {
-            cell += ch;
+            cur += ch;
           }
         }
       }
-      if (cell.length > 0 || row.length > 0) {
-        row.push(cell);
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur);
         rows.push(row);
       }
       return rows;
     }
 
-    function getDefaultColorConfig() {
-      return {
-        group: {
-          'すとぷり': '#FF6B95',
-          '騎士X - Knight X -': '#3D424D',
-          'Knight A - 騎士A -': '#3D424D',
-          'AMPTAKxCOLORS': '#FFA01C',
-          'Meteorites': '#9B6BFF',
-          'すにすて': '#7CE0FF',
-          'とぅるりぷ': '#F23838',
-          'other': '#FFFFFF'
-        },
-        artist: {
-          'ころん': '#00B2FF',
-          'るぅと': '#FFE000',
-          'ジェル': '#FF6D00',
-          '莉犬': '#FF1736',
-          'しゆん': '#00C875',
-          'タケヤキ翔': '#F8FAFC',
-          'ばぁう': '#D90036',
-          'てるとくん': '#FF5CA8',
-          'あっきぃ': '#FED600',
-          'まぜ太': '#7850FF',
-          'ぷりっつ': '#65E600',
-          'ちぐさくん': '#00AADD',
-          'あっと': '#E60000',
-          'けちゃ': '#FE629F',
-          '心音': '#8A2BE2',
-          'ロゼ': '#FF002B',
-          'Lapis': '#1CC5FF',
-          'メルト・ダ・テンシ': '#F8FAFC',
-          'みかさくん': '#FF3B9A',
-          '明雷らいと': '#FFD000',
-          'にしき': '#FFFFFF',
-          'らお': '#FF2438',
-          'だいきり': '#FFE100',
-          'たちばな': '#0055FF',
-          'ゆたくん': '#00C8FF',
-          'やなと': '#FFE600',
-          'おさでい': '#1ED4FF',
-          'そあら': '#38BDF8',
-          'ものくろ': '#F4F7FA',
-          'パルオ': '#FF5789',
-          'つきしろやしろ。': '#8E3DFF',
-          'はりま': '#FF5E1A',
-          'まひろまる。': '#FFC800',
-          'さとみ': '#FF75B5',
-          'ななもり。': '#9B51E0',
-          'まひとくん': '#29D0FF'
-        },
-        groupMembers: {
-          'すとぷり': ['#00B2FF', '#FFE000', '#FF6D00', '#FF1736'],
-          '騎士X - Knight X -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
-          'Knight A - 騎士A -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
-          'AMPTAKxCOLORS': ['#FED600', '#7850FF', '#65E600', '#00AADD', '#E60000', '#FE629F'],
-          'Meteorites': ['#8A2BE2', '#FF002B', '#1CC5FF', '#F8FAFC', '#FF3B9A', '#FFD000'],
-          'すにすて': ['#FFFFFF', '#FF2438', '#FFE100', '#0055FF', '#00C8FF', '#FFE600', '#1ED4FF'],
-          'とぅるりぷ': ['#38BDF8', '#F4F7FA', '#FF5789', '#8E3DFF', '#FF5E1A', '#FFC800']
+    async function fetchMasterBundleFromCsv() {
+      try {
+        const [songsRes, colorsRes] = await Promise.all([
+          fetch(SHEET_CSV_URLS[0] + '&t=' + Date.now()),
+          fetch(SHEET_CSV_URLS[1] + '&t=' + Date.now())
+        ]);
+        if (!songsRes.ok || !colorsRes.ok) {
+          throw new Error('スプレッドシートCSVの取得に失敗しました');
         }
-      };
-    }
+        const [songsCsv, colorsCsv] = await Promise.all([
+          songsRes.text(),
+          colorsRes.text()
+        ]);
 
-    async function loadBundleFromGoogleSheetsCsv() {
-      const texts = await Promise.all(
-        SHEET_CSV_URLS.map(async function(url) {
-          const res = await fetch(url, { cache: 'no-cache' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return await res.text();
-        })
-      );
+        const songRows = parseCsvRows(songsCsv);
+        const colorRows = parseCsvRows(colorsCsv);
 
-      let songRows = null;
-      let colorRows = null;
+        const groupColors = {};
+        const artistColors = {};
+        const groupMembers = {};
 
-      texts.forEach(function(csvText) {
-        const parsed = parseCsvRows(csvText);
-        if (!parsed || parsed.length < 2) return;
-        const header = parsed[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
-        if (header.indexOf('対象名') !== -1 || header.indexOf('カラーコード') !== -1) {
-          colorRows = parsed;
-        } else {
-          songRows = parsed;
-        }
-      });
-
-      if (!songRows || songRows.length < 2) {
-        throw new Error('楽曲CSVデータが空です');
-      }
-
-      const colors = getDefaultColorConfig();
-      if (colorRows && colorRows.length >= 2) {
-        const dynamicMembers = {};
         for (let i = 1; i < colorRows.length; i++) {
           const r = colorRows[i];
-          const name = String(r[0] || '').trim();
-          const kind = String(r[1] || '').trim();
-          const hex = String(r[3] || '').trim();
-          const belongsTo = String(r[5] || '').trim();
-
-          if (name && hex.indexOf('#') === 0) {
-            if (kind === 'グループ') {
-              colors.group[name] = hex;
-            } else {
-              colors.artist[name] = hex;
-              if (belongsTo) {
-                if (!dynamicMembers[belongsTo]) dynamicMembers[belongsTo] = [];
-                if (dynamicMembers[belongsTo].indexOf(hex) === -1) {
-                  dynamicMembers[belongsTo].push(hex);
-                }
-              }
+          if (!r || r.length < 3) continue;
+          const kind = String(r[0] || '').trim();
+          const name = String(r[1] || '').trim();
+          const hex = String(r[2] || '').trim();
+          const grp = String(r[3] || '').trim();
+          if (!name || !hex) continue;
+          if (kind === 'グループ') {
+            groupColors[name] = hex;
+          } else if (kind === '個人') {
+            artistColors[name] = hex;
+            if (grp) {
+              if (!groupMembers[grp]) groupMembers[grp] = [];
+              if (groupMembers[grp].indexOf(hex) === -1) groupMembers[grp].push(hex);
             }
           }
         }
-        Object.keys(dynamicMembers).forEach(function(gKey) {
-          if (dynamicMembers[gKey].length > 0) {
-            colors.groupMembers[gKey] = dynamicMembers[gKey];
-          }
-        });
-      }
 
-      /* ヘッダー自動検出（7列公開シート・10列マスタどちらにも対応） */
-      const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
-      let colPosted = h0.indexOf('posted_at');
-      let colGroup = h0.indexOf('group');
-      let colArtist = h0.indexOf('artist');
-      let colType = h0.indexOf('type');
-      let colTitle = h0.indexOf('title');
-      let colVideoId = h0.indexOf('video_id');
-      let colSubCat = h0.indexOf('sub_category');
-      let colActive = h0.indexOf('is_active');
+        const songs = [];
+        for (let i = 1; i < songRows.length; i++) {
+          const r = songRows[i];
+          if (!r || r.length < 10) continue;
+          const isActive = String(r[9] || '').trim().toUpperCase();
+          if (isActive !== 'TRUE') continue;
 
-      if (colTitle === -1) {
-        colPosted = 0; colGroup = 1; colArtist = 2; colType = 3;
-        colTitle = 4; colVideoId = 5; colSubCat = 6;
-      }
+          const videoId = String(r[7] || '').trim();
+          const title = String(r[4] || '').trim();
+          if (!videoId || !title) continue;
 
-      const songs = [];
-      for (let i = 1; i < songRows.length; i++) {
-        const row = songRows[i];
-        if (!row || row.length < 5) continue;
-
-        if (colActive !== -1 && colActive < row.length) {
-          const act = String(row[colActive] || '').trim().toUpperCase();
-          if (act === 'FALSE' || act === '0' || act === '無効') continue;
+          songs.push({
+            d: String(r[0] || '').trim(),
+            g: String(r[1] || '').trim(),
+            a: String(r[2] || '').trim(),
+            t: String(r[3] || '').trim(),
+            n: title,
+            c: String(r[6] || '').trim(),
+            v: videoId
+          });
         }
 
-        const videoId = String(row[colVideoId] || '').trim();
-        const title = String(row[colTitle] || '').trim();
-        if (!videoId || !title) continue;
-
-        const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
-        const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
-        const artist = (colArtist !== -1) ? (String(row[colArtist] || group).trim() || group) : group;
-        let type = (colType !== -1) ? String(row[colType] || '').trim() : '';
-        if (!type) type = (artist === group) ? 'グループ' : '個人';
-        const subCategory = (colSubCat !== -1) ? (String(row[colSubCat] || 'その他・未分類').trim() || 'その他・未分類') : 'その他・未分類';
-
-        songs.push({
-          d: postedAt,
-          g: group,
-          a: artist,
-          t: type,
-          n: title,
-          v: videoId,
-          c: subCategory
-        });
+        cachedBundle = {
+          songs: songs,
+          colors: {
+            group: groupColors,
+            artist: artistColors,
+            groupMembers: groupMembers
+          }
+        };
+        saveJson(BUNDLE_CACHE_KEY, cachedBundle);
+        renderAll();
+        updateFilterPreviewCount();
+      } catch (err) {
+        if (!cachedBundle) {
+          showError('楽曲データの読み込みに失敗しました: ' + err.message);
+        }
       }
+    }
 
-      return { songs: songs, colors: colors };
+    async function postToGasApi(payload) {
+      const res = await fetch(GAS_REPORT_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
     }
 
     function initState() {
       historyList = loadJson(HISTORY_KEY, []);
       topFavorite = loadJson(TOP_FAV_KEY, null);
+      topFavDeco = Object.assign({ frame: 'normal', effect: 'none', ribbon: '' }, loadJson(TOP_FAV_DECO_KEY, {}));
       visitMap = loadJson(VISITS_KEY, {});
+      totalDrawsCount = Number(loadJson(DRAW_COUNT_KEY, historyList.length)) || historyList.length;
+      pinnedCreators = loadJson(PINNED_CREATORS_KEY, []);
       reportedVideoSet = new Set(loadJson(REPORTED_VIDEOS_KEY, []));
       setlists = loadJson(SETLISTS_KEY, null);
 
@@ -2774,11 +3276,6 @@
         saveJson(SETLISTS_KEY, setlists);
       }
       activeSetlistId = setlists[0].id;
-
-      if (window.location.search.indexOf('admin=1') !== -1) {
-        const resetWrap = document.getElementById('adminResetWrap');
-        if (resetWrap) resetWrap.style.display = 'block';
-      }
     }
 
     function loadJson(key, fallback) {
@@ -2798,12 +3295,16 @@
       }
     }
 
-    function showToast(msg) {
+    function showToast(msg, isStamp) {
       const el = document.getElementById('toastEl') || createToastEl();
       el.textContent = msg;
+      el.classList.toggle('is-stamp', Boolean(isStamp));
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(function() { el.classList.remove('show'); }, 2100);
+      el._timer = setTimeout(function() {
+        el.classList.remove('show');
+        el.classList.remove('is-stamp');
+      }, isStamp ? 2800 : 2100);
     }
 
     function createToastEl() {
@@ -2835,19 +3336,22 @@
       }
       activePage = page;
 
-      ['stage', 'setlist', 'history', 'result'].forEach(function(p) {
+      ['stage', 'new', 'setlist', 'history', 'result'].forEach(function(p) {
         document.getElementById(p + 'Screen').classList.toggle('active', p === page);
       });
 
       document.getElementById('navStage').classList.toggle('active', page === 'stage');
+      document.getElementById('navNew').classList.toggle('active', page === 'new');
       document.getElementById('navSetlist').classList.toggle('active', page === 'setlist');
       document.getElementById('navHistory').classList.toggle('active', page === 'history');
 
       if (page === 'stage') renderStage();
+      if (page === 'new') renderNewPage();
       if (page === 'setlist') renderSetlistPage();
       if (page === 'history') {
         historyDisplayLimit = 10;
         renderHistoryPage();
+        if (historySubTab === 'album') renderAlbumPage();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2858,8 +3362,10 @@
 
     function renderAll() {
       renderStage();
+      renderNewPage();
       renderSetlistPage();
       renderHistoryPage();
+      if (historySubTab === 'album') renderAlbumPage();
     }
 
     function getHistoryIdSet() {
@@ -2896,6 +3402,9 @@
 
     function recordSongVisit(song) {
       if (!song || !song.videoId) return;
+      if (isCurrentSongDailyPick && currentSong && currentSong.videoId === song.videoId) {
+        return;
+      }
       const prev = visitMap[song.videoId] || { count: 0, lastDate: '' };
       visitMap[song.videoId] = {
         count: prev.count + 1,
@@ -2909,6 +3418,10 @@
     function updateResultVisitStatus() {
       const el = document.getElementById('resultVisitStatus');
       if (!el || !currentSong) return;
+      if (isCurrentSongDailyPick) {
+        el.textContent = "TODAY'S PICK（半券・参戦スタンプ対象外）";
+        return;
+      }
       const info = visitMap[currentSong.videoId];
       if (!info || !info.count) {
         el.textContent = '未参戦（リンクから聴くと半券にスタンプ）';
@@ -2923,6 +3436,9 @@
       return { groupColor: gCol, artistColor: aCol };
     }
 
+    /* =========================================================
+       STAGE画面（チケット・MY #1 FAVORITE ＋ デコ・TODAY'S PICK）
+    ========================================================= */
     function renderStage() {
       const btn = document.getElementById('ticketDrawBtn');
       const passLabel = document.getElementById('ticketPassLabel');
@@ -2988,14 +3504,19 @@
       }
 
       renderTopFavoriteCard();
+      renderDailyPickCard();
     }
 
     function renderTopFavoriteCard() {
       const box = document.getElementById('topFavContainer');
+      const decoBtn = document.getElementById('openFavDecoBtn');
       if (!topFavorite) {
+        if (decoBtn) decoBtn.style.display = 'none';
         box.innerHTML = '<div class="top-fav-empty">まだ設定されていません。<br>結果画面や履歴から、一番お気に入りの1曲を飾れます！</div>';
         return;
       }
+
+      if (decoBtn) decoBtn.style.display = 'inline-block';
 
       const resolved = resolveSongColors(topFavorite);
       const displaySong = Object.assign({}, topFavorite, resolved);
@@ -3004,11 +3525,47 @@
       const isOriginal = displaySong.subCategory === 'オリ曲';
       const ytUrl = 'https://www.youtube.com/watch?v=' + displaySong.videoId;
 
+      const frameCls = (topFavDeco.frame && topFavDeco.frame !== 'normal') ? (' deco-frame-' + topFavDeco.frame) : '';
       const card = document.createElement('div');
-      card.className = 'top-fav-showcase' + (isOriginal ? ' is-original' : '');
+      card.className = 'top-fav-showcase' + (isOriginal ? ' is-original' : '') + frameCls;
       card.style.setProperty('--fav-color', mainHex);
       card.style.setProperty('--fav-glow', hexToRgba(mainHex, 0.45));
       card.style.setProperty('--fav-btn-text', getContrastTextColor(mainHex));
+
+      if (topFavDeco.effect && topFavDeco.effect !== 'none') {
+        const pLayer = document.createElement('div');
+        pLayer.className = 'fav-deco-particles';
+        const confettiCols = ['#ffd000', '#ff4d8d', '#38bdf8', '#a78bfa', '#34d399'];
+        const symbols = ['♪', '♫', '★', '✦'];
+
+        for (let i = 0; i < 16; i++) {
+          const p = document.createElement('div');
+          p.className = 'fav-particle ' + topFavDeco.effect;
+          p.style.left = ((i * 29 + 7) % 94) + '%';
+          p.style.top = ((i * 41 + 11) % 88) + '%';
+          p.style.setProperty('--dur', (3.2 + (i % 4) * 0.7) + 's');
+          p.style.setProperty('--delay', ((i % 5) * -0.6) + 's');
+          p.style.setProperty('--op', (0.45 + (i % 3) * 0.15).toFixed(2));
+
+          if (topFavDeco.effect === 'sparkle') {
+            p.style.setProperty('--sz', (4 + (i % 3) * 2) + 'px');
+          } else if (topFavDeco.effect === 'confetti') {
+            p.style.setProperty('--p-col', confettiCols[i % confettiCols.length]);
+            p.style.setProperty('--rot', ((i * 37) % 360) + 'deg');
+          } else if (topFavDeco.effect === 'symbol') {
+            p.textContent = symbols[i % symbols.length];
+          }
+          pLayer.appendChild(p);
+        }
+        card.appendChild(pLayer);
+      }
+
+      if (topFavDeco.ribbon && topFavDeco.ribbon.trim()) {
+        const ribbon = document.createElement('div');
+        ribbon.className = 'fav-ribbon-note';
+        ribbon.textContent = '★ ' + topFavDeco.ribbon.trim();
+        card.appendChild(ribbon);
+      }
 
       const badges = document.createElement('div');
       badges.className = 'badges';
@@ -3078,6 +3635,228 @@
       box.appendChild(card);
     }
 
+    function openFavDecoModal() {
+      tempDecoDraft = Object.assign({}, topFavDeco);
+      document.getElementById('favDecoRibbonInput').value = tempDecoDraft.ribbon || '';
+      syncFavDecoChoiceButtons();
+      openModal('favDecoModal');
+    }
+
+    function selectFavDecoFrame(val) {
+      tempDecoDraft.frame = val;
+      syncFavDecoChoiceButtons();
+    }
+
+    function selectFavDecoEffect(val) {
+      tempDecoDraft.effect = val;
+      syncFavDecoChoiceButtons();
+    }
+
+    function syncFavDecoChoiceButtons() {
+      document.querySelectorAll('#decoFrameChoices .deco-choice-btn').forEach(function(btn) {
+        btn.classList.toggle('selected', btn.getAttribute('data-val') === tempDecoDraft.frame);
+      });
+      document.querySelectorAll('#decoEffectChoices .deco-choice-btn').forEach(function(btn) {
+        btn.classList.toggle('selected', btn.getAttribute('data-val') === tempDecoDraft.effect);
+      });
+    }
+
+    function resetFavDeco() {
+      tempDecoDraft = { frame: 'normal', effect: 'none', ribbon: '' };
+      document.getElementById('favDecoRibbonInput').value = '';
+      syncFavDecoChoiceButtons();
+    }
+
+    function saveFavDeco() {
+      tempDecoDraft.ribbon = (document.getElementById('favDecoRibbonInput').value || '').trim().slice(0, 30);
+      topFavDeco = Object.assign({}, tempDecoDraft);
+      saveJson(TOP_FAV_DECO_KEY, topFavDeco);
+      closeModal('favDecoModal');
+      renderTopFavoriteCard();
+      showToast('お気に入りデコを保存しました！');
+    }
+
+    /* TODAY'S PICK（全ユーザー共通・日替わり1曲） */
+    function renderDailyPickCard() {
+      const box = document.getElementById('dailyPickContainer');
+      const dateLabel = document.getElementById('dailyPickDateLabel');
+      if (!box) return;
+
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      if (dateLabel) dateLabel.textContent = yyyy + '.' + mm + '.' + dd + ' 今日の一曲';
+
+      if (!cachedBundle || !cachedBundle.songs || cachedBundle.songs.length === 0) {
+        box.innerHTML = '<div class="section-sub">楽曲データを読み込み中...</div>';
+        return;
+      }
+
+      const seedStr = yyyy + '-' + mm + '-' + dd + '-STPR-DAILY';
+      let hash = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash ^= seedStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const idx = Math.abs(hash) % cachedBundle.songs.length;
+      const picked = cachedBundle.songs[idx];
+
+      const gColor = (cachedBundle.colors && cachedBundle.colors.group[picked.g]) || '#ff4d8d';
+      const aColor = (cachedBundle.colors && cachedBundle.colors.artist[picked.a]) || gColor;
+      const mainHex = (picked.t === 'グループ') ? gColor : aColor;
+
+      const songObj = {
+        postedAt: picked.d,
+        group: picked.g,
+        artist: picked.a,
+        type: picked.t,
+        title: picked.n,
+        videoId: picked.v,
+        subCategory: picked.c,
+        groupColor: gColor,
+        artistColor: aColor
+      };
+
+      const card = document.createElement('div');
+      card.className = 'daily-pick-card';
+      card.style.setProperty('--pick-color', mainHex);
+      card.onclick = function() { openSongResult(songObj, false, true); };
+
+      const img = document.createElement('img');
+      img.className = 'daily-pick-thumb';
+      img.alt = picked.n;
+      img.loading = 'lazy';
+      img.src = 'https://i.ytimg.com/vi/' + picked.v + '/mqdefault.jpg';
+
+      const info = document.createElement('div');
+      info.className = 'daily-pick-info';
+
+      const meta = document.createElement('div');
+      meta.className = 'daily-pick-meta';
+      const singer = (picked.t === 'グループ') ? picked.g : (picked.a + '（' + picked.g + '）');
+      meta.textContent = picked.c + ' / ' + singer;
+
+      const title = document.createElement('div');
+      title.className = 'daily-pick-title';
+      title.textContent = picked.n;
+
+      info.appendChild(meta);
+      info.appendChild(title);
+      card.appendChild(img);
+      card.appendChild(info);
+
+      box.innerHTML = '';
+      box.appendChild(card);
+    }
+
+    /* =========================================================
+       NEW（今月の新曲ページ：出会い済み解放・未遭遇ロック）
+    ========================================================= */
+    function parseYearMonthFromPostedAt(str) {
+      const m = String(str || '').trim().match(/^(\d{4})[\/\-](\d{1,2})/);
+      if (!m) return null;
+      return { y: Number(m[1]), m: Number(m[2]) };
+    }
+
+    function renderNewPage() {
+      const container = document.getElementById('newSongsContainer');
+      const titleEl = document.getElementById('newScreenTitle');
+      const countEl = document.getElementById('newScreenCount');
+      if (!container) return;
+
+      const now = new Date();
+      const curY = now.getFullYear();
+      const curM = now.getMonth() + 1;
+      if (titleEl) titleEl.textContent = curY + '年' + curM + '月の新曲';
+
+      if (!cachedBundle || !cachedBundle.songs) {
+        if (countEl) countEl.textContent = '読み込み中...';
+        container.innerHTML = '<div class="empty-note">楽曲データを読み込み中です...</div>';
+        return;
+      }
+
+      const monthlySongs = cachedBundle.songs
+        .filter(function(s) {
+          const ym = parseYearMonthFromPostedAt(s.d);
+          return ym && ym.y === curY && ym.m === curM;
+        })
+        .sort(function(a, b) {
+          return String(b.d || '').localeCompare(String(a.d || ''));
+        });
+
+      const seenSet = getHistoryIdSet();
+      const unlockedCount = monthlySongs.filter(function(s) { return seenSet.has(s.v); }).length;
+
+      if (countEl) {
+        countEl.textContent = '解放 ' + unlockedCount + ' / ' + monthlySongs.length + '曲';
+      }
+
+      if (monthlySongs.length === 0) {
+        container.innerHTML = '<div class="empty-note">今月アップされた曲はまだ登録されていません。<br>スプレッドシートに今月投稿の曲が追加されると自動でここに並びます！</div>';
+        return;
+      }
+
+      const listDiv = document.createElement('div');
+      listDiv.className = 'new-song-list';
+
+      monthlySongs.forEach(function(s) {
+        const isDiscovered = seenSet.has(s.v);
+        const gColor = (cachedBundle.colors && cachedBundle.colors.group[s.g]) || '#64748b';
+        const aColor = (cachedBundle.colors && cachedBundle.colors.artist[s.a]) || gColor;
+        const mainHex = (s.t === 'グループ') ? gColor : aColor;
+
+        const card = document.createElement('div');
+        card.className = 'new-song-card ' + (isDiscovered ? 'is-discovered' : 'is-locked');
+        card.style.setProperty('--new-color', isDiscovered ? mainHex : '#475569');
+
+        if (isDiscovered) {
+          card.onclick = function() {
+            openSongResult({
+              postedAt: s.d,
+              group: s.g,
+              artist: s.a,
+              type: s.t,
+              title: s.n,
+              videoId: s.v,
+              subCategory: s.c,
+              groupColor: gColor,
+              artistColor: aColor
+            });
+          };
+        }
+
+        const main = document.createElement('div');
+        main.className = 'new-song-main';
+
+        const top = document.createElement('div');
+        top.className = 'new-song-top';
+        const singer = (s.t === 'グループ') ? s.g : (s.a + '（' + s.g + '）');
+        top.textContent = (s.d || '') + ' ・ ' + s.c + ' ・ ' + singer;
+
+        const title = document.createElement('div');
+        title.className = 'new-song-title';
+        title.textContent = s.n;
+
+        main.appendChild(top);
+        main.appendChild(title);
+
+        const status = document.createElement('div');
+        status.className = 'new-song-status ' + (isDiscovered ? 'unlocked' : 'locked');
+        status.innerHTML = isDiscovered ? 'DISCOVERED<br>再生する' : 'LOCKED<br>ガチャで解放';
+
+        card.appendChild(main);
+        card.appendChild(status);
+        listDiv.appendChild(card);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(listDiv);
+    }
+
+    /* =========================================================
+       SETLIST（セトリ）
+    ========================================================= */
     function getActiveSetlist() {
       let found = setlists.find(function(s) { return s.id === activeSetlistId; });
       if (!found && setlists.length > 0) {
@@ -3250,13 +4029,34 @@
       showToast('セトリを削除しました');
     }
 
+    /* =========================================================
+       HISTORY & ログアルバム（スタンプ帳）
+    ========================================================= */
+    function switchHistorySubTab(tab) {
+      historySubTab = tab;
+      document.getElementById('tabStubsBtn').classList.toggle('active', tab === 'stubs');
+      document.getElementById('tabAlbumBtn').classList.toggle('active', tab === 'album');
+      document.getElementById('historyStubsView').style.display = (tab === 'stubs') ? 'flex' : 'none';
+      document.getElementById('historyAlbumView').style.display = (tab === 'album') ? 'flex' : 'none';
+      if (tab === 'album') renderAlbumPage();
+    }
+
     function recordSongToHistory(song) {
+      const beforeStamps = computeUnlockedStampIds();
+
+      totalDrawsCount += 1;
+      saveJson(DRAW_COUNT_KEY, totalDrawsCount);
+
       const stampedSong = Object.assign({}, song, {
         tornAt: formatShortDate(new Date())
       });
       historyList = historyList.filter(function(item) { return item.videoId !== song.videoId; });
       historyList.unshift(stampedSong);
       saveJson(HISTORY_KEY, historyList);
+
+      const afterStamps = computeUnlockedStampIds();
+      const newlyUnlocked = afterStamps.filter(function(st) { return beforeStamps.indexOf(st.id) === -1; });
+      return newlyUnlocked;
     }
 
     function onHistoryFilterChanged() {
@@ -3279,14 +4079,16 @@
         showToast('リセットする履歴がありません');
         return;
       }
-      if (!confirm('これまでのチケット半券履歴と参戦スタンプをすべてリセットしますか？\n（※セトリと「1番お気に入り」は消えずに残ります）')) {
+      if (!confirm('これまでのチケット半券履歴・スタンプ帳・参戦スタンプをすべてリセットしますか？\n（※セトリと「1番お気に入り」は消えずに残ります）')) {
         return;
       }
       historyList = [];
       visitMap = {};
+      totalDrawsCount = 0;
       historyDisplayLimit = 10;
       saveJson(HISTORY_KEY, historyList);
       saveJson(VISITS_KEY, visitMap);
+      saveJson(DRAW_COUNT_KEY, 0);
       renderAll();
       showToast('履歴とスタンプをリセットしました');
     }
@@ -3576,6 +4378,451 @@
       }
     }
 
+    /* =========================================================
+       ログアルバム＆スタンプ判定ロジック
+    ========================================================= */
+    const ALBUM_GROUPS = [
+      'すとぷり',
+      '騎士X - Knight X -',
+      'AMPTAKxCOLORS',
+      'Meteorites',
+      'すにすて',
+      'とぅるりぷ'
+    ];
+
+    function getAlbumStatsSnapshot() {
+      const seenSet = getHistoryIdSet();
+      const allSongs = (cachedBundle && cachedBundle.songs) ? cachedBundle.songs : [];
+      const discoveredCount = historyList.length;
+      const origCount = historyList.filter(function(s) { return s.subCategory === 'オリ曲'; }).length;
+      const coverCount = historyList.filter(function(s) { return s.subCategory === '歌ってみた'; }).length;
+      const visitedKeys = Object.keys(visitMap).filter(function(k) { return visitMap[k] && visitMap[k].count > 0; });
+      const attendedSongsCount = visitedKeys.length;
+      const vipSongsCount = visitedKeys.filter(function(k) { return visitMap[k].count >= 5; }).length;
+      const totalPlaysCount = visitedKeys.reduce(function(acc, k) { return acc + (visitMap[k].count || 0); }, 0);
+
+      const groupStats = {};
+      ALBUM_GROUPS.forEach(function(g) {
+        const masterG = allSongs.filter(function(s) { return matchHistoryGroup(s.g, g); });
+        const histG = historyList.filter(function(s) { return matchHistoryGroup(s.group, g); });
+        const origG = histG.filter(function(s) { return s.subCategory === 'オリ曲'; }).length;
+        const coverG = histG.filter(function(s) { return s.subCategory === '歌ってみた'; }).length;
+        let topSong = null;
+        let topPlays = 0;
+        histG.forEach(function(s) {
+          const p = (visitMap[s.videoId] && visitMap[s.videoId].count) || 0;
+          if (p > topPlays) {
+            topPlays = p;
+            topSong = s;
+          }
+        });
+        groupStats[g] = {
+          totalMaster: masterG.length,
+          discovered: histG.length,
+          orig: origG,
+          cover: coverG,
+          topSong: topSong,
+          topPlays: topPlays
+        };
+      });
+
+      const creatorMap = {};
+      allSongs.forEach(function(s) {
+        if (s.t !== '個人' || !s.a) return;
+        if (!creatorMap[s.a]) {
+          creatorMap[s.a] = { name: s.a, group: s.g, totalMaster: 0, discovered: 0 };
+        }
+        creatorMap[s.a].totalMaster += 1;
+        if (seenSet.has(s.v)) creatorMap[s.a].discovered += 1;
+      });
+      const creatorList = Object.values(creatorMap);
+
+      const allGroupsCleared = ALBUM_GROUPS.every(function(g) { return groupStats[g].discovered >= 1; });
+      const allCreatorsCleared = creatorList.length > 0 && creatorList.every(function(c) { return c.discovered >= 1; });
+
+      return {
+        totalMaster: allSongs.length,
+        discoveredCount: discoveredCount,
+        totalDraws: Math.max(totalDrawsCount, discoveredCount),
+        origCount: origCount,
+        coverCount: coverCount,
+        attendedSongsCount: attendedSongsCount,
+        vipSongsCount: vipSongsCount,
+        totalPlaysCount: totalPlaysCount,
+        groupStats: groupStats,
+        creatorList: creatorList,
+        allGroupsCleared: allGroupsCleared,
+        allCreatorsCleared: allCreatorsCleared
+      };
+    }
+
+    function buildAllStampDefinitions(st) {
+      const list = [];
+      [1, 10, 50, 100, 300, 500, 1000].forEach(function(n) {
+        list.push({
+          id: 'disc_' + n,
+          label: n === 1 ? 'FIRST TICKET' : (n + ' SONGS'),
+          title: n === 1 ? '初チケット獲得' : ('出会い ' + n + '曲達成'),
+          desc: '累計 ' + n + ' 曲と出会う',
+          unlocked: st.discoveredCount >= n,
+          accent: '#ff4d8d'
+        });
+      });
+      [10, 50, 100, 300].forEach(function(n) {
+        list.push({
+          id: 'orig_' + n,
+          label: 'ORIG ' + n,
+          title: 'オリジナル ' + n + '曲',
+          desc: 'オリ曲に ' + n + '曲出会う',
+          unlocked: st.origCount >= n,
+          accent: '#ffd000'
+        });
+        list.push({
+          id: 'cov_' + n,
+          label: 'COVER ' + n,
+          title: '歌ってみた ' + n + '曲',
+          desc: '歌ってみたに ' + n + '曲出会う',
+          unlocked: st.coverCount >= n,
+          accent: '#cbd5e1'
+        });
+      });
+      [1, 10, 50, 100].forEach(function(n) {
+        list.push({
+          id: 'att_' + n,
+          label: 'LIVE ' + n,
+          title: 'ライブ参戦 ' + n + '曲',
+          desc: 'YouTubeで ' + n + '曲聴く',
+          unlocked: st.attendedSongsCount >= n,
+          accent: '#38bdf8'
+        });
+      });
+      [1, 5, 10].forEach(function(n) {
+        list.push({
+          id: 'vip_' + n,
+          label: 'VIP ×' + n,
+          title: 'VIPパス ' + n + '曲獲得',
+          desc: '5回以上再生の曲を ' + n + '曲作る',
+          unlocked: st.vipSongsCount >= n,
+          accent: '#facc15'
+        });
+      });
+
+      list.push({
+        id: 'comp_all_groups',
+        label: 'ALL GROUPS',
+        title: '全6グループ制覇',
+        desc: '全グループで1曲以上出会う',
+        unlocked: st.allGroupsCleared,
+        accent: '#a78bfa'
+      });
+      list.push({
+        id: 'comp_all_creators',
+        label: 'ALL STARS',
+        title: '全クリエイター制覇',
+        desc: '全個人クリエイターで1曲以上出会う',
+        unlocked: st.allCreatorsCleared,
+        accent: '#f472b6'
+      });
+
+      ALBUM_GROUPS.forEach(function(g) {
+        const gs = st.groupStats[g];
+        const gCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group[g]) || '#ff4d8d';
+        const safeCol = isDarkColor(gCol) ? '#e2e8f0' : gCol;
+        [10, 30, 50, 100].forEach(function(n) {
+          list.push({
+            id: 'grp_' + g + '_' + n,
+            label: n + ' TRACKS',
+            title: g + ' ' + n + '曲',
+            desc: g + 'の曲に' + n + '曲出会う',
+            unlocked: gs.discovered >= n,
+            accent: safeCol
+          });
+        });
+        list.push({
+          id: 'grp_' + g + '_comp',
+          label: 'COMPLETE',
+          title: g + ' 全曲制覇',
+          desc: '収録全曲と出会う',
+          unlocked: gs.totalMaster > 0 && gs.discovered >= gs.totalMaster,
+          accent: '#ffd000'
+        });
+      });
+
+      return list;
+    }
+
+    function computeUnlockedStampIds() {
+      const st = getAlbumStatsSnapshot();
+      return buildAllStampDefinitions(st).filter(function(s) { return s.unlocked; });
+    }
+
+    function getAlbumPagesList() {
+      const pages = [
+        { id: 'overall', title: 'P.01 全体ログ＆スタンプ' },
+        { id: 'complete', title: 'P.02 コンプリート図鑑' }
+      ];
+      ALBUM_GROUPS.forEach(function(g, idx) {
+        pages.push({ id: 'group:' + g, title: 'P.' + String(idx + 3).padStart(2, '0') + ' ' + g });
+      });
+      pages.push({ id: 'creators', title: 'P.09 個人クリエイターログ' });
+      return pages;
+    }
+
+    let creatorAlbumFilter = 'ALL';
+
+    const CREATOR_DISPLAY_ORDER = [
+      'ころん', 'るぅと', 'ジェル', '莉犬',
+      'しゆん', 'タケヤキ翔', 'ばぁう', 'てるとくん',
+      'あっきぃ', 'まぜ太', 'ぷりっつ', 'ちぐさくん', 'あっと', 'けちゃ',
+      '心音', 'ロゼ', 'Lapis', 'メルト・ダ・テンシ', 'みかさくん', '明雷らいと',
+      'にしき', 'らお', 'だいきり', 'たちばな', 'ゆたくん', 'やなと', 'おさでい',
+      'そあら', 'ものくろ', 'パルオ', 'つきしろやしろ。', 'はりま', 'まひろまる。',
+      'さとみ', 'ななもり。', 'まひとくん'
+    ];
+
+    function setCreatorAlbumFilter(val) {
+      creatorAlbumFilter = val;
+      renderAlbumPage();
+    }
+
+    function turnAlbumPage(delta) {
+      const pages = getAlbumPagesList();
+      const len = pages.length;
+      currentAlbumPageIndex = ((currentAlbumPageIndex + delta) % len + len) % len;
+      renderAlbumPage();
+    }
+
+    function jumpAlbumPage(idxStr) {
+      currentAlbumPageIndex = Number(idxStr) || 0;
+      renderAlbumPage();
+    }
+
+    function togglePinCreator(name) {
+      if (pinnedCreators.indexOf(name) !== -1) {
+        pinnedCreators = pinnedCreators.filter(function(n) { return n !== name; });
+      } else {
+        pinnedCreators.unshift(name);
+      }
+      saveJson(PINNED_CREATORS_KEY, pinnedCreators);
+      renderAlbumPage();
+    }
+
+    function renderAlbumPage() {
+      const pages = getAlbumPagesList();
+      if (currentAlbumPageIndex >= pages.length) currentAlbumPageIndex = 0;
+
+      const sel = document.getElementById('albumPageSelect');
+      if (sel) {
+        sel.innerHTML = '';
+        pages.forEach(function(p, idx) {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = p.title;
+          if (idx === currentAlbumPageIndex) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+      document.getElementById('albumPrevBtn').disabled = false;
+      document.getElementById('albumNextBtn').disabled = false;
+
+      const body = document.getElementById('albumPageBody');
+      const st = getAlbumStatsSnapshot();
+      const allStamps = buildAllStampDefinitions(st);
+      const page = pages[currentAlbumPageIndex];
+
+      if (page.id === 'overall') {
+        const pageStamps = allStamps.filter(function(s) {
+          return s.id.indexOf('disc_') === 0 || s.id.indexOf('orig_') === 0 || s.id.indexOf('cov_') === 0 || s.id.indexOf('att_') === 0 || s.id.indexOf('vip_') === 0;
+        });
+        const unlocked = pageStamps.filter(function(s) { return s.unlocked; }).length;
+        const pct = st.totalMaster > 0 ? Math.round((st.discoveredCount / st.totalMaster) * 100) : 0;
+
+        body.innerHTML = `
+          <div class="album-page-card" style="--album-accent:#ff4d8d;">
+            <div class="album-page-header">
+              <div>
+                <div class="album-page-no">PAGE 01 // OVERALL LOG</div>
+                <div class="album-page-heading">全体の記録＆スタンプ</div>
+              </div>
+              <div class="album-stamp-counter">スタンプ ${unlocked} / ${pageStamps.length}</div>
+            </div>
+            <div class="album-stat-grid">
+              <div class="album-stat-box"><div class="album-stat-val">${st.totalDraws}回</div><div class="album-stat-lbl">累計ガチャ回数</div></div>
+              <div class="album-stat-box"><div class="album-stat-val">${st.discoveredCount}曲 (${pct}%)</div><div class="album-stat-lbl">出会った曲数</div></div>
+              <div class="album-stat-box"><div class="album-stat-val">${st.totalPlaysCount}回</div><div class="album-stat-lbl">累計参戦再生</div></div>
+            </div>
+            <div class="album-stat-grid">
+              <div class="album-stat-box"><div class="album-stat-val">${st.origCount}曲</div><div class="album-stat-lbl">オリジナル発見</div></div>
+              <div class="album-stat-box"><div class="album-stat-val">${st.coverCount}曲</div><div class="album-stat-lbl">歌ってみた発見</div></div>
+              <div class="album-stat-box"><div class="album-stat-val">${st.vipSongsCount}曲</div><div class="album-stat-lbl">VIPパス(5回↑)</div></div>
+            </div>
+            ${renderStampGridHtml(pageStamps)}
+          </div>
+        `;
+      } else if (page.id === 'complete') {
+        const compStamps = allStamps.filter(function(s) {
+          return s.id.indexOf('comp_') === 0 || s.id.indexOf('_comp') !== -1;
+        });
+        const unlocked = compStamps.filter(function(s) { return s.unlocked; }).length;
+
+        let barsHtml = '';
+        ALBUM_GROUPS.forEach(function(g) {
+          const gs = st.groupStats[g];
+          const gPct = gs.totalMaster > 0 ? Math.min(100, Math.round((gs.discovered / gs.totalMaster) * 100)) : 0;
+          const gCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group[g]) || '#ff4d8d';
+          const barCol = isDarkColor(gCol) ? '#e2e8f0' : gCol;
+          barsHtml += `
+            <div class="comp-row">
+              <div class="comp-row-top">
+                <span>${escapeHtml(g)}</span>
+                <span>${gs.discovered} / ${gs.totalMaster}曲 (${gPct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${gPct}%; background:${barCol};"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        body.innerHTML = `
+          <div class="album-page-card" style="--album-accent:#a78bfa;">
+            <div class="album-page-header">
+              <div>
+                <div class="album-page-no">PAGE 02 // COMPLETE COLLECTION</div>
+                <div class="album-page-heading">コンプリート進捗＆制覇スタンプ</div>
+              </div>
+              <div class="album-stamp-counter">制覇 ${unlocked} / ${compStamps.length}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">${barsHtml}</div>
+            ${renderStampGridHtml(compStamps)}
+          </div>
+        `;
+      } else if (page.id.indexOf('group:') === 0) {
+        const gName = page.id.slice(6);
+        const gs = st.groupStats[gName];
+        const rawCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group[gName]) || '#ff4d8d';
+        const accentCol = isDarkColor(rawCol) ? '#e2e8f0' : rawCol;
+        const gPct = gs.totalMaster > 0 ? Math.round((gs.discovered / gs.totalMaster) * 100) : 0;
+        const pageStamps = allStamps.filter(function(s) { return s.id.indexOf('grp_' + gName + '_') === 0; });
+        const unlocked = pageStamps.filter(function(s) { return s.unlocked; }).length;
+        const topSongHtml = gs.topSong
+          ? `<div class="comp-row"><div class="section-sub">このグループで一番聴いた曲（${gs.topPlays}回参戦）</div><div style="font-size:0.86rem; font-weight:700;">${escapeHtml(gs.topSong.title)}</div></div>`
+          : '';
+
+        body.innerHTML = `
+          <div class="album-page-card" style="--album-accent:${accentCol};">
+            <div class="album-page-header">
+              <div>
+                <div class="album-page-no">GROUP ARCHIVE LOG</div>
+                <div class="album-page-heading">${escapeHtml(gName)}</div>
+              </div>
+              <div class="album-stamp-counter">スタンプ ${unlocked} / ${pageStamps.length}</div>
+            </div>
+            <div class="album-stat-grid">
+              <div class="album-stat-box"><div class="album-stat-val">${gs.discovered} / ${gs.totalMaster}</div><div class="album-stat-lbl">発見曲数 (${gPct}%)</div></div>
+              <div class="album-stat-box"><div class="album-stat-val">${gs.orig}曲</div><div class="album-stat-lbl">オリジナル</div></div>
+              <div class="album-stat-box"><div class="album-stat-val">${gs.cover}曲</div><div class="album-stat-lbl">歌ってみた</div></div>
+            </div>
+            ${topSongHtml}
+            ${renderStampGridHtml(pageStamps)}
+          </div>
+        `;
+      } else if (page.id === 'creators') {
+        const shortGroupLabels = {
+          'すとぷり': 'すとぷり',
+          '騎士X - Knight X -': '騎士X',
+          'AMPTAKxCOLORS': 'AMPTAK',
+          'Meteorites': 'めておら',
+          'すにすて': 'すにすて',
+          'とぅるりぷ': 'とぅるりぷ'
+        };
+
+        let chipsHtml = `<button type="button" class="creator-chip ${creatorAlbumFilter === 'ALL' ? 'active' : ''}" onclick="setCreatorAlbumFilter('ALL')">すべて (${st.creatorList.length})</button>`;
+        chipsHtml += `<button type="button" class="creator-chip ${creatorAlbumFilter === 'PINNED' ? 'active' : ''}" style="--chip-col:#ffd000;" onclick="setCreatorAlbumFilter('PINNED')">★ ピン留め (${pinnedCreators.length})</button>`;
+        ALBUM_GROUPS.forEach(function(g) {
+          const gCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group[g]) || '#38bdf8';
+          const chipCol = isDarkColor(gCol) ? '#e2e8f0' : gCol;
+          const isAct = creatorAlbumFilter === ('G:' + g);
+          chipsHtml += `<button type="button" class="creator-chip ${isAct ? 'active' : ''}" style="--chip-col:${chipCol};" onclick="setCreatorAlbumFilter('G:${escapeHtml(g)}')">${escapeHtml(shortGroupLabels[g] || g)}</button>`;
+        });
+
+        const filteredCreators = st.creatorList.filter(function(c) {
+          if (creatorAlbumFilter === 'PINNED') return pinnedCreators.indexOf(c.name) !== -1;
+          if (creatorAlbumFilter.indexOf('G:') === 0) return matchHistoryGroup(c.group, creatorAlbumFilter.slice(2));
+          return true;
+        });
+
+        const sortedCreators = filteredCreators.slice().sort(function(a, b) {
+          const pinA = pinnedCreators.indexOf(a.name) !== -1 ? 1 : 0;
+          const pinB = pinnedCreators.indexOf(b.name) !== -1 ? 1 : 0;
+          if (pinA !== pinB) return pinB - pinA;
+          const idxA = CREATOR_DISPLAY_ORDER.indexOf(a.name);
+          const idxB = CREATOR_DISPLAY_ORDER.indexOf(b.name);
+          const orderA = idxA === -1 ? 999 : idxA;
+          const orderB = idxB === -1 ? 999 : idxB;
+          return orderA - orderB;
+        });
+
+        let cardsHtml = '';
+        sortedCreators.forEach(function(c) {
+          const isPinned = pinnedCreators.indexOf(c.name) !== -1;
+          const cPct = c.totalMaster > 0 ? Math.min(100, Math.round((c.discovered / c.totalMaster) * 100)) : 0;
+          const cCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.artist[c.name]) || '#38bdf8';
+          const barCol = isDarkColor(cCol) ? '#e2e8f0' : cCol;
+          const grpShort = shortGroupLabels[c.group] || c.group || '';
+          const compMark = (c.totalMaster > 0 && c.discovered >= c.totalMaster) ? ' ★制覇' : '';
+
+          cardsHtml += `
+            <div class="creator-card ${isPinned ? 'is-pinned' : ''}" style="--c-accent:${barCol};">
+              <div class="creator-card-top">
+                <div class="creator-name-wrap">
+                  <span class="creator-dot"></span>
+                  <span class="creator-name-txt">${escapeHtml(c.name)}</span>
+                </div>
+                <button type="button" class="icon-mini-btn ${isPinned ? 'is-star' : ''}" style="width:24px; height:24px; font-size:0.72rem; flex-shrink:0;" onclick="togglePinCreator('${escapeHtml(c.name)}')" title="上部に固定">${isPinned ? '★' : '☆'}</button>
+              </div>
+              <div class="creator-card-sub">
+                <span class="creator-group-tag">${escapeHtml(grpShort)}</span>
+                <span style="font-weight:700; color:#e2e8f0;">${c.discovered}/${c.totalMaster} (${cPct}%)${compMark}</span>
+              </div>
+              <div class="progress-track" style="height:6px;">
+                <div class="progress-fill" style="width:${cPct}%; background:${barCol};"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        body.innerHTML = `
+          <div class="album-page-card" style="--album-accent:#38bdf8;">
+            <div class="album-page-header">
+              <div>
+                <div class="album-page-no">PAGE 09 // CREATOR LOG</div>
+                <div class="album-page-heading">個人クリエイター別記録</div>
+              </div>
+              <div class="album-stamp-counter">☆で上部に固定</div>
+            </div>
+            <div class="creator-filter-chips">${chipsHtml}</div>
+            <div class="creator-cards-grid">${cardsHtml || '<div class="empty-note" style="grid-column:1/-1;">該当するクリエイターがいません</div>'}</div>
+          </div>
+        `;
+      }
+    }
+
+    function renderStampGridHtml(stamps) {
+      let html = '<div class="stamp-grid">';
+      stamps.forEach(function(s) {
+        html += `
+          <div class="stamp-badge-card ${s.unlocked ? 'unlocked' : ''}" style="--stamp-accent:${s.accent};">
+            <div class="stamp-seal">${s.unlocked ? escapeHtml(s.label) : 'LOCK'}</div>
+            <div class="stamp-name">${escapeHtml(s.title)}</div>
+            <div class="stamp-desc">${escapeHtml(s.desc)}</div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      return html;
+    }
+
     function setTopFavorite(song) {
       if (topFavorite && topFavorite.videoId === song.videoId) {
         topFavorite = null;
@@ -3602,15 +4849,10 @@
       btn.textContent = isTop ? '1番お気に入り中' : '1番お気に入り';
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-    function closeModalOnBackdrop(event, id) {
-      if (event.target.id === id) closeModal(id);
-    }
+    /* モーダル制御・絞り込み・セトリ・シェア */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModalOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
 
     function openFilterModal() {
       document.getElementById('modalGroupSelect').value = filterState.group;
@@ -3786,9 +5028,7 @@
         if (!sl) return;
         const includeTracks = document.getElementById('shareIncludeTracksCheck').checked;
         const lines = ['MY SETLIST「' + sl.name + '」（' + sl.songs.length + '曲）'];
-        if (sl.comment && sl.comment.trim()) {
-          lines.push(sl.comment.trim());
-        }
+        if (sl.comment && sl.comment.trim()) lines.push(sl.comment.trim());
         if (includeTracks) {
           lines.push('');
           sl.songs.forEach(function(s, idx) {
@@ -3828,6 +5068,9 @@
       window.open(url, '_blank', 'noopener');
     }
 
+    /* =========================================================
+       新ライブ開幕・特効演出の構築＆実行
+    ========================================================= */
     function buildArenaElements() {
       const sea = document.getElementById('audienceSea');
       const rows = 8;
@@ -3838,14 +5081,15 @@
           const orb = document.createElement('div');
           orb.className = 'light-orb';
 
-          const baseY = 40 + ((r + Math.random()) / rows) * 57;
+          const baseY = 46 + ((r + Math.random()) / rows) * 51;
           const baseX = 1 + ((c + Math.random()) / cols) * 98;
-          const yPct = Math.max(40, Math.min(97, baseY + (Math.random() * 4 - 2)));
+          const yPct = Math.max(46, Math.min(97, baseY + (Math.random() * 4 - 2)));
           const xPct = Math.max(1, Math.min(99, baseX + (Math.random() * 4 - 2)));
 
-          const depth = Math.max(0, Math.min(1, (yPct - 40) / 57));
+          const depth = Math.max(0, Math.min(1, (yPct - 46) / 51));
           const sizePx = Math.round(16 + depth * 32);
           const blurPx = (1.6 + depth * 3.2).toFixed(1);
+          const waveDelay = ((1 - depth) * 0.32 + Math.random() * 0.1).toFixed(2);
 
           orb.style.setProperty('--x', xPct.toFixed(1) + '%');
           orb.style.setProperty('--y', yPct.toFixed(1) + '%');
@@ -3853,17 +5097,49 @@
           orb.style.setProperty('--blur', blurPx + 'px');
           orb.style.setProperty('--dur', (0.85 + Math.random() * 0.65).toFixed(2) + 's');
           orb.style.setProperty('--delay', (Math.random() * 0.55).toFixed(2) + 's');
-          orb.style.setProperty('--op', (0.7 + depth * 0.28).toFixed(2));
+          orb.style.setProperty('--wave-delay', waveDelay + 's');
+          orb.style.setProperty('--op', (0.72 + depth * 0.26).toFixed(2));
           sea.appendChild(orb);
         }
       }
 
       const laserWeb = document.getElementById('laserWeb');
-      [-58, -42, -26, -12, 12, 26, 42, 58].forEach(function(ang) {
+      [-58, -42, -26, -12, 12, 26, 42, 58].forEach(function(ang, idx) {
         const beam = document.createElement('div');
         beam.className = 'laser-beam';
         beam.style.setProperty('--angle', ang + 'deg');
+        beam.style.setProperty('--ldelay', (idx * 0.14).toFixed(2) + 's');
         laserWeb.appendChild(beam);
+      });
+    }
+
+    function triggerStageConfetti(colors) {
+      const fxLayer = document.getElementById('stageFxLayer');
+      fxLayer.innerHTML = '';
+      const waves = [
+        { count: 14, baseDelay: 0.0, spread: 0.35 },
+        { count: 16, baseDelay: 0.38, spread: 0.45 },
+        { count: 14, baseDelay: 0.82, spread: 0.55 }
+      ];
+
+      waves.forEach(function(w) {
+        for (let i = 0; i < w.count; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'fx-confetti';
+          const dir = (Math.random() < 0.5) ? 1 : -1;
+          const amp = 18 + Math.random() * 28;
+          piece.style.setProperty('--fx-x', (Math.random() * 94 + 3).toFixed(1) + '%');
+          piece.style.setProperty('--fx-w', (8 + Math.random() * 5).toFixed(1) + 'px');
+          piece.style.setProperty('--fx-h', (5 + Math.random() * 4).toFixed(1) + 'px');
+          piece.style.setProperty('--fx-col', colors[Math.floor(Math.random() * colors.length)]);
+          piece.style.setProperty('--fx-dur', (1.9 + Math.random() * 0.8).toFixed(2) + 's');
+          piece.style.setProperty('--fx-delay', (w.baseDelay + Math.random() * w.spread).toFixed(2) + 's');
+          piece.style.setProperty('--sway1', (dir * amp).toFixed(0) + 'px');
+          piece.style.setProperty('--sway2', (-dir * amp * 1.15).toFixed(0) + 'px');
+          piece.style.setProperty('--sway3', (dir * amp * 0.9).toFixed(0) + 'px');
+          piece.style.setProperty('--sway4', (-dir * amp * 0.6).toFixed(0) + 'px');
+          fxLayer.appendChild(piece);
+        }
       });
     }
 
@@ -3900,11 +5176,6 @@
           return;
         }
 
-        const overlay = document.getElementById('liveOverlay');
-        const countEl = document.getElementById('hudCountNum');
-        countEl.textContent = '03';
-        overlay.className = 'live-overlay show';
-
         const picked = candidates[Math.floor(Math.random() * candidates.length)];
         const groupColor = cachedBundle.colors.group[picked.g] || '#64748b';
         const artistColor = cachedBundle.colors.artist[picked.a] || groupColor;
@@ -3923,38 +5194,32 @@
           memberColors: memberColors
         };
 
-        recordSongToHistory(songObj);
+        const newlyUnlockedStamps = recordSongToHistory(songObj);
 
-        setTimeout(function() {
-          ticketBtn.disabled = false;
-          againBtn.disabled = false;
-          playLiveRevealAndZoom(songObj);
-        }, 90);
-      }, 440);
+        ticketBtn.disabled = false;
+        againBtn.disabled = false;
+        playLiveOpeningReveal(songObj, newlyUnlockedStamps);
+      }, 420);
     }
 
-    function triggerCountBeat(el, text) {
-      el.textContent = text;
-      el.classList.remove('spin-3d');
-      void el.offsetWidth;
-      el.classList.add('spin-3d');
-    }
-
-    function playLiveRevealAndZoom(song) {
+    function playLiveOpeningReveal(song, newlyUnlockedStamps) {
       const overlay = document.getElementById('liveOverlay');
-      const countEl = document.getElementById('hudCountNum');
       const isKX = isKnightXGroup(song.group);
       const groupHex = song.groupColor || '#FF6B95';
-      const stageHex = isKX ? '#f1f5f9' : groupHex;
+      const mainHex = getSongMainColor(song);
+      const curtainHex = isKX ? '#3D424D' : groupHex;
+      const stageHex = isKX ? '#f1f5f9' : mainHex;
+      const isOrig = song.subCategory === 'オリ曲';
 
+      overlay.style.setProperty('--curtain-main', curtainHex);
+      overlay.style.setProperty('--curtain-dark', shadeHex(curtainHex, -28));
+      overlay.style.setProperty('--curtain-trim', isKX ? 'rgba(241, 245, 249, 0.7)' : hexToRgba(groupHex, 0.88));
       overlay.style.setProperty('--stage-border', stageHex);
-      overlay.style.setProperty('--stage-glow', hexToRgba(stageHex, 0.72));
-      overlay.style.setProperty('--stage-ambient', hexToRgba(stageHex, 0.32));
-      overlay.style.setProperty('--stage-screen-core', hexToRgba(stageHex, 0.36));
-      overlay.style.setProperty('--stage-screen-tint', hexToRgba(stageHex, 0.28));
-      overlay.style.setProperty('--stage-ray', hexToRgba(stageHex, 0.14));
-      overlay.style.setProperty('--stage-laser', hexToRgba(stageHex, 0.65));
-      overlay.style.setProperty('--stage-laser-soft', hexToRgba(stageHex, 0.22));
+      overlay.style.setProperty('--stage-glow', hexToRgba(stageHex, 0.78));
+      overlay.style.setProperty('--stage-ambient', hexToRgba(stageHex, 0.38));
+      overlay.style.setProperty('--stage-ray', hexToRgba(stageHex, 0.18));
+      overlay.style.setProperty('--stage-laser', hexToRgba(stageHex, 0.76));
+      overlay.style.setProperty('--stage-laser-soft', hexToRgba(stageHex, 0.25));
 
       const palette = (song.type === '個人')
         ? [song.artistColor || groupHex]
@@ -3966,30 +5231,63 @@
         orb.style.setProperty('--orb-glow', hexToRgba(chosenHex, 0));
       });
 
-      if (song.subCategory === 'オリ曲') overlay.classList.add('is-original');
-      overlay.classList.add('lit');
-      triggerCountBeat(countEl, '03');
+      /* Phase 1: グループ色の幕が閉じた状態で暗転＆光漏れ（0.0s〜） */
+      overlay.className = 'live-overlay show' + (isOrig ? ' is-original' : '');
 
+      /* Phase 2: 客席ペンライト点灯＆幕の色を見て予想する溜め（0.35s〜1.55s） */
       setTimeout(function() {
-        triggerCountBeat(countEl, '02');
-      }, 900);
+        overlay.classList.add('phase-lights');
+      }, 350);
 
+      /* Phase 3: 人が引いたように下から斜めにたわみながら幕オープン＆ヒラヒラ紙吹雪（1.55s〜） */
       setTimeout(function() {
-        triggerCountBeat(countEl, '01');
-      }, 1800);
+        const fxCols = isOrig
+          ? ['#ffd000', '#ffae00', '#fde047', '#ffffff']
+          : [stageHex, '#e2e8f0', '#ffffff'];
+        triggerStageConfetti(fxCols);
+        overlay.classList.add('phase-curtain');
+      }, 1550);
 
+      /* Phase 4: 開いたステージ奥へズームイン＆ホワイトアウト（3.15s〜）→ 結果表示（3.48s） */
       setTimeout(function() {
+        overlay.classList.add('phase-flash');
         overlay.classList.add('zoom-in');
         setTimeout(function() {
           overlay.className = 'live-overlay';
-          openSongResult(song);
-        }, 420);
-      }, 2700);
+          openSongResult(song, true, false);
+
+          if (newlyUnlockedStamps && newlyUnlockedStamps.length > 0) {
+            const firstSt = newlyUnlockedStamps[0];
+            const extra = newlyUnlockedStamps.length > 1 ? (' ほか' + (newlyUnlockedStamps.length - 1) + '件') : '';
+            setTimeout(function() {
+              showToast('スタンプ獲得：「' + firstSt.title + '」' + extra, true);
+            }, 350);
+          }
+        }, 330);
+      }, 3150);
     }
 
-    function openSongResult(song) {
+    function playResultAfterglow(hex) {
+      const layer = document.getElementById('resultAfterglowLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const cols = [hex, '#ffffff', '#ffd000'];
+      for (let i = 0; i < 18; i++) {
+        const mote = document.createElement('div');
+        mote.className = 'afterglow-mote';
+        mote.style.left = (Math.random() * 94 + 3).toFixed(1) + '%';
+        mote.style.setProperty('--sz', (4 + Math.random() * 4).toFixed(1) + 'px');
+        mote.style.setProperty('--mote-col', cols[i % cols.length]);
+        mote.style.setProperty('--dur', (1.6 + Math.random() * 1.1).toFixed(2) + 's');
+        mote.style.setProperty('--delay', (Math.random() * 0.35).toFixed(2) + 's');
+        layer.appendChild(mote);
+      }
+    }
+
+    function openSongResult(song, withAfterglow, isDailyPick) {
       const displaySong = Object.assign({}, song, resolveSongColors(song));
       currentSong = displaySong;
+      isCurrentSongDailyPick = Boolean(isDailyPick);
       const card = document.getElementById('resultCard');
       const isKX = isKnightXGroup(displaySong.group);
       const mainHex = getSongMainColor(displaySong);
@@ -4036,8 +5334,16 @@
       card.style.animation = 'none';
       void card.offsetWidth;
       card.style.animation = '';
+
+      if (withAfterglow) {
+        playResultAfterglow(mainHex);
+      } else {
+        const layer = document.getElementById('resultAfterglowLayer');
+        if (layer) layer.innerHTML = '';
+      }
     }
 
+    /* 報告＆収録確認（GitHub Pages fetch POST 版） */
     function updateReportBtnState() {
       const btn = document.getElementById('reportVideoBtn');
       if (!btn || !currentSong) return;
@@ -4121,9 +5427,7 @@
       if (nextShow) {
         const kw = (document.getElementById('catalogSearchInput').value || '').trim();
         const titleInput = document.getElementById('reqSongTitleInput');
-        if (kw && !titleInput.value) {
-          titleInput.value = kw;
-        }
+        if (kw && !titleInput.value) titleInput.value = kw;
       }
     }
 
@@ -4264,6 +5568,7 @@
       }
     }
 
+    /* ユーティリティ */
     function isKnightXGroup(groupName) {
       return String(groupName || '').indexOf('騎士X') !== -1 || String(groupName || '').indexOf('Knight X') !== -1;
     }
