@@ -2124,6 +2124,20 @@
       will-change: transform, opacity;
     }
 
+    .metallic-count-num.beat-show {
+      opacity: 1;
+      transform: scale(1);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+    .metallic-count-num.beat-pulse {
+      transform: scale(var(--beat-scale, 1));
+    }
+    .metallic-count-num.beat-out {
+      opacity: 0;
+      transform: scale(calc(var(--beat-scale, 1) * 1.15));
+      transition: transform 0.2s ease-in, opacity 0.2s ease-in;
+    }
+
     /* 客席ペンライトの海（歌い手カラーのまま遠近感をつけて配置） */
     .audience-sea {
       position: absolute;
