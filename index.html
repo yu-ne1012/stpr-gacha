@@ -2144,11 +2144,14 @@
     /* 大型3D回転メタリック数字（常に所属グループカラー） */
     .metallic-count-num {
       position: relative;
+      display: inline-block;
       font-family: "Arial Black", "Impact", "Hiragino Sans", sans-serif;
       font-size: 7.8rem;
       font-weight: 900;
       line-height: 1;
       transform-style: preserve-3d;
+      -webkit-backface-visibility: visible;
+      backface-visibility: visible;
       background: linear-gradient(
         180deg,
         #ffffff 0%,
@@ -2166,6 +2169,7 @@
         drop-shadow(0 7px 0 rgba(10, 12, 22, 0.92))
         drop-shadow(0 0 26px var(--count-glow, rgba(255, 107, 149, 0.88)));
       z-index: 3;
+      animation: metallicSpin3D 0.94s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
     }
 
@@ -5167,16 +5171,21 @@
       }, 420);
     }
 
-    function triggerMetallicBeat(el, text) {
-      el.textContent = text;
-      el.classList.remove('beat-pop');
-      void el.offsetWidth;
-      el.classList.add('beat-pop');
+    function triggerMetallicBeat(text) {
+      const anchor = document.querySelector('.countdown-stage-anchor');
+      if (!anchor) return;
+      const oldEl = document.getElementById('metallicCountNum');
+      if (oldEl) oldEl.remove();
+
+      const freshEl = document.createElement('div');
+      freshEl.id = 'metallicCountNum';
+      freshEl.className = 'metallic-count-num';
+      freshEl.textContent = text;
+      anchor.appendChild(freshEl);
     }
 
     function playLiveOpeningReveal(song, newlyUnlockedStamps) {
       const overlay = document.getElementById('liveOverlay');
-      const countEl = document.getElementById('metallicCountNum');
       const isKX = isKnightXGroup(song.group);
       const groupHex = song.groupColor || '#FF6B95';
       const stageHex = isKX ? '#f1f5f9' : groupHex;
@@ -5214,16 +5223,16 @@
 
       /* 0.0s: 遠景アリーナ点灯＆3D回転カウント「3」 */
       overlay.className = 'live-overlay show lit';
-      triggerMetallicBeat(countEl, '3');
+      triggerMetallicBeat('3');
 
       /* 0.95s: 3D回転カウント「2」 */
       setTimeout(function() {
-        triggerMetallicBeat(countEl, '2');
+        triggerMetallicBeat('2');
       }, 950);
 
       /* 1.90s: 3D回転カウント「1」 */
       setTimeout(function() {
-        triggerMetallicBeat(countEl, '1');
+        triggerMetallicBeat('1');
       }, 1900);
 
       /* 2.85s: 遠くのステージ中央へ一気にズームイン＆ホワイトアウト → 結果表示 */
