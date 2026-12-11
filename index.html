@@ -3931,6 +3931,7 @@
       if (!sl || sl.songs.length === 0) return;
       const url = buildSetlistYouTubeUrl(sl);
 
+      const beforeStamps = computeUnlockedStampIds();
       const todayStr = formatShortDate(new Date());
       let stampedCount = 0;
 
@@ -3945,11 +3946,22 @@
       });
 
       saveJson(VISITS_KEY, visitMap);
+
+      const afterStamps = computeUnlockedStampIds();
+      const newlyUnlocked = afterStamps.filter(function(st) {
+        return beforeStamps.indexOf(st.id) === -1;
+      });
+
       if (activePage === 'history') {
         renderHistoryPage();
         if (historySubTab === 'album') renderAlbumPage();
       }
-      if (stampedCount > 0) {
+
+      if (newlyUnlocked.length > 0) {
+        const firstSt = newlyUnlocked[0];
+        const extra = newlyUnlocked.length > 1 ? (' ほか' + (newlyUnlocked.length - 1) + '件') : '';
+        showToast('スタンプ獲得：「' + firstSt.title + '」' + extra, true);
+      } else if (stampedCount > 0) {
         showToast(stampedCount + '曲に参戦スタンプを押しました！');
       }
 
