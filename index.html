@@ -1968,7 +1968,7 @@
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
     /* =========================================================
-       新ライブ開幕・特効演出（遠景アリーナ＆3D回転メタリックカウントダウン）
+       新ライブ開幕・特効演出（鼓動ビート＆大リング内カウントダウン）
     ========================================================= */
     .live-overlay {
       position: fixed;
@@ -2021,7 +2021,7 @@
       transform: scale(3.4);
     }
 
-    /* 奥の太い放射スポットライト（手前の細いレーザー線はなし） */
+    /* 奥の太い放射スポットライト */
     .stage-sunburst {
       position: absolute;
       top: -6%;
@@ -2046,7 +2046,7 @@
     /* 遠くのステージ床面・会場の奥行きシルエット */
     .distant-stage-horizon {
       position: absolute;
-      top: 41%;
+      top: 43%;
       left: 50%;
       transform: translateX(-50%);
       width: min(680px, 94vw);
@@ -2058,14 +2058,14 @@
       z-index: 2;
     }
 
-    /* 遠くのステージ上に浮かぶ大型3D回転カウントダウン＋光粉リング */
+    /* 遠くのステージ上に固定された大きな光リング枠 */
     .countdown-stage-anchor {
       position: absolute;
       top: 32%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 280px;
-      height: 280px;
+      width: 248px;
+      height: 248px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2073,63 +2073,44 @@
       pointer-events: none;
     }
 
-    /* 大型3D回転メタリック数字（Web Animations APIで毎回確実に再生） */
-    .metallic-count-num {
-      position: relative;
-      display: inline-block;
-      font-family: "Arial Black", "Impact", "Hiragino Sans", sans-serif;
-      font-size: 7.8rem;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--count-main, #ff6b95);
-      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
-      text-shadow:
-        0 1px 0 #ffffff,
-        0 2px 0 var(--count-light, #fbcfe8),
-        0 3px 0 var(--count-dark, #831843),
-        0 4px 0 var(--count-dark, #831843),
-        0 5px 0 var(--count-dark, #831843),
-        0 6px 0 var(--count-dark, #831843),
-        0 8px 14px rgba(0, 0, 0, 0.92),
-        0 0 26px var(--count-glow, rgba(255, 107, 149, 0.9));
-      z-index: 10;
-      will-change: transform, opacity;
-    }
-
-    /* 周囲に散る微細な光粉（スパークル粒） */
-    .vortex-sparks {
+    /* 外側の安定した大きい発光リング（歌ってみた＝グループ色、オリ曲＝ゴールド） */
+    .stage-portal-ring {
       position: absolute;
-      inset: -28px;
-      pointer-events: none;
-    }
-    .vortex-spark-dot {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: var(--sp-sz, 4px);
-      height: var(--sp-sz, 4px);
+      inset: 0;
       border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 9px var(--ring-main, #ffd000), 0 0 15px #ffffff;
-      transform: rotate(var(--sp-ang, 0deg)) translateX(var(--sp-dist, 106px));
-      animation: sparkTwinkle var(--sp-dur, 1.1s) ease-in-out infinite alternate;
-      animation-delay: var(--sp-del, 0s);
-    }
-    @keyframes sparkTwinkle {
-      0% { opacity: 0.25; transform: rotate(var(--sp-ang, 0deg)) translateX(calc(var(--sp-dist, 106px) - 8px)) scale(0.7); }
-      100% { opacity: 1; transform: rotate(calc(var(--sp-ang, 0deg) + 14deg)) translateX(calc(var(--sp-dist, 106px) + 10px)) scale(1.25); }
+      border: 4px solid var(--ring-main, #ff6b95);
+      background: radial-gradient(
+        circle,
+        rgba(8, 11, 22, 0.72) 0%,
+        rgba(8, 11, 22, 0.42) 64%,
+        var(--ring-soft, rgba(255, 107, 149, 0.24)) 100%
+      );
+      box-shadow:
+        0 0 26px var(--ring-glow, rgba(255, 107, 149, 0.85)),
+        inset 0 0 24px var(--ring-glow, rgba(255, 107, 149, 0.65));
+      z-index: 1;
     }
 
-    /* 大型3D回転メタリック数字（iOS Safariでも止まらない実体色＋多層立体シャドウ） */
+    /* 内側の細いアクセントリング（動かずに落ち着いて数字を際立たせる） */
+    .stage-portal-ring-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 12px var(--ring-glow, rgba(255, 107, 149, 0.55));
+      z-index: 2;
+    }
+
+    /* 大型メタリック数字（大リングの中で奥から手前へ鼓動ビートで迫る） */
     .metallic-count-num {
       position: relative;
       display: inline-block;
       font-family: "Arial Black", "Impact", "Hiragino Sans", sans-serif;
-      font-size: 7.8rem;
+      font-size: 7.6rem;
       font-weight: 900;
       line-height: 1;
       color: var(--count-main, #ff6b95);
-      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.88);
       text-shadow:
         0 1px 0 #ffffff,
         0 2px 0 var(--count-light, #fbcfe8),
@@ -2137,34 +2118,10 @@
         0 4px 0 var(--count-dark, #831843),
         0 5px 0 var(--count-dark, #831843),
         0 6px 0 var(--count-dark, #831843),
-        0 8px 14px rgba(0, 0, 0, 0.92),
-        0 0 26px var(--count-glow, rgba(255, 107, 149, 0.9));
-      z-index: 3;
-      animation: metallicSpin3D 0.94s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        0 10px 18px rgba(0, 0, 0, 0.92),
+        0 0 28px var(--count-glow, rgba(255, 107, 149, 0.9));
+      z-index: 5;
       will-change: transform, opacity;
-    }
-
-    @keyframes metallicSpin3D {
-      0% {
-        opacity: 0;
-        transform: perspective(680px) rotateY(-180deg) rotateX(14deg) scale(0.35);
-      }
-      28% {
-        opacity: 1;
-        transform: perspective(680px) rotateY(16deg) rotateX(-4deg) scale(1.14);
-      }
-      44% {
-        opacity: 1;
-        transform: perspective(680px) rotateY(-5deg) rotateX(0deg) scale(1.0);
-      }
-      78% {
-        opacity: 1;
-        transform: perspective(680px) rotateY(5deg) rotateX(2deg) scale(1.04);
-      }
-      100% {
-        opacity: 0;
-        transform: perspective(680px) rotateY(160deg) rotateX(-12deg) scale(0.55);
-      }
     }
 
     /* 客席ペンライトの海（歌い手カラーのまま遠近感をつけて配置） */
@@ -2885,14 +2842,13 @@
   <!-- 新ライブ開幕・特効演出オーバーレイ -->
   <div id="liveOverlay" class="live-overlay">
     <div class="stage-flash-veil"></div>
-    <div class="arena-camera">
+    <div class="arena-camera" id="arenaCamera">
       <div class="stage-sunburst"></div>
       <div class="distant-stage-horizon"></div>
 
       <div class="countdown-stage-anchor">
-        <div class="stardust-vortex-outer"></div>
-        <div class="stardust-vortex"></div>
-        <div class="vortex-sparks" id="vortexSparks"></div>
+        <div class="stage-portal-ring"></div>
+        <div class="stage-portal-ring-inner"></div>
         <div class="metallic-count-num" id="metallicCountNum">3</div>
       </div>
 
@@ -5029,7 +4985,7 @@
     }
 
     /* =========================================================
-       新ライブ開幕・特効演出の構築＆実行
+       新ライブ開幕・特効演出の構築＆実行（鼓動ビート＋大リング内カウントダウン）
     ========================================================= */
     function buildArenaElements() {
       const sea = document.getElementById('audienceSea');
@@ -5041,14 +4997,14 @@
           const orb = document.createElement('div');
           orb.className = 'light-orb';
 
-          /* 遠くのステージ足元(40%)から手前客席(97%)まで遠近感をつけて配置 */
-          const baseY = 40 + ((r + Math.random()) / rows) * 57;
+          /* 遠くのステージ足元(42%)から手前客席(97%)まで遠近感をつけて配置 */
+          const baseY = 42 + ((r + Math.random()) / rows) * 55;
           const baseX = 1 + ((c + Math.random()) / cols) * 98;
-          const yPct = Math.max(40, Math.min(97, baseY + (Math.random() * 3.5 - 1.75)));
+          const yPct = Math.max(42, Math.min(97, baseY + (Math.random() * 3.5 - 1.75)));
           const xPct = Math.max(1, Math.min(99, baseX + (Math.random() * 3.5 - 1.75)));
 
           /* 奥ほど小さくくっきり、手前ほど大きくボケる */
-          const depth = Math.max(0, Math.min(1, (yPct - 40) / 57));
+          const depth = Math.max(0, Math.min(1, (yPct - 42) / 55));
           const sizePx = Math.round(9 + depth * 34);
           const blurPx = (0.8 + depth * 3.4).toFixed(1);
           const waveDelay = ((1 - depth) * 0.25 + Math.random() * 0.08).toFixed(2);
@@ -5063,19 +5019,6 @@
           orb.style.setProperty('--op', (0.74 + depth * 0.24).toFixed(2));
           sea.appendChild(orb);
         }
-      }
-
-      /* カウントダウン周りの光粉スパークル */
-      const sparks = document.getElementById('vortexSparks');
-      for (let i = 0; i < 24; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'vortex-spark-dot';
-        dot.style.setProperty('--sp-ang', Math.round((360 / 24) * i + Math.random() * 10) + 'deg');
-        dot.style.setProperty('--sp-dist', Math.round(92 + Math.random() * 44) + 'px');
-        dot.style.setProperty('--sp-sz', (2.5 + Math.random() * 3.5).toFixed(1) + 'px');
-        dot.style.setProperty('--sp-dur', (0.7 + Math.random() * 0.7).toFixed(2) + 's');
-        dot.style.setProperty('--sp-del', (Math.random() * 0.6).toFixed(2) + 's');
-        sparks.appendChild(dot);
       }
     }
 
@@ -5138,9 +5081,12 @@
       }, 420);
     }
 
-    function triggerMetallicBeat(text) {
+    /* 大リングの中で数字だけが奥から手前へ鼓動ビートで迫り出す */
+    function triggerHeartbeatCount(text, peakScale) {
       const anchor = document.querySelector('.countdown-stage-anchor');
+      const camera = document.getElementById('arenaCamera');
       if (!anchor) return;
+
       const oldEl = document.getElementById('metallicCountNum');
       if (oldEl) oldEl.remove();
 
@@ -5152,15 +5098,27 @@
 
       if (freshEl.animate) {
         freshEl.animate([
-          { opacity: 0, transform: 'perspective(680px) rotateY(-180deg) scale(0.35)', offset: 0 },
-          { opacity: 1, transform: 'perspective(680px) rotateY(18deg) scale(1.15)', offset: 0.28 },
-          { opacity: 1, transform: 'perspective(680px) rotateY(-6deg) scale(1.0)', offset: 0.46 },
-          { opacity: 1, transform: 'perspective(680px) rotateY(6deg) scale(1.04)', offset: 0.78 },
-          { opacity: 0, transform: 'perspective(680px) rotateY(165deg) scale(0.55)', offset: 1 }
+          { opacity: 0, transform: 'scale(0.18)', offset: 0 },
+          { opacity: 1, transform: 'scale(' + peakScale + ')', offset: 0.24 },
+          { opacity: 1, transform: 'scale(' + (peakScale * 0.88).toFixed(2) + ')', offset: 0.42 },
+          { opacity: 1, transform: 'scale(' + (peakScale * 0.94).toFixed(2) + ')', offset: 0.78 },
+          { opacity: 0, transform: 'scale(' + (peakScale * 1.18).toFixed(2) + ')', offset: 1 }
         ], {
-          duration: 920,
+          duration: 900,
           easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
           fill: 'forwards'
+        });
+      }
+
+      /* 会場全体が鼓動のように軽く脈打つ */
+      if (camera && camera.animate) {
+        camera.animate([
+          { transform: 'scale(1)' },
+          { transform: 'scale(1.045)' },
+          { transform: 'scale(1)' }
+        ], {
+          duration: 380,
+          easing: 'ease-out'
         });
       }
     }
@@ -5180,12 +5138,13 @@
       overlay.style.setProperty('--count-main', countMain);
       overlay.style.setProperty('--count-light', countLight);
       overlay.style.setProperty('--count-dark', countDark);
-      overlay.style.setProperty('--count-glow', hexToRgba(countMain, 0.85));
+      overlay.style.setProperty('--count-glow', hexToRgba(countMain, 0.88));
 
-      /* 数字周辺のリング＆光粉：オリ曲は豪華ゴールド、歌ってみたは同色（グループ色） */
+      /* 大きい光リング：オリ曲は豪華ゴールド、歌ってみたは数字と同色（グループ色） */
       const ringMain = isOrig ? '#ffd000' : countMain;
       overlay.style.setProperty('--ring-main', ringMain);
-      overlay.style.setProperty('--ring-glow', hexToRgba(ringMain, 0.88));
+      overlay.style.setProperty('--ring-glow', hexToRgba(ringMain, 0.85));
+      overlay.style.setProperty('--ring-soft', hexToRgba(ringMain, 0.24));
 
       overlay.style.setProperty('--stage-border', stageHex);
       overlay.style.setProperty('--stage-ambient', hexToRgba(stageHex, 0.34));
@@ -5202,20 +5161,20 @@
         orb.style.setProperty('--orb-glow', hexToRgba(chosenHex, 0));
       });
 
-      /* 0.0s: 遠景アリーナ点灯＆3D回転カウント「3」 */
+      /* 0.0s: 遠景アリーナ点灯＆鼓動カウント「3」 */
       overlay.className = 'live-overlay show lit';
-      triggerMetallicBeat('3');
+      triggerHeartbeatCount('3', 0.96);
 
-      /* 0.95s: 3D回転カウント「2」 */
+      /* 0.95s: 鼓動カウント「2」（少し大きく迫る） */
       setTimeout(function() {
-        triggerMetallicBeat('2');
+        triggerHeartbeatCount('2', 1.06);
       }, 950);
 
-      /* 1.90s: 3D回転カウント「1」 */
+      /* 1.90s: 鼓動カウント「1」（一番大きく迫る） */
       setTimeout(function() {
-        triggerMetallicBeat('1');
+        triggerHeartbeatCount('1', 1.18);
       }, 1900);
-      
+
       /* 2.85s: 遠くのステージ中央へ一気にズームイン＆ホワイトアウト → 結果表示 */
       setTimeout(function() {
         overlay.classList.add('zoom-in');
