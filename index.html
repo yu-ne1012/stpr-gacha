@@ -4078,6 +4078,15 @@
       showToast('履歴とスタンプをリセットしました');
     }
 
+    function matchHistoryGroup(songGroup, filterGroup) {
+      if (filterGroup === '騎士X - Knight X -') {
+        return isKnightXGroup(songGroup);
+      }
+      return songGroup === filterGroup;
+    }
+
+
+    
     function renderHistoryPage() {
       const whoSelect = document.getElementById('histWhoFilter');
       const catSelect = document.getElementById('histCategoryFilter');
