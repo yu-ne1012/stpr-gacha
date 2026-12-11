@@ -1968,19 +1968,21 @@
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
     /* =========================================================
-       新ライブ開幕・特効演出（遠くのステージ枠幕＆ペンライトの海）
+       新ライブ開幕・特効演出（遠景アリーナ＆立体メタリックカウントダウン）
     ========================================================= */
     .live-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(ellipse 95% 70% at 50% 25%, #0b0e1c 0%, #020307 100%);
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 34%, var(--stage-ambient, rgba(255, 77, 141, 0.24)) 0%, transparent 68%),
+        radial-gradient(ellipse 100% 80% at 50% 50%, #090c18 0%, #020307 100%);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 999;
       opacity: 0;
       overflow: hidden;
-      transition: opacity 0.18s ease;
+      transition: opacity 0.2s ease;
     }
 
     .live-overlay.show {
@@ -1995,12 +1997,13 @@
       opacity: 0;
       pointer-events: none;
       z-index: 30;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.24s ease;
     }
     .live-overlay.phase-flash .stage-flash-veil {
       opacity: 0.96;
     }
 
+    /* 遠景アリーナからステージ奥へ一気に飛び込むカメラ */
     .arena-camera {
       position: relative;
       width: 100%;
@@ -2009,340 +2012,228 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
+      transform-origin: 50% 33%;
       transform: scale(1);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.55, 0.05, 0.68, 0.19);
       will-change: transform;
     }
     .live-overlay.zoom-in .arena-camera {
-      transform: scale(1.22);
+      transform: scale(3.4);
     }
 
-    /* 遠くに配置されたステージ枠（画面上下いっぱいにせず舞台エリアだけに限定） */
-    .live-overlay .stage-curtain-wrap {
-      position: fixed;
-      top: 10vh;
-      left: 50%;
-      transform: translateX(-50%) scale(0.92);
-      width: min(460px, 88vw);
-      height: 36vh;
-      min-height: 180px;
-      max-height: 270px;
-      border-radius: 18px;
-      background: rgba(5, 7, 14, 0.94);
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 18px 48px rgba(0, 0, 0, 0.85),
-        0 0 34px var(--stage-glow, rgba(255, 77, 141, 0.4));
-      pointer-events: none;
-      z-index: 6;
-      overflow: hidden;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .live-overlay.phase-curtain .stage-curtain-wrap {
-      transform: translateX(-50%) scale(1);
-    }
-
-    /* 奥のステージ光＆スポットライト（ステージ枠の中だけ） */
-    .live-overlay .stage-sunburst {
+    /* 遠くのメインステージ上空からの光線＆スポットライト */
+    .stage-sunburst {
       position: absolute;
-      inset: 0;
+      top: -6%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150vw;
+      height: 75vh;
       background:
         repeating-conic-gradient(
-          from -6deg at 50% 45%,
-          var(--stage-ray, rgba(255, 255, 255, 0.16)) 0deg 4deg,
-          transparent 4deg 18deg
+          from -6deg at 50% 36%,
+          var(--stage-ray, rgba(255, 255, 255, 0.12)) 0deg 3.5deg,
+          transparent 3.5deg 16deg
         ),
-        radial-gradient(ellipse 72% 62% at 50% 45%, var(--stage-ambient, rgba(255, 77, 141, 0.45)) 0%, transparent 72%);
+        radial-gradient(ellipse 55% 45% at 50% 36%, var(--stage-ambient, rgba(255, 77, 141, 0.36)) 0%, transparent 72%);
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.45s ease;
       pointer-events: none;
       z-index: 1;
     }
-    .live-overlay.phase-curtain .stage-sunburst { opacity: 1; }
+    .live-overlay.lit .stage-sunburst { opacity: 1; }
 
-    .live-overlay .laser-web {
+    .laser-web {
       position: absolute;
       inset: 0;
-      overflow: hidden;
       pointer-events: none;
       z-index: 2;
       opacity: 0;
-      transition: opacity 0.32s ease;
+      transition: opacity 0.35s ease;
     }
-    .live-overlay.phase-curtain .laser-web { opacity: 1; }
+    .live-overlay.lit .laser-web { opacity: 1; }
 
-    .live-overlay .laser-beam {
+    .laser-beam {
       position: absolute;
-      top: 6%;
+      top: 22%;
       left: 50%;
       width: 2.5px;
-      height: 120%;
+      height: 95vh;
       transform-origin: top center;
       transform: translateX(-50%) rotate(var(--angle, 0deg));
       background: linear-gradient(
         180deg,
-        var(--stage-laser, rgba(255, 255, 255, 0.88)) 0%,
-        var(--stage-laser-soft, rgba(255, 255, 255, 0.28)) 62%,
+        var(--stage-laser, rgba(255, 255, 255, 0.85)) 0%,
+        var(--stage-laser-soft, rgba(255, 255, 255, 0.25)) 55%,
         transparent 100%
       );
-      box-shadow: 0 0 12px var(--stage-laser, rgba(255, 255, 255, 0.65));
-      filter: blur(0.4px);
-      animation: sweepLaser 1.5s ease-in-out infinite alternate;
+      box-shadow: 0 0 12px var(--stage-laser, rgba(255, 255, 255, 0.6));
+      filter: blur(0.5px);
+      animation: sweepLaser 1.6s ease-in-out infinite alternate;
       animation-delay: var(--ldelay, 0s);
     }
 
     @keyframes sweepLaser {
-      0% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) - 8deg)); }
-      100% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) + 8deg)); }
+      0% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) - 7deg)); }
+      100% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) + 7deg)); }
     }
 
-    .live-overlay .stage-center-glow {
+    /* 遠くのステージ床面・会場の奥行きシルエット */
+    .distant-stage-horizon {
       position: absolute;
-      top: 52%;
+      top: 37%;
       left: 50%;
-      width: 150px;
-      height: 150px;
-      transform: translate(-50%, -50%) scale(0.7);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        #ffffff 0%,
-        var(--stage-border, #ff4d8d) 38%,
-        transparent 72%
-      );
-      filter: blur(10px);
-      opacity: 0.35;
-      z-index: 2;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
-    }
-    .live-overlay.phase-curtain .stage-center-glow {
-      transform: translate(-50%, -50%) scale(1.35);
-      opacity: 0.92;
-    }
-
-    .live-overlay .curtain-panel {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.6%;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(0, 0, 0, 0.24) 0px,
-          rgba(255, 255, 255, 0.16) 13px,
-          rgba(0, 0, 0, 0.32) 28px,
-          rgba(255, 255, 255, 0.08) 42px
-        ),
-        linear-gradient(
-          180deg,
-          var(--curtain-dark, #1e1b2e) 0%,
-          var(--curtain-main, #ff4d8d) 35%,
-          var(--curtain-main, #ff4d8d) 70%,
-          var(--curtain-dark, #0f172a) 100%
-        );
-      will-change: transform, clip-path;
-      z-index: 4;
-    }
-
-    .live-overlay .curtain-left {
-      left: 0;
-      transform-origin: top left;
-      border-right: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.55));
-      box-shadow:
-        inset -12px 0 22px rgba(0, 0, 0, 0.55),
-        4px 0 18px var(--stage-glow, rgba(255, 77, 141, 0.5));
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    }
-
-    .live-overlay .curtain-right {
-      right: 0;
-      transform-origin: top right;
-      border-left: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.55));
-      box-shadow:
-        inset 12px 0 22px rgba(0, 0, 0, 0.55),
-        -4px 0 18px var(--stage-glow, rgba(255, 77, 141, 0.5));
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    }
-
-    .live-overlay.phase-curtain .curtain-left {
-      animation: humanPullCurtainLeft 1.35s cubic-bezier(0.25, 0.9, 0.3, 1) forwards;
-    }
-    .live-overlay.phase-curtain .curtain-right {
-      animation: humanPullCurtainRight 1.35s cubic-bezier(0.25, 0.9, 0.3, 1) forwards;
-    }
-
-    @keyframes humanPullCurtainLeft {
-      0% {
-        transform: translateX(0%) scaleX(1);
-        clip-path: polygon(0 0, 100% 0, 100% 55%, 100% 100%, 0 100%);
-      }
-      24% {
-        transform: translateX(-8%) scaleX(0.94);
-        clip-path: polygon(0 0, 96% 0, 82% 58%, 74% 100%, 0 100%);
-      }
-      58% {
-        transform: translateX(-38%) scaleX(0.76);
-        clip-path: polygon(0 0, 92% 0, 72% 55%, 62% 100%, 0 100%);
-      }
-      85% {
-        transform: translateX(-74%) scaleX(0.56);
-        clip-path: polygon(0 0, 96% 0, 88% 55%, 84% 100%, 0 100%);
-      }
-      100% {
-        transform: translateX(-88%) scaleX(0.46);
-        clip-path: polygon(0 0, 100% 0, 96% 55%, 94% 100%, 0 100%);
-      }
-    }
-
-    @keyframes humanPullCurtainRight {
-      0% {
-        transform: translateX(0%) scaleX(1);
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 55%);
-      }
-      24% {
-        transform: translateX(8%) scaleX(0.94);
-        clip-path: polygon(4% 0, 100% 0, 100% 100%, 26% 100%, 18% 58%);
-      }
-      58% {
-        transform: translateX(38%) scaleX(0.76);
-        clip-path: polygon(8% 0, 100% 0, 100% 100%, 38% 100%, 28% 55%);
-      }
-      85% {
-        transform: translateX(74%) scaleX(0.56);
-        clip-path: polygon(4% 0, 100% 0, 100% 100%, 16% 100%, 12% 55%);
-      }
-      100% {
-        transform: translateX(88%) scaleX(0.46);
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 6% 100%, 4% 55%);
-      }
-    }
-
-    /* 幕が開く前の合わせ目の光漏れ */
-    .live-overlay .curtain-seam-light {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 3.5px;
       transform: translateX(-50%);
-      background: #ffffff;
-      box-shadow: 0 0 18px 5px var(--stage-border, #ff4d8d), 0 0 36px 10px #ffffff;
-      opacity: 0.85;
-      animation: seamPulse 0.45s ease-in-out infinite alternate;
-      transition: opacity 0.2s ease;
+      width: min(680px, 94vw);
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--stage-border, #ff4d8d) 0%, transparent 72%);
+      filter: blur(8px);
+      opacity: 0.55;
+      z-index: 3;
+    }
+
+    /* 遠くのステージ上に浮かぶ立体メタリックカウントダウン＋光粉リング */
+    .countdown-stage-anchor {
+      position: absolute;
+      top: 31%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       z-index: 6;
-    }
-    @keyframes seamPulse {
-      0% { opacity: 0.45; transform: translateX(-50%) scaleX(0.8); }
-      100% { opacity: 1; transform: translateX(-50%) scaleX(1.6); }
-    }
-
-    .live-overlay.phase-curtain .curtain-seam-light {
-      opacity: 0;
-    }
-
-    /* ステージ上部の幕飾り */
-    .live-overlay .curtain-top-valance {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 24px;
-      background: linear-gradient(180deg, rgba(5, 7, 14, 0.96) 0%, var(--curtain-dark, #1e1b2e) 85%, transparent 100%);
-      border-bottom: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.35));
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
-      z-index: 7;
-    }
-
-    /* オリジナル曲（ORIGINAL MV）専用のゴールド豪華演出 */
-    .live-overlay.is-original .stage-curtain-wrap {
-      border-color: rgba(255, 208, 0, 0.78);
-      box-shadow:
-        0 18px 48px rgba(0, 0, 0, 0.82),
-        0 0 38px rgba(255, 208, 0, 0.55);
-    }
-    .live-overlay.is-original .curtain-left,
-    .live-overlay.is-original .curtain-right {
-      border-color: #ffd000;
-      box-shadow:
-        inset 0 0 28px rgba(255, 208, 0, 0.28),
-        0 0 22px rgba(255, 208, 0, 0.65);
-    }
-    .live-overlay.is-original .curtain-top-valance {
-      border-bottom: 2.5px solid #ffd000;
-      box-shadow: 0 6px 22px rgba(255, 208, 0, 0.45);
-    }
-    .live-overlay.is-original .curtain-seam-light {
-      width: 5px;
-      background: #fffbeb;
-      box-shadow: 0 0 22px 7px #ffd000, 0 0 44px 14px #ff9900;
-    }
-    .live-overlay.is-original .stage-sunburst {
-      background:
-        repeating-conic-gradient(
-          from -6deg at 50% 45%,
-          rgba(255, 215, 0, 0.24) 0deg 5deg,
-          transparent 5deg 18deg
-        ),
-        radial-gradient(ellipse 72% 62% at 50% 45%, rgba(255, 208, 0, 0.48) 0%, transparent 72%);
-    }
-    .live-overlay.is-original .laser-beam {
-      background: linear-gradient(180deg, #ffd000 0%, rgba(255, 180, 0, 0.35) 62%, transparent 100%);
-      box-shadow: 0 0 14px rgba(255, 208, 0, 0.85);
-    }
-
-    /* ヒラヒラ舞い落ちる紙吹雪レイヤー（3D回転＋左右スイング） */
-    .stage-fx-layer {
-      position: absolute;
-      inset: 0;
       pointer-events: none;
-      z-index: 8;
-      overflow: hidden;
-      perspective: 600px;
     }
-    .fx-confetti {
+
+    /* 渦巻く光のダストリング（歌ってみた＝グループ色、オリ曲＝ゴールド） */
+    .stardust-vortex {
       position: absolute;
-      top: -18px;
-      left: var(--fx-x, 50%);
-      width: var(--fx-w, 10px);
-      height: var(--fx-h, 6px);
-      border-radius: 2px;
-      background: var(--fx-col, #ffd000);
-      box-shadow: 0 0 6px var(--fx-col, #ffd000);
-      opacity: 0;
-      animation: confettiFlutter var(--fx-dur, 2.2s) ease-in-out forwards;
-      animation-delay: var(--fx-delay, 0s);
+      inset: 10px;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          var(--ring-glow, rgba(255, 215, 0, 0.85)) 75deg,
+          #ffffff 110deg,
+          var(--ring-glow, rgba(255, 215, 0, 0.45)) 160deg,
+          transparent 240deg,
+          var(--ring-glow, rgba(255, 215, 0, 0.75)) 320deg,
+          transparent 360deg
+        );
+      -webkit-mask-image: radial-gradient(circle, transparent 56%, #000 62%, #000 68%, transparent 75%);
+      mask-image: radial-gradient(circle, transparent 56%, #000 62%, #000 68%, transparent 75%);
+      filter: blur(1.2px) drop-shadow(0 0 14px var(--ring-glow, rgba(255, 215, 0, 0.8)));
+      animation: vortexSpin 2.2s linear infinite;
     }
-    @keyframes confettiFlutter {
+
+    .stardust-vortex-outer {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--ring-main, #ffd000);
+      opacity: 0.68;
+      filter: blur(0.6px);
+      animation: vortexSpinReverse 3.4s linear infinite;
+    }
+
+    @keyframes vortexSpin {
+      0% { transform: rotate(0deg) scale(0.96); }
+      50% { transform: rotate(180deg) scale(1.04); }
+      100% { transform: rotate(360deg) scale(0.96); }
+    }
+    @keyframes vortexSpinReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* 周囲に散る微細な光粉（スパークル粒） */
+    .vortex-sparks {
+      position: absolute;
+      inset: -24px;
+      pointer-events: none;
+    }
+    .vortex-spark-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--sp-sz, 4px);
+      height: var(--sp-sz, 4px);
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px var(--ring-main, #ffd000), 0 0 14px #ffffff;
+      transform: rotate(var(--sp-ang, 0deg)) translateX(var(--sp-dist, 78px));
+      animation: sparkTwinkle var(--sp-dur, 1.1s) ease-in-out infinite alternate;
+      animation-delay: var(--sp-del, 0s);
+    }
+    @keyframes sparkTwinkle {
+      0% { opacity: 0.25; transform: rotate(var(--sp-ang, 0deg)) translateX(calc(var(--sp-dist, 78px) - 6px)) scale(0.7); }
+      100% { opacity: 1; transform: rotate(calc(var(--sp-ang, 0deg) + 14deg)) translateX(calc(var(--sp-dist, 78px) + 8px)) scale(1.25); }
+    }
+
+    /* 立体メタリック数字（常に所属グループカラー） */
+    .metallic-count-num {
+      position: relative;
+      font-family: "Arial Black", "Impact", "Hiragino Sans", sans-serif;
+      font-size: 5.4rem;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        var(--count-light, #fbcfe8) 26%,
+        var(--count-main, #ff6b95) 52%,
+        var(--count-dark, #9d174d) 78%,
+        var(--count-light, #fbcfe8) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.78);
+      filter:
+        drop-shadow(0 2px 0 var(--count-dark, #831843))
+        drop-shadow(0 5px 0 rgba(10, 12, 22, 0.9))
+        drop-shadow(0 0 22px var(--count-glow, rgba(255, 107, 149, 0.85)));
+      z-index: 3;
+      will-change: transform, opacity;
+    }
+
+    .metallic-count-num.beat-pop {
+      animation: metallicBeat 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes metallicBeat {
       0% {
-        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
         opacity: 0;
+        transform: scale(0.35) translateY(12px);
       }
-      12% {
-        opacity: 0.95;
+      22% {
+        opacity: 1;
+        transform: scale(1.16) translateY(0);
       }
-      30% {
-        transform: translate3d(var(--sway1, 26px), 24vh, 20px) rotateX(160deg) rotateY(90deg) rotateZ(45deg);
+      38% {
+        opacity: 1;
+        transform: scale(1.0) translateY(0);
       }
-      58% {
-        transform: translate3d(var(--sway2, -30px), 50vh, -15px) rotateX(340deg) rotateY(210deg) rotateZ(-35deg);
-      }
-      84% {
-        transform: translate3d(var(--sway3, 22px), 74vh, 15px) rotateX(510deg) rotateY(310deg) rotateZ(55deg);
-        opacity: 0.9;
+      80% {
+        opacity: 1;
+        transform: scale(1.04) translateY(0);
       }
       100% {
-        transform: translate3d(var(--sway4, -14px), 96vh, 0px) rotateX(680deg) rotateY(420deg) rotateZ(-20deg);
         opacity: 0;
+        transform: scale(1.42) translateY(-6px);
       }
     }
 
-    /* 客席のペンライトの海（幕枠の手前・下半分に広がる） */
+    /* 客席ペンライトの海（歌い手カラーのまま遠近感をつけて配置） */
     .audience-sea {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 9;
+      z-index: 4;
     }
 
     .light-orb {
@@ -2355,25 +2246,25 @@
       background: radial-gradient(
         circle,
         #ffffff 0%,
-        var(--orb-color, #ff4d8d) 38%,
-        var(--orb-glow, rgba(255, 77, 141, 0)) 74%
+        var(--orb-color, #ff4d8d) 40%,
+        var(--orb-glow, rgba(255, 77, 141, 0)) 75%
       );
       filter: blur(var(--blur, 2px));
-      transform: translate(-50%, -50%) scale(0.3);
+      transform: translate(-50%, -50%) scale(0.4);
       opacity: 0;
-      transition: opacity 0.3s ease, transform 0.34s ease;
+      transition: opacity 0.28s ease, transform 0.32s ease;
       transition-delay: var(--wave-delay, 0s);
     }
 
-    .live-overlay.phase-lights .light-orb {
-      opacity: var(--op, 0.85);
+    .live-overlay.lit .light-orb {
+      opacity: var(--op, 0.88);
       animation: floatBokeh var(--dur, 1.1s) ease-in-out infinite alternate;
       animation-delay: var(--delay, 0s);
     }
 
     @keyframes floatBokeh {
-      0% { transform: translate(-50%, -50%) translateY(4px) scale(0.92); }
-      100% { transform: translate(-50%, -50%) translateY(-9px) scale(1.14); }
+      0% { transform: translate(-50%, -50%) translateY(3px) scale(0.92); }
+      100% { transform: translate(-50%, -50%) translateY(-8px) scale(1.14); }
     }
 
     /* 報告ボタン・収録確認モーダル */
@@ -3056,17 +2947,17 @@
   <div id="liveOverlay" class="live-overlay">
     <div class="stage-flash-veil"></div>
     <div class="arena-camera">
-      <div class="stage-curtain-wrap">
-        <div class="stage-sunburst"></div>
-        <div class="laser-web" id="laserWeb"></div>
-        <div class="stage-center-glow"></div>
-        <div class="curtain-top-valance"></div>
-        <div class="curtain-panel curtain-left"></div>
-        <div class="curtain-panel curtain-right"></div>
-        <div class="curtain-seam-light"></div>
+      <div class="stage-sunburst"></div>
+      <div class="laser-web" id="laserWeb"></div>
+      <div class="distant-stage-horizon"></div>
+
+      <div class="countdown-stage-anchor">
+        <div class="stardust-vortex-outer"></div>
+        <div class="stardust-vortex"></div>
+        <div class="vortex-sparks" id="vortexSparks"></div>
+        <div class="metallic-count-num" id="metallicCountNum">3</div>
       </div>
 
-      <div class="stage-fx-layer" id="stageFxLayer"></div>
       <div class="audience-sea" id="audienceSea"></div>
     </div>
   </div>
@@ -5204,23 +5095,25 @@
     ========================================================= */
     function buildArenaElements() {
       const sea = document.getElementById('audienceSea');
-      const rows = 8;
-      const cols = 20;
+      const rows = 9;
+      const cols = 22;
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const orb = document.createElement('div');
           orb.className = 'light-orb';
 
-          const baseY = 56 + ((r + Math.random()) / rows) * 41;
+          /* 遠くのステージ足元(40%)から手前客席(97%)まで遠近感をつけて配置 */
+          const baseY = 40 + ((r + Math.random()) / rows) * 57;
           const baseX = 1 + ((c + Math.random()) / cols) * 98;
-          const yPct = Math.max(56, Math.min(97, baseY + (Math.random() * 4 - 2)));
-          const xPct = Math.max(1, Math.min(99, baseX + (Math.random() * 4 - 2)));
+          const yPct = Math.max(40, Math.min(97, baseY + (Math.random() * 3.5 - 1.75)));
+          const xPct = Math.max(1, Math.min(99, baseX + (Math.random() * 3.5 - 1.75)));
 
-          const depth = Math.max(0, Math.min(1, (yPct - 56) / 41));
-          const sizePx = Math.round(16 + depth * 32);
-          const blurPx = (1.6 + depth * 3.2).toFixed(1);
-          const waveDelay = ((1 - depth) * 0.32 + Math.random() * 0.1).toFixed(2);
+          /* 奥ほど小さくくっきり、手前ほど大きくボケる */
+          const depth = Math.max(0, Math.min(1, (yPct - 40) / 57));
+          const sizePx = Math.round(9 + depth * 34);
+          const blurPx = (0.8 + depth * 3.4).toFixed(1);
+          const waveDelay = ((1 - depth) * 0.25 + Math.random() * 0.08).toFixed(2);
 
           orb.style.setProperty('--x', xPct.toFixed(1) + '%');
           orb.style.setProperty('--y', yPct.toFixed(1) + '%');
@@ -5229,48 +5122,31 @@
           orb.style.setProperty('--dur', (0.85 + Math.random() * 0.65).toFixed(2) + 's');
           orb.style.setProperty('--delay', (Math.random() * 0.55).toFixed(2) + 's');
           orb.style.setProperty('--wave-delay', waveDelay + 's');
-          orb.style.setProperty('--op', (0.72 + depth * 0.26).toFixed(2));
+          orb.style.setProperty('--op', (0.74 + depth * 0.24).toFixed(2));
           sea.appendChild(orb);
         }
       }
 
+      /* カウントダウン周りの光粉スパークル */
+      const sparks = document.getElementById('vortexSparks');
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'vortex-spark-dot';
+        dot.style.setProperty('--sp-ang', Math.round((360 / 24) * i + Math.random() * 10) + 'deg');
+        dot.style.setProperty('--sp-dist', Math.round(64 + Math.random() * 34) + 'px');
+        dot.style.setProperty('--sp-sz', (2.5 + Math.random() * 3).toFixed(1) + 'px');
+        dot.style.setProperty('--sp-dur', (0.7 + Math.random() * 0.7).toFixed(2) + 's');
+        dot.style.setProperty('--sp-del', (Math.random() * 0.6).toFixed(2) + 's');
+        sparks.appendChild(dot);
+      }
+
       const laserWeb = document.getElementById('laserWeb');
-      [-58, -42, -26, -12, 12, 26, 42, 58].forEach(function(ang, idx) {
+      [-56, -40, -24, -10, 10, 24, 40, 56].forEach(function(ang, idx) {
         const beam = document.createElement('div');
         beam.className = 'laser-beam';
         beam.style.setProperty('--angle', ang + 'deg');
         beam.style.setProperty('--ldelay', (idx * 0.14).toFixed(2) + 's');
         laserWeb.appendChild(beam);
-      });
-    }
-
-    function triggerStageConfetti(colors) {
-      const fxLayer = document.getElementById('stageFxLayer');
-      fxLayer.innerHTML = '';
-      const waves = [
-        { count: 14, baseDelay: 0.0, spread: 0.35 },
-        { count: 16, baseDelay: 0.38, spread: 0.45 },
-        { count: 14, baseDelay: 0.82, spread: 0.55 }
-      ];
-
-      waves.forEach(function(w) {
-        for (let i = 0; i < w.count; i++) {
-          const piece = document.createElement('div');
-          piece.className = 'fx-confetti';
-          const dir = (Math.random() < 0.5) ? 1 : -1;
-          const amp = 18 + Math.random() * 28;
-          piece.style.setProperty('--fx-x', (Math.random() * 94 + 3).toFixed(1) + '%');
-          piece.style.setProperty('--fx-w', (8 + Math.random() * 5).toFixed(1) + 'px');
-          piece.style.setProperty('--fx-h', (5 + Math.random() * 4).toFixed(1) + 'px');
-          piece.style.setProperty('--fx-col', colors[Math.floor(Math.random() * colors.length)]);
-          piece.style.setProperty('--fx-dur', (1.9 + Math.random() * 0.8).toFixed(2) + 's');
-          piece.style.setProperty('--fx-delay', (w.baseDelay + Math.random() * w.spread).toFixed(2) + 's');
-          piece.style.setProperty('--sway1', (dir * amp).toFixed(0) + 'px');
-          piece.style.setProperty('--sway2', (-dir * amp * 1.15).toFixed(0) + 'px');
-          piece.style.setProperty('--sway3', (dir * amp * 0.9).toFixed(0) + 'px');
-          piece.style.setProperty('--sway4', (-dir * amp * 0.6).toFixed(0) + 'px');
-          fxLayer.appendChild(piece);
-        }
       });
     }
 
@@ -5333,25 +5209,43 @@
       }, 420);
     }
 
+    function triggerMetallicBeat(el, text) {
+      el.textContent = text;
+      el.classList.remove('beat-pop');
+      void el.offsetWidth;
+      el.classList.add('beat-pop');
+    }
+
     function playLiveOpeningReveal(song, newlyUnlockedStamps) {
       const overlay = document.getElementById('liveOverlay');
+      const countEl = document.getElementById('metallicCountNum');
       const isKX = isKnightXGroup(song.group);
       const groupHex = song.groupColor || '#FF6B95';
-      const mainHex = getSongMainColor(song);
-      const curtainHex = isKX ? '#3D424D' : groupHex;
-      const stageHex = isKX ? '#f1f5f9' : mainHex;
+      const stageHex = isKX ? '#f1f5f9' : groupHex;
       const isOrig = song.subCategory === 'オリ曲';
 
-      overlay.style.setProperty('--curtain-main', curtainHex);
-      overlay.style.setProperty('--curtain-dark', shadeHex(curtainHex, -28));
-      overlay.style.setProperty('--curtain-trim', isKX ? 'rgba(241, 245, 249, 0.7)' : hexToRgba(groupHex, 0.88));
-      overlay.style.setProperty('--stage-border', stageHex);
-      overlay.style.setProperty('--stage-glow', hexToRgba(stageHex, 0.78));
-      overlay.style.setProperty('--stage-ambient', hexToRgba(stageHex, 0.38));
-      overlay.style.setProperty('--stage-ray', hexToRgba(stageHex, 0.18));
-      overlay.style.setProperty('--stage-laser', hexToRgba(stageHex, 0.76));
-      overlay.style.setProperty('--stage-laser-soft', hexToRgba(stageHex, 0.25));
+      /* カウントダウン数字は常に所属グループカラー */
+      const countMain = isKX ? '#e2e8f0' : groupHex;
+      const countLight = '#ffffff';
+      const countDark = shadeHex(countMain, -42);
 
+      overlay.style.setProperty('--count-main', countMain);
+      overlay.style.setProperty('--count-light', countLight);
+      overlay.style.setProperty('--count-dark', countDark);
+      overlay.style.setProperty('--count-glow', hexToRgba(countMain, 0.85));
+
+      /* 数字周辺のリング＆光粉：オリ曲は豪華ゴールド、歌ってみたは同色（グループ色） */
+      const ringMain = isOrig ? '#ffd000' : countMain;
+      overlay.style.setProperty('--ring-main', ringMain);
+      overlay.style.setProperty('--ring-glow', hexToRgba(ringMain, 0.88));
+
+      overlay.style.setProperty('--stage-border', stageHex);
+      overlay.style.setProperty('--stage-ambient', hexToRgba(stageHex, 0.34));
+      overlay.style.setProperty('--stage-ray', hexToRgba(stageHex, 0.14));
+      overlay.style.setProperty('--stage-laser', hexToRgba(stageHex, 0.72));
+      overlay.style.setProperty('--stage-laser-soft', hexToRgba(stageHex, 0.24));
+
+      /* 客席ペンライトの海（そのまま歌い手カラー） */
       const palette = (song.type === '個人')
         ? [song.artistColor || groupHex]
         : ((song.memberColors && song.memberColors.length > 0) ? song.memberColors : [groupHex]);
@@ -5362,27 +5256,26 @@
         orb.style.setProperty('--orb-glow', hexToRgba(chosenHex, 0));
       });
 
-      /* Phase 1: グループ色の幕が閉じた状態で暗転＆光漏れ（0.0s〜） */
-      overlay.className = 'live-overlay show' + (isOrig ? ' is-original' : '');
+      /* 0.0s: 遠景アリーナ点灯＆立体カウント「3」 */
+      overlay.className = 'live-overlay show lit';
+      triggerMetallicBeat(countEl, '3');
 
-      /* Phase 2: 客席ペンライト点灯＆幕の色を見て予想する溜め（0.35s〜1.55s） */
+      /* 0.95s: 立体カウント「2」 */
       setTimeout(function() {
-        overlay.classList.add('phase-lights');
-      }, 350);
+        triggerMetallicBeat(countEl, '2');
+      }, 950);
 
-      /* Phase 3: 人が引いたように下から斜めにたわみながら幕オープン＆ヒラヒラ紙吹雪（1.55s〜） */
+      /* 1.90s: 立体カウント「1」 */
       setTimeout(function() {
-        const fxCols = isOrig
-          ? ['#ffd000', '#ffae00', '#fde047', '#ffffff']
-          : [stageHex, '#e2e8f0', '#ffffff'];
-        triggerStageConfetti(fxCols);
-        overlay.classList.add('phase-curtain');
-      }, 1550);
+        triggerMetallicBeat(countEl, '1');
+      }, 1900);
 
-      /* Phase 4: 開いたステージ奥へズームイン＆ホワイトアウト（3.15s〜）→ 結果表示（3.48s） */
+      /* 2.85s: 遠くのステージ中央へ一気にズームイン＆ホワイトアウト → 結果表示 */
       setTimeout(function() {
-        overlay.classList.add('phase-flash');
         overlay.classList.add('zoom-in');
+        setTimeout(function() {
+          overlay.classList.add('phase-flash');
+        }, 260);
         setTimeout(function() {
           overlay.className = 'live-overlay';
           openSongResult(song, true, false);
@@ -5394,8 +5287,8 @@
               showToast('スタンプ獲得：「' + firstSt.title + '」' + extra, true);
             }, 350);
           }
-        }, 330);
-      }, 3150);
+        }, 520);
+      }, 2850);
     }
 
     function playResultAfterglow(hex) {
