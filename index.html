@@ -2069,52 +2069,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 720px;
-      transform-style: preserve-3d;
       z-index: 6;
       pointer-events: none;
     }
 
-    /* 渦巻く光のダストリング（歌ってみた＝グループ色、オリ曲＝ゴールド） */
-    .stardust-vortex {
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      background:
-        conic-gradient(
-          from 0deg,
-          transparent 0deg,
-          var(--ring-glow, rgba(255, 215, 0, 0.85)) 75deg,
-          #ffffff 110deg,
-          var(--ring-glow, rgba(255, 215, 0, 0.45)) 160deg,
-          transparent 240deg,
-          var(--ring-glow, rgba(255, 215, 0, 0.75)) 320deg,
-          transparent 360deg
-        );
-      -webkit-mask-image: radial-gradient(circle, transparent 58%, #000 63%, #000 69%, transparent 76%);
-      mask-image: radial-gradient(circle, transparent 58%, #000 63%, #000 69%, transparent 76%);
-      filter: blur(1.2px) drop-shadow(0 0 16px var(--ring-glow, rgba(255, 215, 0, 0.85)));
-      animation: vortexSpin 2.2s linear infinite;
-    }
-
-    .stardust-vortex-outer {
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 1.5px dashed var(--ring-main, #ffd000);
-      opacity: 0.68;
-      filter: blur(0.6px);
-      animation: vortexSpinReverse 3.4s linear infinite;
-    }
-
-    @keyframes vortexSpin {
-      0% { transform: rotate(0deg) scale(0.96); }
-      50% { transform: rotate(180deg) scale(1.04); }
-      100% { transform: rotate(360deg) scale(0.96); }
-    }
-    @keyframes vortexSpinReverse {
-      0% { transform: rotate(360deg); }
-      100% { transform: rotate(0deg); }
+    /* 大型3D回転メタリック数字（Web Animations APIで毎回確実に再生） */
+    .metallic-count-num {
+      position: relative;
+      display: inline-block;
+      font-family: "Arial Black", "Impact", "Hiragino Sans", sans-serif;
+      font-size: 7.8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--count-main, #ff6b95);
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
+      text-shadow:
+        0 1px 0 #ffffff,
+        0 2px 0 var(--count-light, #fbcfe8),
+        0 3px 0 var(--count-dark, #831843),
+        0 4px 0 var(--count-dark, #831843),
+        0 5px 0 var(--count-dark, #831843),
+        0 6px 0 var(--count-dark, #831843),
+        0 8px 14px rgba(0, 0, 0, 0.92),
+        0 0 26px var(--count-glow, rgba(255, 107, 149, 0.9));
+      z-index: 10;
+      will-change: transform, opacity;
     }
 
     /* 周囲に散る微細な光粉（スパークル粒） */
@@ -5170,6 +5149,20 @@
       freshEl.className = 'metallic-count-num';
       freshEl.textContent = text;
       anchor.appendChild(freshEl);
+
+      if (freshEl.animate) {
+        freshEl.animate([
+          { opacity: 0, transform: 'perspective(680px) rotateY(-180deg) scale(0.35)', offset: 0 },
+          { opacity: 1, transform: 'perspective(680px) rotateY(18deg) scale(1.15)', offset: 0.28 },
+          { opacity: 1, transform: 'perspective(680px) rotateY(-6deg) scale(1.0)', offset: 0.46 },
+          { opacity: 1, transform: 'perspective(680px) rotateY(6deg) scale(1.04)', offset: 0.78 },
+          { opacity: 0, transform: 'perspective(680px) rotateY(165deg) scale(0.55)', offset: 1 }
+        ], {
+          duration: 920,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          fill: 'forwards'
+        });
+      }
     }
 
     function playLiveOpeningReveal(song, newlyUnlockedStamps) {
@@ -5222,7 +5215,7 @@
       setTimeout(function() {
         triggerMetallicBeat('1');
       }, 1900);
-
+      
       /* 2.85s: 遠くのステージ中央へ一気にズームイン＆ホワイトアウト → 結果表示 */
       setTimeout(function() {
         overlay.classList.add('zoom-in');
