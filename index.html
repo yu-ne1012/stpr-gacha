@@ -3929,16 +3929,15 @@
     function playCurrentSetlistOnYouTube() {
       const sl = getActiveSetlist();
       if (!sl || sl.songs.length === 0) return;
-      const url = buildSetlistYouTubeUrl(sl);
 
-      const beforeStamps = computeUnlockedStampIds();
       const todayStr = formatShortDate(new Date());
       let stampedCount = 0;
 
       sl.songs.slice(0, 50).forEach(function(s) {
-        if (!s || !s.videoId) return;
-        const prev = visitMap[s.videoId] || { count: 0, lastDate: '' };
-        visitMap[s.videoId] = {
+        const vid = String((s && (s.videoId || s.v)) || '').trim();
+        if (!vid) return;
+        const prev = visitMap[vid] || { count: 0, lastDate: '' };
+        visitMap[vid] = {
           count: prev.count + 1,
           lastDate: todayStr
         };
@@ -3947,24 +3946,11 @@
 
       saveJson(VISITS_KEY, visitMap);
 
-      const afterStamps = computeUnlockedStampIds();
-      const newlyUnlocked = afterStamps.filter(function(st) {
-        return beforeStamps.indexOf(st.id) === -1;
-      });
-
-      if (activePage === 'history') {
-        renderHistoryPage();
-        if (historySubTab === 'album') renderAlbumPage();
-      }
-
-      if (newlyUnlocked.length > 0) {
-        const firstSt = newlyUnlocked[0];
-        const extra = newlyUnlocked.length > 1 ? (' ほか' + (newlyUnlocked.length - 1) + '件') : '';
-        showToast('スタンプ獲得：「' + firstSt.title + '」' + extra, true);
-      } else if (stampedCount > 0) {
+      if (stampedCount > 0) {
         showToast(stampedCount + '曲に参戦スタンプを押しました！');
       }
 
+      const url = buildSetlistYouTubeUrl(sl);
       if (url) {
         window.open(url, '_blank', 'noopener');
       }
