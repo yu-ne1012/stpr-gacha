@@ -1968,12 +1968,12 @@
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
     /* =========================================================
-       新ライブ開幕・特効演出（ステージ幕開け＆ペンライトの海）
+       新ライブ開幕・特効演出（遠くのステージ枠幕＆ペンライトの海）
     ========================================================= */
     .live-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(ellipse 95% 70% at 50% 25%, #090c18 0%, #020307 100%);
+      background: radial-gradient(ellipse 95% 70% at 50% 25%, #0b0e1c 0%, #020307 100%);
       display: none;
       align-items: center;
       justify-content: center;
@@ -2017,21 +2017,42 @@
       transform: scale(1.22);
     }
 
-    /* 奥のステージ光＆スポットライト */
-    .stage-sunburst {
+    /* 遠くに配置されたステージ枠（画面上下いっぱいにせず舞台エリアに限定） */
+    .live-overlay .stage-curtain-wrap {
       position: absolute;
-      top: 4%;
+      top: 9vh;
       left: 50%;
-      transform: translateX(-50%);
-      width: min(560px, 94vw);
-      height: 54vh;
+      transform: translateX(-50%) scale(0.92);
+      width: min(500px, 88vw);
+      height: 40vh;
+      min-height: 195px;
+      max-height: 300px;
+      border-radius: 18px;
+      background: rgba(5, 7, 14, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.82),
+        0 0 32px var(--stage-glow, rgba(255, 77, 141, 0.35));
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .live-overlay.phase-curtain .stage-curtain-wrap {
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* 奥のステージ光＆スポットライト（ステージ枠の中だけ） */
+    .live-overlay .stage-sunburst {
+      position: absolute;
+      inset: 0;
       background:
         repeating-conic-gradient(
-          from -6deg at 50% 42%,
-          var(--stage-ray, rgba(255, 255, 255, 0.14)) 0deg 4deg,
+          from -6deg at 50% 45%,
+          var(--stage-ray, rgba(255, 255, 255, 0.16)) 0deg 4deg,
           transparent 4deg 18deg
         ),
-        radial-gradient(ellipse 68% 56% at 50% 42%, var(--stage-ambient, rgba(255, 77, 141, 0.42)) 0%, transparent 72%);
+        radial-gradient(ellipse 72% 62% at 50% 45%, var(--stage-ambient, rgba(255, 77, 141, 0.45)) 0%, transparent 72%);
       opacity: 0;
       transition: opacity 0.4s ease;
       pointer-events: none;
@@ -2039,13 +2060,9 @@
     }
     .live-overlay.phase-curtain .stage-sunburst { opacity: 1; }
 
-    .laser-web {
+    .live-overlay .laser-web {
       position: absolute;
-      top: 6%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(560px, 94vw);
-      height: 56vh;
+      inset: 0;
       overflow: hidden;
       pointer-events: none;
       z-index: 2;
@@ -2054,18 +2071,18 @@
     }
     .live-overlay.phase-curtain .laser-web { opacity: 1; }
 
-    .laser-beam {
+    .live-overlay .laser-beam {
       position: absolute;
-      top: 8%;
+      top: 6%;
       left: 50%;
       width: 2.5px;
-      height: 62vh;
+      height: 120%;
       transform-origin: top center;
       transform: translateX(-50%) rotate(var(--angle, 0deg));
       background: linear-gradient(
         180deg,
-        var(--stage-laser, rgba(255, 255, 255, 0.85)) 0%,
-        var(--stage-laser-soft, rgba(255, 255, 255, 0.28)) 58%,
+        var(--stage-laser, rgba(255, 255, 255, 0.88)) 0%,
+        var(--stage-laser-soft, rgba(255, 255, 255, 0.28)) 62%,
         transparent 100%
       );
       box-shadow: 0 0 12px var(--stage-laser, rgba(255, 255, 255, 0.65));
@@ -2079,13 +2096,12 @@
       100% { transform: translateX(-50%) rotate(calc(var(--angle, 0deg) + 8deg)); }
     }
 
-    /* 遠くのステージ中央の輝きコア */
-    .stage-center-glow {
+    .live-overlay .stage-center-glow {
       position: absolute;
-      top: 28%;
+      top: 52%;
       left: 50%;
-      width: 170px;
-      height: 170px;
+      width: 150px;
+      height: 150px;
       transform: translate(-50%, -50%) scale(0.7);
       border-radius: 50%;
       background: radial-gradient(
@@ -2104,32 +2120,7 @@
       opacity: 0.92;
     }
 
-    /* 遠くに配置されたステージ幕枠（画面上下いっぱいにせず舞台エリアに限定） */
-    .stage-curtain-wrap {
-      position: absolute;
-      top: 8vh;
-      left: 50%;
-      transform: translateX(-50%) scale(0.92);
-      width: min(520px, 90vw);
-      height: 46vh;
-      min-height: 210px;
-      max-height: 340px;
-      border-radius: 18px;
-      background: rgba(6, 8, 15, 0.88);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 18px 48px rgba(0, 0, 0, 0.75),
-        0 0 32px var(--stage-glow, rgba(255, 77, 141, 0.32));
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .live-overlay.phase-curtain .stage-curtain-wrap {
-      transform: translateX(-50%) scale(1);
-    }
-
-    .curtain-panel {
+    .live-overlay .curtain-panel {
       position: absolute;
       top: 0;
       bottom: 0;
@@ -2150,9 +2141,10 @@
           var(--curtain-dark, #0f172a) 100%
         );
       will-change: transform, clip-path;
+      z-index: 4;
     }
 
-    .curtain-left {
+    .live-overlay .curtain-left {
       left: 0;
       transform-origin: top left;
       border-right: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.55));
@@ -2162,7 +2154,7 @@
       clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
 
-    .curtain-right {
+    .live-overlay .curtain-right {
       right: 0;
       transform-origin: top right;
       border-left: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.55));
@@ -2223,6 +2215,160 @@
         transform: translateX(88%) scaleX(0.46);
         clip-path: polygon(0 0, 100% 0, 100% 100%, 6% 100%, 4% 55%);
       }
+    }
+
+    .live-overlay .curtain-seam-light {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3.5px;
+      transform: translateX(-50%);
+      background: #ffffff;
+      box-shadow: 0 0 18px 5px var(--stage-border, #ff4d8d), 0 0 36px 10px #ffffff;
+      opacity: 0.85;
+      animation: seamPulse 0.45s ease-in-out infinite alternate;
+      transition: opacity 0.2s ease;
+      z-index: 6;
+    }
+    @keyframes seamPulse {
+      0% { opacity: 0.45; transform: translateX(-50%) scaleX(0.8); }
+      100% { opacity: 1; transform: translateX(-50%) scaleX(1.6); }
+    }
+
+    .live-overlay.phase-curtain .curtain-seam-light {
+      opacity: 0;
+    }
+
+    .live-overlay .curtain-top-valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      background: linear-gradient(180deg, rgba(5, 7, 14, 0.96) 0%, var(--curtain-dark, #1e1b2e) 85%, transparent 100%);
+      border-bottom: 2px solid var(--curtain-trim, rgba(255, 255, 255, 0.35));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      z-index: 7;
+    }
+
+    .live-overlay.is-original .stage-curtain-wrap {
+      border-color: rgba(255, 208, 0, 0.72);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.75),
+        0 0 38px rgba(255, 208, 0, 0.55);
+    }
+    .live-overlay.is-original .curtain-left,
+    .live-overlay.is-original .curtain-right {
+      border-color: #ffd000;
+      box-shadow:
+        inset 0 0 28px rgba(255, 208, 0, 0.28),
+        0 0 22px rgba(255, 208, 0, 0.65);
+    }
+    .live-overlay.is-original .curtain-top-valance {
+      border-bottom: 2.5px solid #ffd000;
+      box-shadow: 0 6px 22px rgba(255, 208, 0, 0.45);
+    }
+    .live-overlay.is-original .curtain-seam-light {
+      width: 5px;
+      background: #fffbeb;
+      box-shadow: 0 0 22px 7px #ffd000, 0 0 44px 14px #ff9900;
+    }
+    .live-overlay.is-original .stage-sunburst {
+      background:
+        repeating-conic-gradient(
+          from -6deg at 50% 45%,
+          rgba(255, 215, 0, 0.24) 0deg 5deg,
+          transparent 5deg 18deg
+        ),
+        radial-gradient(ellipse 72% 62% at 50% 45%, rgba(255, 208, 0, 0.48) 0%, transparent 72%);
+    }
+    .live-overlay.is-original .laser-beam {
+      background: linear-gradient(180deg, #ffd000 0%, rgba(255, 180, 0, 0.35) 62%, transparent 100%);
+      box-shadow: 0 0 14px rgba(255, 208, 0, 0.85);
+    }
+
+    .stage-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+      overflow: hidden;
+      perspective: 600px;
+    }
+    .fx-confetti {
+      position: absolute;
+      top: -18px;
+      left: var(--fx-x, 50%);
+      width: var(--fx-w, 10px);
+      height: var(--fx-h, 6px);
+      border-radius: 2px;
+      background: var(--fx-col, #ffd000);
+      box-shadow: 0 0 6px var(--fx-col, #ffd000);
+      opacity: 0;
+      animation: confettiFlutter var(--fx-dur, 2.2s) ease-in-out forwards;
+      animation-delay: var(--fx-delay, 0s);
+    }
+    @keyframes confettiFlutter {
+      0% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      30% {
+        transform: translate3d(var(--sway1, 26px), 24vh, 20px) rotateX(160deg) rotateY(90deg) rotateZ(45deg);
+      }
+      58% {
+        transform: translate3d(var(--sway2, -30px), 50vh, -15px) rotateX(340deg) rotateY(210deg) rotateZ(-35deg);
+      }
+      84% {
+        transform: translate3d(var(--sway3, 22px), 74vh, 15px) rotateX(510deg) rotateY(310deg) rotateZ(55deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(var(--sway4, -14px), 96vh, 0px) rotateX(680deg) rotateY(420deg) rotateZ(-20deg);
+        opacity: 0;
+      }
+    }
+
+    .audience-sea {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    .light-orb {
+      position: absolute;
+      top: var(--y, 68%);
+      left: var(--x, 50%);
+      width: var(--size, 18px);
+      height: var(--size, 18px);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        var(--orb-color, #ff4d8d) 38%,
+        var(--orb-glow, rgba(255, 77, 141, 0)) 74%
+      );
+      filter: blur(var(--blur, 2px));
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.34s ease;
+      transition-delay: var(--wave-delay, 0s);
+    }
+
+    .live-overlay.phase-lights .light-orb {
+      opacity: var(--op, 0.85);
+      animation: floatBokeh var(--dur, 1.1s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatBokeh {
+      0% { transform: translate(-50%, -50%) translateY(4px) scale(0.92); }
+      100% { transform: translate(-50%, -50%) translateY(-9px) scale(1.14); }
     }
 
     /* 幕が開く前の合わせ目の光漏れ */
