@@ -2457,7 +2457,7 @@
       <div id="historyListContainer"></div>
 
       <div style="margin-top:4px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); text-align:right;">
-        <button class="clear-filter-btn show" type="button" onclick="resetHistoryData()" style="font-size:0.72rem; opacity:0.65;">
+        <button id="resetHistoryBtn" class="clear-filter-btn show" type="button" onclick="resetHistoryData()" style="font-size:0.72rem; opacity:0.65;">
           履歴をリセット
         </button>
       </div>
@@ -4013,14 +4013,46 @@
       renderHistoryPage();
     }
 
+    let resetConfirmTimer = null;
+    let isResetArmed = false;
+
     function resetHistoryData() {
       if (historyList.length === 0 && Object.keys(visitMap).length === 0) {
         showToast('リセットする履歴がありません');
         return;
       }
-      if (!confirm('これまでのチケット半券履歴・スタンプ帳・参戦スタンプをすべてリセットしますか？\n（※セトリと「1番お気に入り」は消えずに残ります）')) {
+
+      const btn = document.getElementById('resetHistoryBtn');
+
+      if (!isResetArmed) {
+        isResetArmed = true;
+        if (btn) {
+          btn.textContent = '本当にリセットする？（もう一度タップで実行）';
+          btn.style.color = '#ff4d8d';
+          btn.style.opacity = '1';
+        }
+        showToast('もう一度「リセット」を押すと履歴とスタンプが消去されます');
+
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(function() {
+          isResetArmed = false;
+          if (btn) {
+            btn.textContent = '履歴をリセット';
+            btn.style.color = '';
+            btn.style.opacity = '0.65';
+          }
+        }, 4500);
         return;
       }
+
+      clearTimeout(resetConfirmTimer);
+      isResetArmed = false;
+      if (btn) {
+        btn.textContent = '履歴をリセット';
+        btn.style.color = '';
+        btn.style.opacity = '0.65';
+      }
+
       historyList = [];
       visitMap = {};
       totalDrawsCount = 0;
@@ -4030,13 +4062,6 @@
       saveJson(DRAW_COUNT_KEY, 0);
       renderAll();
       showToast('履歴とスタンプをリセットしました');
-    }
-
-    function matchHistoryGroup(songGroup, filterGroup) {
-      if (filterGroup === '騎士X - Knight X -') {
-        return isKnightXGroup(songGroup);
-      }
-      return songGroup === filterGroup;
     }
 
     function renderHistoryPage() {
