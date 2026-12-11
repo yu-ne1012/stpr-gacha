@@ -5094,61 +5094,79 @@
     }
 
     function drawGacha() {
+      const ticketBtn = document.getElementById('ticketDrawBtn');
+      const againBtn = document.getElementById('againDrawBtn');
+
       if (!cachedBundle || !cachedBundle.songs || cachedBundle.songs.length === 0) {
         showError('楽曲データを読み込み中です。数秒後にもう一度お試しください。');
         return;
       }
 
       if (!arenaBuilt) {
-        buildArenaElements();
-        arenaBuilt = true;
+        try {
+          buildArenaElements();
+          arenaBuilt = true;
+        } catch (e) {
+          arenaBuilt = true;
+        }
       }
 
       showError('');
-      const ticketBtn = document.getElementById('ticketDrawBtn');
-      const againBtn = document.getElementById('againDrawBtn');
-      ticketBtn.disabled = true;
-      againBtn.disabled = true;
-      ticketBtn.classList.add('is-tearing');
-      againBtn.classList.add('is-tearing');
+      if (ticketBtn) {
+        ticketBtn.disabled = true;
+        ticketBtn.classList.add('is-tearing');
+      }
+      if (againBtn) {
+        againBtn.disabled = true;
+        againBtn.classList.add('is-tearing');
+      }
 
       setTimeout(function() {
-        ticketBtn.classList.remove('is-tearing');
-        againBtn.classList.remove('is-tearing');
+        try {
+          if (ticketBtn) ticketBtn.classList.remove('is-tearing');
+          if (againBtn) againBtn.classList.remove('is-tearing');
 
-        const candidates = getFilteredCandidates(filterState);
-        if (candidates.length === 0) {
-          ticketBtn.disabled = false;
-          againBtn.disabled = false;
-          showError(filterState.unexploredOnly
-            ? 'この条件の曲はすべて出会いました！絞り込みを変更してみてください。'
-            : '条件に合う曲がまだありませんでした');
-          return;
+          const candidates = getFilteredCandidates(filterState);
+          if (!candidates || candidates.length === 0) {
+            showError(filterState.unexploredOnly
+              ? 'この条件の曲はすべて出会いました！絞り込みを変更してみてください。'
+              : '条件に合う曲がまだありませんでした');
+            return;
+          }
+
+          const picked = candidates[Math.floor(Math.random() * candidates.length)];
+          const colorsObj = (cachedBundle && cachedBundle.colors) || {};
+          const groupColor = (colorsObj.group && colorsObj.group[picked.g]) || '#64748b';
+          const artistColor = (colorsObj.artist && colorsObj.artist[picked.a]) || groupColor;
+          const memberColors = (colorsObj.groupMembers && colorsObj.groupMembers[picked.g]) || [groupColor];
+
+          const songObj = {
+            postedAt: picked.d,
+            group: picked.g,
+            artist: picked.a,
+            type: picked.t,
+            title: picked.n,
+            videoId: picked.v,
+            subCategory: picked.c,
+            groupColor: groupColor,
+            artistColor: artistColor,
+            memberColors: memberColors
+          };
+
+          let newlyUnlockedStamps = [];
+          try {
+            newlyUnlockedStamps = recordSongToHistory(songObj) || [];
+          } catch (histErr) {
+            newlyUnlockedStamps = [];
+          }
+
+          playLiveOpeningReveal(songObj, newlyUnlockedStamps);
+        } catch (err) {
+          showError('くじ処理でエラーが発生しました: ' + err.message);
+        } finally {
+          if (ticketBtn) ticketBtn.disabled = false;
+          if (againBtn) againBtn.disabled = false;
         }
-
-        const picked = candidates[Math.floor(Math.random() * candidates.length)];
-        const groupColor = cachedBundle.colors.group[picked.g] || '#64748b';
-        const artistColor = cachedBundle.colors.artist[picked.a] || groupColor;
-        const memberColors = (cachedBundle.colors.groupMembers && cachedBundle.colors.groupMembers[picked.g]) || [groupColor];
-
-        const songObj = {
-          postedAt: picked.d,
-          group: picked.g,
-          artist: picked.a,
-          type: picked.t,
-          title: picked.n,
-          videoId: picked.v,
-          subCategory: picked.c,
-          groupColor: groupColor,
-          artistColor: artistColor,
-          memberColors: memberColors
-        };
-
-        const newlyUnlockedStamps = recordSongToHistory(songObj);
-
-        ticketBtn.disabled = false;
-        againBtn.disabled = false;
-        playLiveOpeningReveal(songObj, newlyUnlockedStamps);
       }, 420);
     }
 
