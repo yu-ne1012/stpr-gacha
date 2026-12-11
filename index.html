@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>STPR 楽曲ガチャ</title>
   <style>
     :root {
@@ -18,6 +18,14 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       background-color: var(--bg-dark);
@@ -29,11 +37,11 @@
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text-main);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 118px;
-      overflow-x: hidden;
+      padding: 24px 16px calc(118px + env(safe-area-inset-bottom, 0px));
     }
 
     .ambient-orbs {
@@ -98,7 +106,7 @@
 
     .toast {
       position: fixed;
-      bottom: 98px;
+      bottom: calc(98px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: rgba(15, 23, 42, 0.96);
@@ -133,6 +141,7 @@
       z-index: 2;
       width: 100%;
       max-width: 640px;
+      min-width: 0;
       display: none;
       flex-direction: column;
       gap: 18px;
@@ -145,6 +154,8 @@
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
       padding: 18px;
+      width: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -175,7 +186,7 @@
     .ticket-stage-wrap {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .ticket-btn {
@@ -432,6 +443,34 @@
     }
     .ticket-btn.mode-knightx .ticket-shell { --ticket-glow: rgba(226, 232, 240, 0.35); }
 
+    /* 豪華確定チケット専用スタイル（::beforeでシマー光沢、::afterの凹み縁取りを保持） */
+    .ticket-btn.mode-luxury .ticket-main {
+      background: linear-gradient(135deg, #2e1065 0%, #7c3aed 40%, #f59e0b 85%, #fde047 100%);
+      --ticket-text: #ffffff;
+      --ticket-border: #fde047;
+    }
+    .ticket-btn.mode-luxury .ticket-stub {
+      background: linear-gradient(160deg, #b45309 0%, #78350f 100%);
+      --ticket-text: #fef08a;
+      --ticket-border: #fde047;
+    }
+    .ticket-btn.mode-luxury .ticket-shell {
+      --ticket-glow: rgba(250, 204, 21, 0.62);
+    }
+    .ticket-btn.mode-luxury .ticket-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 48%, transparent 75%);
+      animation: luxuryShimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes luxuryShimmer {
+      0% { transform: translateX(-100%); }
+      60%, 100% { transform: translateX(120%); }
+    }
+
     .stage-subbar {
       display: flex;
       justify-content: space-between;
@@ -449,6 +488,125 @@
       gap: 6px;
     }
     .unexplored-pill strong { color: #e2e8f0; font-weight: 700; }
+
+    /* サブバー下の10個丸モチーフ＆確定チケットボタン行 */
+    .pity-orb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 6px 2px;
+      min-height: 30px;
+    }
+    .pity-dots-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .pity-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pity-dot.lit {
+      background: radial-gradient(circle at 35% 35%, #fffbeb 0%, #ffd000 55%, #f59e0b 100%);
+      border-color: #fef08a;
+      box-shadow: 0 0 8px rgba(255, 208, 0, 0.78), 0 0 14px rgba(255, 77, 141, 0.35);
+      transform: scale(1.12);
+    }
+    .pity-ticket-entry-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(253, 224, 71, 0.85);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26) 0%, rgba(139, 61, 255, 0.34) 100%);
+      color: #fef08a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+      animation: pulseTicketBtn 2.2s ease-in-out infinite;
+    }
+    .pity-ticket-entry-btn.show {
+      display: inline-flex;
+    }
+    @keyframes pulseTicketBtn {
+      0%, 100% { box-shadow: 0 0 12px rgba(250, 204, 21, 0.28); transform: scale(1); }
+      50% { box-shadow: 0 0 20px rgba(250, 204, 21, 0.58); transform: scale(1.03); }
+    }
+
+    /* 確定チケット専用ページ（条件設定＆豪華チケット出現） */
+    .special-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(13, 16, 27, 0.85);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .special-mode-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .special-mode-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(139, 61, 255, 0.38));
+      color: #fef08a;
+      box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.45);
+    }
+    .special-check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    @media (max-width: 360px) {
+      .special-check-grid { grid-template-columns: 1fr; }
+    }
+    .special-pick-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #0c0f19;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3.5px solid var(--chip-accent, #64748b);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s;
+      min-width: 0;
+    }
+    .special-pick-chip span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .special-pick-chip.selected {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #fff;
+    }
 
     .filter-trigger-group {
       display: flex;
@@ -468,6 +626,7 @@
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
     .ghost-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .ghost-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .ghost-btn.is-filtered {
       border-color: rgba(255, 77, 141, 0.65);
       background: rgba(255, 77, 141, 0.14);
@@ -1042,7 +1201,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #0d101b;
       color: #f8fafc;
-      font-size: 0.82rem;
+      font-size: 16px;
       font-weight: 700;
     }
     #albumPageBody {
@@ -1300,7 +1459,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: #0d101b;
       color: #e2e8f0;
-      font-size: 0.78rem;
+      font-size: 16px;
       font-weight: 600;
     }
     .hist-filter-select.is-active {
@@ -1309,10 +1468,53 @@
       color: #fda4af;
     }
 
-    .history-pagination-row {
+    /* 未参戦一括セトリ化バー */
+    .batch-setlist-bar {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-top: 4px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .batch-setlist-info {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .batch-setlist-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .batch-setlist-btn:hover {
+      background: rgba(56, 189, 248, 0.3);
+      color: #fff;
+    }
+
+    /* 10件ページネーションバー */
+    .history-pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .history-page-indicator {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+      flex: 1;
     }
 
     /* ヒストリー半券デザイン */
@@ -1594,7 +1796,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #0d101b;
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 16px;
       outline: none;
     }
     .search-input:focus { border-color: var(--accent-pink); }
@@ -1808,19 +2010,22 @@
     }
     .secondary-btn:hover { background: #24283d; }
 
-    /* 下部ナビゲーションバー（4タブ・大型2行構成） */
+    /* 下部ナビゲーションバー（4タブ・完全固定） */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
-      right: 0;
-      background: rgba(11, 14, 24, 0.95);
+      width: 100%;
+      max-width: 100vw;
+      background: rgba(11, 14, 24, 0.96);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       justify-content: center;
       z-index: 500;
       padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+      transform: translateZ(0);
     }
 
     .bottom-nav-inner {
@@ -1882,7 +2087,7 @@
     .modal-card {
       width: 100%;
       max-width: 460px;
-      max-height: 88vh;
+      max-height: 86dvh;
       overflow-y: auto;
       background: #141827;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1916,7 +2121,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #0c0f19;
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 16px;
       font-family: inherit;
       outline: none;
     }
@@ -1973,6 +2178,8 @@
     .live-overlay {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100dvh;
       background:
         radial-gradient(ellipse 85% 55% at 50% 34%, var(--stage-ambient, rgba(255, 77, 141, 0.24)) 0%, transparent 68%),
         radial-gradient(ellipse 100% 80% at 50% 50%, #090c18 0%, #020307 100%);
@@ -2003,7 +2210,6 @@
       opacity: 0.96;
     }
 
-    /* 遠景アリーナからステージ奥へ一気に飛び込むカメラ */
     .arena-camera {
       position: relative;
       width: 100%;
@@ -2021,7 +2227,6 @@
       transform: scale(3.4);
     }
 
-    /* 奥の太い放射スポットライト */
     .stage-sunburst {
       position: absolute;
       top: -6%;
@@ -2043,7 +2248,6 @@
     }
     .live-overlay.lit .stage-sunburst { opacity: 1; }
 
-    /* 遠くのステージ床面・会場の奥行きシルエット */
     .distant-stage-horizon {
       position: absolute;
       top: 43%;
@@ -2058,7 +2262,6 @@
       z-index: 2;
     }
 
-    /* 遠くのステージ上に固定された大きな光リング枠 */
     .countdown-stage-anchor {
       position: absolute;
       top: 32%;
@@ -2073,7 +2276,6 @@
       pointer-events: none;
     }
 
-    /* 外側の安定した大きい発光リング（歌ってみた＝グループ色、オリ曲＝ゴールド） */
     .stage-portal-ring {
       position: absolute;
       inset: 0;
@@ -2091,7 +2293,6 @@
       z-index: 1;
     }
 
-    /* 内側の細いアクセントリング（動かずに落ち着いて数字を際立たせる） */
     .stage-portal-ring-inner {
       position: absolute;
       inset: 14px;
@@ -2101,7 +2302,6 @@
       z-index: 2;
     }
 
-    /* 大型メタリック数字（大リングの中で奥から手前へ鼓動ビートで迫る） */
     .metallic-count-num {
       position: relative;
       display: inline-block;
@@ -2138,7 +2338,6 @@
       transition: transform 0.2s ease-in, opacity 0.2s ease-in;
     }
 
-    /* 客席ペンライトの海（歌い手カラーのまま遠近感をつけて配置） */
     .audience-sea {
       position: absolute;
       inset: 0;
@@ -2313,6 +2512,14 @@
           <button id="openFilterBtn" class="ghost-btn" type="button" onclick="openFilterModal()">条件を絞る</button>
         </div>
       </div>
+
+      <!-- 10連丸モチーフ＆確定チケット専用ページボタン -->
+      <div class="pity-orb-bar">
+        <div class="pity-dots-wrap" id="pityDotsWrap" title="通常ガチャ10回ごとに確定チケットを獲得"></div>
+        <button id="pityTicketEntryBtn" class="pity-ticket-entry-btn" type="button" onclick="openSpecialTicketPage()">
+          ★ 確定チケット（<span id="pityTicketCountBadge">0</span>枚）
+        </button>
+      </div>
     </div>
 
     <!-- MY #1 FAVORITE（お気に入り＋デコ） -->
@@ -2335,6 +2542,77 @@
       </div>
       <div id="dailyPickContainer"></div>
     </div>
+  </div>
+
+  <!-- SPECIAL画面（確定チケット専用ページ：条件設定 → 豪華チケット出現） -->
+  <div id="specialScreen" class="screen">
+    <div class="panel">
+      <div class="section-title-row">
+        <div class="section-title" style="color:#fde047;">★ 確定チケット専用ステージ</div>
+        <div class="section-sub" id="specialTicketStockLabel">所持：0枚</div>
+      </div>
+      <div class="section-sub" style="line-height:1.5;">
+        確定チケットを1枚使って、指定したグループ曲または選択した個人クリエイターの楽曲を確定で引けます。
+      </div>
+
+      <!-- ステップ1：条件設定 -->
+      <div id="specialConfigStep" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="special-mode-tabs">
+          <button id="spTabSoloBtn" class="special-mode-btn active" type="button" onclick="switchSpecialTargetType('solo')">個人クリエイター（複数可）</button>
+          <button id="spTabGroupBtn" class="special-mode-btn" type="button" onclick="switchSpecialTargetType('group')">グループ曲</button>
+        </div>
+
+        <div id="specialSoloSection" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="field-label">対象メンバーを選択（複数選択OK）</span>
+            <button type="button" class="ghost-btn" style="padding:4px 10px; font-size:0.72rem;" onclick="clearSpecialSelections()">選択クリア</button>
+          </div>
+          <div id="specialSoloGrid" class="special-check-grid"></div>
+        </div>
+
+        <div id="specialGroupSection" style="display:none; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="field-label">対象グループを選択（複数選択OK）</span>
+            <button type="button" class="ghost-btn" style="padding:4px 10px; font-size:0.72rem;" onclick="clearSpecialSelections()">選択クリア</button>
+          </div>
+          <div id="specialGroupGrid" class="special-check-grid"></div>
+        </div>
+
+        <div id="specialCandidatePreview" class="section-sub" style="text-align:center;">対象を選択してください</div>
+
+        <button id="confirmSpecialCondBtn" class="primary-btn" type="button" style="padding:13px;" onclick="confirmSpecialCondition()">
+          この条件でチケットを発行する
+        </button>
+      </div>
+
+      <!-- ステップ2：豪華チケット出現 -->
+      <div id="specialTicketStep" style="display:none; flex-direction:column; gap:12px;">
+        <button id="luxuryTicketDrawBtn" class="ticket-btn mode-luxury" type="button" onclick="drawSpecialGacha()">
+          <div class="ticket-shell">
+            <div class="ticket-main">
+              <div class="ticket-top-meta">
+                <span class="ticket-pass-label">★ SPECIAL GUARANTEE PASS ★</span>
+              </div>
+              <div id="luxuryTicketHeadline" class="ticket-headline">SPECIAL STAGE</div>
+              <div id="luxuryTicketSubline" class="ticket-subline">GUARANTEED SELECTION</div>
+            </div>
+            <div class="ticket-stub">
+              <span class="ticket-stub-admit">VIP TICKET</span>
+              <span class="ticket-stub-cta">USE<br>1 PASS</span>
+              <div class="ticket-barcode"></div>
+            </div>
+          </div>
+        </button>
+
+        <button class="ghost-btn" type="button" style="align-self:center;" onclick="backToSpecialConfig()">
+          条件を変更し直す
+        </button>
+      </div>
+    </div>
+
+    <button class="secondary-btn" type="button" onclick="navigateTo('stage')">
+      ホーム（STAGE）に戻る
+    </button>
   </div>
 
   <!-- NEW画面（今月の新曲） -->
@@ -2466,6 +2744,14 @@
           <option value="VISITED">参戦済み</option>
           <option value="UNVISITED">未参戦</option>
         </select>
+      </div>
+
+      <!-- 未参戦曲ワンタップ一括セトリ化バー（「未参戦」選択時のみ表示） -->
+      <div id="batchUnvisitedBar" class="batch-setlist-bar" style="display:none;">
+        <span id="batchUnvisitedText" class="batch-setlist-info">表示中の未参戦：0曲</span>
+        <button type="button" class="batch-setlist-btn" onclick="createSetlistFromUnvisited()">
+          まとめてセトリ作成
+        </button>
       </div>
 
       <div id="historyListContainer"></div>
@@ -2891,6 +3177,11 @@
     const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
     const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v1';
 
+    /* 確定チケット（10連天井）設定 */
+    const PITY_STATE_KEY = 'stpr_gacha_pity_v1';
+    const PITY_GOAL = 10;
+    const SPECIAL_TICKET_NAME = '確定チケット';
+
     let cachedBundle = null;
     let arenaBuilt = false;
     let currentSong = null;
@@ -2915,9 +3206,20 @@
     let pinnedCreators = [];
     let reportedVideoSet = new Set();
 
+    let pityState = {
+      gauge: 0,
+      tickets: 0
+    };
+    let specialCondition = {
+      targetType: 'solo', // 'solo' | 'group'
+      selectedTargets: []
+    };
+
     let historySubTab = 'stubs';
     let currentAlbumPageIndex = 0;
-    let historyDisplayLimit = 10;
+    const HISTORY_PAGE_SIZE = 10;
+    let historyCurrentPage = 1;
+    let currentFilteredHistory = [];
     let lastRequestSentAt = 0;
 
     let pickerTargetSong = null;
@@ -3134,7 +3436,6 @@
         });
       }
 
-      /* ヘッダー自動検出（7列公開シート・10列マスタどちらにも対応） */
       const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
       let colPosted = h0.indexOf('posted_at');
       let colGroup = h0.indexOf('group');
@@ -3193,6 +3494,7 @@
       totalDrawsCount = Number(loadJson(DRAW_COUNT_KEY, historyList.length)) || historyList.length;
       pinnedCreators = loadJson(PINNED_CREATORS_KEY, []);
       reportedVideoSet = new Set(loadJson(REPORTED_VIDEOS_KEY, []));
+      pityState = Object.assign({ gauge: 0, tickets: 0 }, loadJson(PITY_STATE_KEY, {}));
       setlists = loadJson(SETLISTS_KEY, null);
 
       if (!Array.isArray(setlists) || setlists.length === 0) {
@@ -3266,20 +3568,22 @@
       }
       activePage = page;
 
-      ['stage', 'new', 'setlist', 'history', 'result'].forEach(function(p) {
-        document.getElementById(p + 'Screen').classList.toggle('active', p === page);
+      ['stage', 'special', 'new', 'setlist', 'history', 'result'].forEach(function(p) {
+        const el = document.getElementById(p + 'Screen');
+        if (el) el.classList.toggle('active', p === page);
       });
 
-      document.getElementById('navStage').classList.toggle('active', page === 'stage');
+      document.getElementById('navStage').classList.toggle('active', page === 'stage' || page === 'special');
       document.getElementById('navNew').classList.toggle('active', page === 'new');
       document.getElementById('navSetlist').classList.toggle('active', page === 'setlist');
       document.getElementById('navHistory').classList.toggle('active', page === 'history');
 
       if (page === 'stage') renderStage();
+      if (page === 'special') renderSpecialPage();
       if (page === 'new') renderNewPage();
       if (page === 'setlist') renderSetlistPage();
       if (page === 'history') {
-        historyDisplayLimit = 10;
+        historyCurrentPage = 1;
         renderHistoryPage();
         if (historySubTab === 'album') renderAlbumPage();
       }
@@ -3367,6 +3671,259 @@
     }
 
     /* =========================================================
+       確定チケット（10連天井・専用ページ）
+    ========================================================= */
+    function renderPityOrbBar() {
+      const dotsWrap = document.getElementById('pityDotsWrap');
+      const entryBtn = document.getElementById('pityTicketEntryBtn');
+      const badgeEl = document.getElementById('pityTicketCountBadge');
+      if (!dotsWrap) return;
+
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < PITY_GOAL; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'pity-dot' + (i < pityState.gauge ? ' lit' : '');
+        dotsWrap.appendChild(dot);
+      }
+
+      const hasTicket = (pityState.tickets || 0) > 0;
+      if (badgeEl) badgeEl.textContent = String(pityState.tickets || 0);
+      if (entryBtn) {
+        entryBtn.classList.toggle('show', hasTicket);
+      }
+    }
+
+    function advancePityGaugeOnNormalDraw() {
+      pityState.gauge = (Number(pityState.gauge) || 0) + 1;
+      let earnedTicket = false;
+      if (pityState.gauge >= PITY_GOAL) {
+        pityState.gauge = pityState.gauge % PITY_GOAL;
+        pityState.tickets = (Number(pityState.tickets) || 0) + 1;
+        earnedTicket = true;
+      }
+      saveJson(PITY_STATE_KEY, pityState);
+      renderPityOrbBar();
+      return earnedTicket;
+    }
+
+    function openSpecialTicketPage() {
+      if ((pityState.tickets || 0) <= 0) {
+        showToast(SPECIAL_TICKET_NAME + 'をまだ持っていません');
+        return;
+      }
+      backToSpecialConfig();
+      navigateTo('special');
+    }
+
+    function switchSpecialTargetType(type) {
+      specialCondition.targetType = type;
+      specialCondition.selectedTargets = [];
+      renderSpecialPage();
+    }
+
+    function clearSpecialSelections() {
+      specialCondition.selectedTargets = [];
+      renderSpecialPage();
+    }
+
+    function toggleSpecialTarget(name) {
+      const idx = specialCondition.selectedTargets.indexOf(name);
+      if (idx !== -1) {
+        specialCondition.selectedTargets.splice(idx, 1);
+      } else {
+        specialCondition.selectedTargets.push(name);
+      }
+      renderSpecialPage();
+    }
+
+    function getSpecialMatchingSongs() {
+      if (!cachedBundle || !Array.isArray(cachedBundle.songs)) return [];
+      const selected = specialCondition.selectedTargets;
+      if (!selected || selected.length === 0) return [];
+
+      return cachedBundle.songs.filter(function(s) {
+        if (specialCondition.targetType === 'group') {
+          return s.t === 'グループ' && selected.indexOf(s.g) !== -1;
+        } else {
+          return s.t === '個人' && selected.indexOf(s.a) !== -1;
+        }
+      });
+    }
+
+    function renderSpecialPage() {
+      const stockEl = document.getElementById('specialTicketStockLabel');
+      if (stockEl) stockEl.textContent = '所持：' + (pityState.tickets || 0) + '枚';
+
+      const isSolo = specialCondition.targetType === 'solo';
+      document.getElementById('spTabSoloBtn').classList.toggle('active', isSolo);
+      document.getElementById('spTabGroupBtn').classList.toggle('active', !isSolo);
+      document.getElementById('specialSoloSection').style.display = isSolo ? 'flex' : 'none';
+      document.getElementById('specialGroupSection').style.display = !isSolo ? 'flex' : 'none';
+
+      const allSongs = (cachedBundle && cachedBundle.songs) ? cachedBundle.songs : [];
+      const colors = (cachedBundle && cachedBundle.colors) || { group: {}, artist: {} };
+
+      if (isSolo) {
+        const soloGrid = document.getElementById('specialSoloGrid');
+        soloGrid.innerHTML = '';
+        const soloSet = new Set();
+        allSongs.forEach(function(s) {
+          if (s.t === '個人' && s.a) soloSet.add(s.a);
+        });
+        const soloList = Array.from(soloSet).sort(function(a, b) {
+          const ia = CREATOR_DISPLAY_ORDER.indexOf(a);
+          const ib = CREATOR_DISPLAY_ORDER.indexOf(b);
+          return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        });
+
+        soloList.forEach(function(name) {
+          const rawCol = colors.artist[name] || '#38bdf8';
+          const chipCol = isDarkColor(rawCol) ? '#e2e8f0' : rawCol;
+          const isSel = specialCondition.selectedTargets.indexOf(name) !== -1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'special-pick-chip' + (isSel ? ' selected' : '');
+          btn.style.setProperty('--chip-accent', chipCol);
+          btn.innerHTML = '<span>' + (isSel ? '✓ ' : '') + escapeHtml(name) + '</span>';
+          btn.onclick = function() { toggleSpecialTarget(name); };
+          soloGrid.appendChild(btn);
+        });
+      } else {
+        const groupGrid = document.getElementById('specialGroupGrid');
+        groupGrid.innerHTML = '';
+        const groupSet = new Set();
+        allSongs.forEach(function(s) {
+          if (s.t === 'グループ' && s.g) groupSet.add(s.g);
+        });
+        const groupList = Array.from(groupSet);
+
+        groupList.forEach(function(gName) {
+          const rawCol = colors.group[gName] || '#ff4d8d';
+          const chipCol = isDarkColor(rawCol) ? '#e2e8f0' : rawCol;
+          const isSel = specialCondition.selectedTargets.indexOf(gName) !== -1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'special-pick-chip' + (isSel ? ' selected' : '');
+          btn.style.setProperty('--chip-accent', chipCol);
+          btn.innerHTML = '<span>' + (isSel ? '✓ ' : '') + escapeHtml(gName) + '</span>';
+          btn.onclick = function() { toggleSpecialTarget(gName); };
+          groupGrid.appendChild(btn);
+        });
+      }
+
+      const matched = getSpecialMatchingSongs();
+      const previewEl = document.getElementById('specialCandidatePreview');
+      const confirmBtn = document.getElementById('confirmSpecialCondBtn');
+      const selCount = specialCondition.selectedTargets.length;
+
+      if (selCount === 0) {
+        previewEl.textContent = '対象を1つ以上選択してください';
+        confirmBtn.disabled = true;
+      } else {
+        previewEl.textContent = '選択中：' + selCount + '件（抽選対象：' + matched.length + '曲）';
+        confirmBtn.disabled = (matched.length === 0 || (pityState.tickets || 0) <= 0);
+      }
+    }
+
+    function confirmSpecialCondition() {
+      const matched = getSpecialMatchingSongs();
+      if (matched.length === 0) {
+        showToast('対象楽曲が見つかりませんでした');
+        return;
+      }
+      if ((pityState.tickets || 0) <= 0) {
+        showToast(SPECIAL_TICKET_NAME + 'がありません');
+        return;
+      }
+
+      const labelNames = specialCondition.selectedTargets.join(' / ');
+      document.getElementById('luxuryTicketHeadline').textContent =
+        specialCondition.targetType === 'group' ? 'GROUP GUARANTEE' : 'CREATOR GUARANTEE';
+      document.getElementById('luxuryTicketSubline').textContent =
+        labelNames + '（' + matched.length + '曲対象）';
+
+      document.getElementById('specialConfigStep').style.display = 'none';
+      document.getElementById('specialTicketStep').style.display = 'flex';
+    }
+
+    function backToSpecialConfig() {
+      document.getElementById('specialConfigStep').style.display = 'flex';
+      document.getElementById('specialTicketStep').style.display = 'none';
+    }
+
+    function drawSpecialGacha() {
+      if ((pityState.tickets || 0) <= 0) {
+        showToast(SPECIAL_TICKET_NAME + 'がありません');
+        navigateTo('stage');
+        return;
+      }
+
+      const candidates = getSpecialMatchingSongs();
+      if (!candidates || candidates.length === 0) {
+        showToast('抽選対象の曲が見つかりませんでした');
+        return;
+      }
+
+      if (!arenaBuilt) {
+        try {
+          buildArenaElements();
+          arenaBuilt = true;
+        } catch (e) {
+          arenaBuilt = true;
+        }
+      }
+
+      const luxBtn = document.getElementById('luxuryTicketDrawBtn');
+      if (luxBtn) {
+        luxBtn.disabled = true;
+        luxBtn.classList.add('is-tearing');
+      }
+
+      setTimeout(function() {
+        try {
+          if (luxBtn) luxBtn.classList.remove('is-tearing');
+
+          pityState.tickets = Math.max(0, (Number(pityState.tickets) || 0) - 1);
+          saveJson(PITY_STATE_KEY, pityState);
+          renderPityOrbBar();
+
+          const picked = candidates[Math.floor(Math.random() * candidates.length)];
+          const colorsObj = (cachedBundle && cachedBundle.colors) || {};
+          const groupColor = (colorsObj.group && colorsObj.group[picked.g]) || '#64748b';
+          const artistColor = (colorsObj.artist && colorsObj.artist[picked.a]) || groupColor;
+          const memberColors = (colorsObj.groupMembers && colorsObj.groupMembers[picked.g]) || [groupColor];
+
+          const songObj = {
+            postedAt: picked.d,
+            group: picked.g,
+            artist: picked.a,
+            type: picked.t,
+            title: picked.n,
+            videoId: picked.v,
+            subCategory: picked.c,
+            groupColor: groupColor,
+            artistColor: artistColor,
+            memberColors: memberColors
+          };
+
+          let newlyUnlockedStamps = [];
+          try {
+            newlyUnlockedStamps = recordSongToHistory(songObj) || [];
+          } catch (histErr) {
+            newlyUnlockedStamps = [];
+          }
+
+          previousPage = 'stage';
+          playLiveOpeningReveal(songObj, newlyUnlockedStamps, false);
+        } catch (err) {
+          showError('確定ガチャでエラーが発生しました: ' + err.message);
+        } finally {
+          if (luxBtn) luxBtn.disabled = false;
+        }
+      }, 420);
+    }
+
+    /* =========================================================
        STAGE画面（チケット・MY #1 FAVORITE ＋ デコ・TODAY'S PICK）
     ========================================================= */
     function renderStage() {
@@ -3433,6 +3990,7 @@
         unexploredText.innerHTML = 'まだ出会っていない曲：<strong>あと ' + unexplored + ' 曲</strong>';
       }
 
+      renderPityOrbBar();
       renderTopFavoriteCard();
       renderDailyPickCard();
     }
@@ -3983,7 +4541,7 @@
     }
 
     /* =========================================================
-       HISTORY & ログアルバム（スタンプ帳）
+       HISTORY & ログアルバム（10件ページネーション＆未参戦一括セトリ化）
     ========================================================= */
     function switchHistorySubTab(tab) {
       historySubTab = tab;
@@ -4013,18 +4571,51 @@
     }
 
     function onHistoryFilterChanged() {
-      historyDisplayLimit = 10;
+      historyCurrentPage = 1;
       renderHistoryPage();
     }
 
-    function showMoreHistory() {
-      historyDisplayLimit += 10;
+    function changeHistoryPage(delta, totalPages) {
+      const next = historyCurrentPage + delta;
+      if (next < 1 || next > totalPages) return;
+      historyCurrentPage = next;
       renderHistoryPage();
+      const viewEl = document.getElementById('historyStubsView');
+      if (viewEl && viewEl.scrollIntoView) {
+        viewEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
-    function collapseHistoryLimit() {
-      historyDisplayLimit = 10;
-      renderHistoryPage();
+    function createSetlistFromUnvisited() {
+      const unvisitedSongs = currentFilteredHistory.filter(function(song) {
+        const vInfo = visitMap[song.videoId];
+        return !(vInfo && vInfo.count > 0);
+      });
+
+      if (unvisitedSongs.length === 0) {
+        showToast('未参戦の曲はありません');
+        return;
+      }
+
+      const targetSongs = unvisitedSongs.slice(0, 50);
+      const todayLabel = formatShortDate(new Date());
+      const newSl = {
+        id: 'sl_' + Date.now(),
+        name: '未聴消化 (' + todayLabel + ')',
+        comment: '未参戦の曲を一括でまとめた再生リスト',
+        songs: targetSongs
+      };
+
+      setlists.push(newSl);
+      activeSetlistId = newSl.id;
+      saveJson(SETLISTS_KEY, setlists);
+
+      if (unvisitedSongs.length > 50) {
+        showToast('未参戦 ' + unvisitedSongs.length + '曲のうち先頭50曲をセトリに入れました！');
+      } else {
+        showToast('未参戦 ' + targetSongs.length + '曲を新しいセトリにまとめました！');
+      }
+      navigateTo('setlist');
     }
 
     let resetConfirmTimer = null;
@@ -4070,7 +4661,7 @@
       historyList = [];
       visitMap = {};
       totalDrawsCount = 0;
-      historyDisplayLimit = 10;
+      historyCurrentPage = 1;
       saveJson(HISTORY_KEY, historyList);
       saveJson(VISITS_KEY, visitMap);
       saveJson(DRAW_COUNT_KEY, 0);
@@ -4085,8 +4676,6 @@
       return songGroup === filterGroup;
     }
 
-
-    
     function renderHistoryPage() {
       const whoSelect = document.getElementById('histWhoFilter');
       const catSelect = document.getElementById('histCategoryFilter');
@@ -4120,6 +4709,19 @@
         const hay = [song.title, song.artist, song.group, song.subCategory].join(' ').toLowerCase();
         return hay.includes(q);
       });
+
+      currentFilteredHistory = filtered;
+
+      /* 「未参戦」フィルターを選んでいるときだけ一括セトリ作成バーを表示 */
+      const batchBar = document.getElementById('batchUnvisitedBar');
+      const batchText = document.getElementById('batchUnvisitedText');
+      if (batchBar && batchText) {
+        const showBatch = (visitVal === 'UNVISITED') && (filtered.length > 0);
+        batchBar.style.display = showBatch ? 'flex' : 'none';
+        if (showBatch) {
+          batchText.textContent = '表示中の未参戦：' + filtered.length + '曲';
+        }
+      }
 
       const discCountEl = document.getElementById('histDiscoveredCount');
       const discLabelSpan = discCountEl ? discCountEl.parentElement : null;
@@ -4179,7 +4781,13 @@
         return;
       }
 
-      const visibleSongs = filtered.slice(0, historyDisplayLimit);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / HISTORY_PAGE_SIZE));
+      if (historyCurrentPage > totalPages) historyCurrentPage = totalPages;
+      if (historyCurrentPage < 1) historyCurrentPage = 1;
+
+      const startIdx = (historyCurrentPage - 1) * HISTORY_PAGE_SIZE;
+      const visibleSongs = filtered.slice(startIdx, startIdx + HISTORY_PAGE_SIZE);
+
       const listDiv = document.createElement('div');
       listDiv.className = 'stub-list';
 
@@ -4337,31 +4945,32 @@
       container.innerHTML = '';
       container.appendChild(listDiv);
 
-      if (filtered.length > visibleSongs.length || historyDisplayLimit > 10) {
-        const pageRow = document.createElement('div');
-        pageRow.className = 'history-pagination-row';
+      if (totalPages > 1) {
+        const navBar = document.createElement('div');
+        navBar.className = 'history-pagination-bar';
 
-        if (filtered.length > visibleSongs.length) {
-          const remain = filtered.length - visibleSongs.length;
-          const moreBtn = document.createElement('button');
-          moreBtn.type = 'button';
-          moreBtn.className = 'secondary-btn';
-          moreBtn.textContent = 'もっと見る（残り ' + remain + ' 枚）';
-          moreBtn.onclick = showMoreHistory;
-          pageRow.appendChild(moreBtn);
-        }
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'ghost-btn';
+        prevBtn.textContent = '◀ 前へ';
+        prevBtn.disabled = (historyCurrentPage <= 1);
+        prevBtn.onclick = function() { changeHistoryPage(-1, totalPages); };
 
-        if (historyDisplayLimit > 10) {
-          const foldBtn = document.createElement('button');
-          foldBtn.type = 'button';
-          foldBtn.className = 'ghost-btn';
-          foldBtn.style.whiteSpace = 'nowrap';
-          foldBtn.textContent = '10枚に戻す';
-          foldBtn.onclick = collapseHistoryLimit;
-          pageRow.appendChild(foldBtn);
-        }
+        const indicator = document.createElement('div');
+        indicator.className = 'history-page-indicator';
+        indicator.textContent = historyCurrentPage + ' / ' + totalPages + ' ページ（全' + filtered.length + '件）';
 
-        container.appendChild(pageRow);
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'ghost-btn';
+        nextBtn.textContent = '次へ ▶';
+        nextBtn.disabled = (historyCurrentPage >= totalPages);
+        nextBtn.onclick = function() { changeHistoryPage(1, totalPages); };
+
+        navBar.appendChild(prevBtn);
+        navBar.appendChild(indicator);
+        navBar.appendChild(nextBtn);
+        container.appendChild(navBar);
       }
     }
 
@@ -5068,13 +5677,11 @@
           const orb = document.createElement('div');
           orb.className = 'light-orb';
 
-          /* 遠くのステージ足元(42%)から手前客席(97%)まで遠近感をつけて配置 */
           const baseY = 42 + ((r + Math.random()) / rows) * 55;
           const baseX = 1 + ((c + Math.random()) / cols) * 98;
           const yPct = Math.max(42, Math.min(97, baseY + (Math.random() * 3.5 - 1.75)));
           const xPct = Math.max(1, Math.min(99, baseX + (Math.random() * 3.5 - 1.75)));
 
-          /* 奥ほど小さくくっきり、手前ほど大きくボケる */
           const depth = Math.max(0, Math.min(1, (yPct - 42) / 55));
           const sizePx = Math.round(9 + depth * 34);
           const blurPx = (0.8 + depth * 3.4).toFixed(1);
@@ -5160,7 +5767,8 @@
             newlyUnlockedStamps = [];
           }
 
-          playLiveOpeningReveal(songObj, newlyUnlockedStamps);
+          const earnedTicket = advancePityGaugeOnNormalDraw();
+          playLiveOpeningReveal(songObj, newlyUnlockedStamps, earnedTicket);
         } catch (err) {
           showError('くじ処理でエラーが発生しました: ' + err.message);
         } finally {
@@ -5170,7 +5778,6 @@
       }, 420);
     }
 
-    /* 大リングの中で数字だけが奥から手前へ鼓動ビートで迫り出す */
     function triggerHeartbeatCount(text, peakScale) {
       const anchor = document.querySelector('.countdown-stage-anchor');
       const camera = document.getElementById('arenaCamera');
@@ -5199,7 +5806,6 @@
         });
       }
 
-      /* 会場全体が鼓動のように軽く脈打つ */
       if (camera && camera.animate) {
         camera.animate([
           { transform: 'scale(1)' },
@@ -5212,14 +5818,13 @@
       }
     }
 
-    function playLiveOpeningReveal(song, newlyUnlockedStamps) {
+    function playLiveOpeningReveal(song, newlyUnlockedStamps, earnedTicket) {
       const overlay = document.getElementById('liveOverlay');
       const isKX = isKnightXGroup(song.group);
       const groupHex = song.groupColor || '#FF6B95';
       const stageHex = isKX ? '#f1f5f9' : groupHex;
       const isOrig = song.subCategory === 'オリ曲';
 
-      /* カウントダウン数字は常に所属グループカラー */
       const countMain = isKX ? '#e2e8f0' : groupHex;
       const countLight = '#ffffff';
       const countDark = shadeHex(countMain, -42);
@@ -5229,7 +5834,6 @@
       overlay.style.setProperty('--count-dark', countDark);
       overlay.style.setProperty('--count-glow', hexToRgba(countMain, 0.88));
 
-      /* 大きい光リング：オリ曲は豪華ゴールド、歌ってみたは数字と同色（グループ色） */
       const ringMain = isOrig ? '#ffd000' : countMain;
       overlay.style.setProperty('--ring-main', ringMain);
       overlay.style.setProperty('--ring-glow', hexToRgba(ringMain, 0.85));
@@ -5239,7 +5843,6 @@
       overlay.style.setProperty('--stage-ambient', hexToRgba(stageHex, 0.34));
       overlay.style.setProperty('--stage-ray', hexToRgba(stageHex, 0.16));
 
-      /* 客席ペンライトの海（そのまま歌い手カラー） */
       const palette = (song.type === '個人')
         ? [song.artistColor || groupHex]
         : ((song.memberColors && song.memberColors.length > 0) ? song.memberColors : [groupHex]);
@@ -5250,21 +5853,17 @@
         orb.style.setProperty('--orb-glow', hexToRgba(chosenHex, 0));
       });
 
-      /* 0.0s: 遠景アリーナ点灯＆鼓動カウント「3」 */
       overlay.className = 'live-overlay show lit';
       triggerHeartbeatCount('3', 0.96);
 
-      /* 0.95s: 鼓動カウント「2」（少し大きく迫る） */
       setTimeout(function() {
         triggerHeartbeatCount('2', 1.06);
       }, 950);
 
-      /* 1.90s: 鼓動カウント「1」（一番大きく迫る） */
       setTimeout(function() {
         triggerHeartbeatCount('1', 1.18);
       }, 1900);
 
-      /* 2.85s: 遠くのステージ中央へ一気にズームイン＆ホワイトアウト → 結果表示 */
       setTimeout(function() {
         overlay.classList.add('zoom-in');
         setTimeout(function() {
@@ -5274,7 +5873,11 @@
           overlay.className = 'live-overlay';
           openSongResult(song, true, false);
 
-          if (newlyUnlockedStamps && newlyUnlockedStamps.length > 0) {
+          if (earnedTicket) {
+            setTimeout(function() {
+              showToast('★ ' + SPECIAL_TICKET_NAME + 'を手に入れました！（ホームから使用可能）', true);
+            }, 320);
+          } else if (newlyUnlockedStamps && newlyUnlockedStamps.length > 0) {
             const firstSt = newlyUnlockedStamps[0];
             const extra = newlyUnlockedStamps.length > 1 ? (' ほか' + (newlyUnlockedStamps.length - 1) + '件') : '';
             setTimeout(function() {
