@@ -2172,8 +2172,8 @@
     .char-counter { text-align: right; font-size: 0.76rem; color: var(--text-sub); }
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
-    /* =========================================================
-       新ライブ開幕・特効演出（鼓動ビート＆大リング内カウントダウン）
+   /* =========================================================
+       新ライブ開幕・特効演出（16:9直角スクリーン ＋ スイングスポット ＋ 加速ズーム）
     ========================================================= */
     .live-overlay {
       position: fixed;
@@ -2181,8 +2181,8 @@
       width: 100vw;
       height: 100dvh;
       background:
-        radial-gradient(ellipse 85% 55% at 50% 34%, var(--stage-ambient, rgba(255, 77, 141, 0.24)) 0%, transparent 68%),
-        radial-gradient(ellipse 100% 80% at 50% 50%, #090c18 0%, #020307 100%);
+        radial-gradient(ellipse 95% 50% at 50% 24%, var(--stage-ambient, rgba(255, 77, 141, 0.25)) 0%, transparent 72%),
+        radial-gradient(ellipse 100% 85% at 50% 50%, #070a14 0%, #010205 100%);
       display: none;
       align-items: center;
       justify-content: center;
@@ -2204,150 +2204,221 @@
       opacity: 0;
       pointer-events: none;
       z-index: 30;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
     }
     .live-overlay.phase-flash .stage-flash-veil {
       opacity: 0.96;
     }
 
+    /* 「1」の始まりからゆっくり寄り始め、終了に向けて一気に加速するズームイン */
     .arena-camera {
       position: relative;
       width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      transform-origin: 50% 32%;
+      transform-origin: 50% 34%;
       transform: scale(1);
-      transition: transform 0.55s cubic-bezier(0.55, 0.05, 0.68, 0.19);
+      transition: transform 0.95s cubic-bezier(0.7, 0, 0.9, 0.35);
       will-change: transform;
     }
     .live-overlay.zoom-in .arena-camera {
       transform: scale(3.4);
     }
 
-    .stage-sunburst {
+    /* スクリーンより手前に差し込む6本均等スイングスポットライト */
+    .stage-spotlights {
       position: absolute;
-      top: -6%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 150vw;
-      height: 78vh;
-      background:
-        repeating-conic-gradient(
-          from -6deg at 50% 36%,
-          var(--stage-ray, rgba(255, 255, 255, 0.14)) 0deg 5deg,
-          transparent 5deg 18deg
-        ),
-        radial-gradient(ellipse 58% 48% at 50% 36%, var(--stage-ambient, rgba(255, 77, 141, 0.36)) 0%, transparent 72%);
-      opacity: 0;
-      transition: opacity 0.45s ease;
+      inset: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: 7;
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 0.35s ease;
     }
-    .live-overlay.lit .stage-sunburst { opacity: 1; }
+    .live-overlay.lit .stage-spotlights {
+      opacity: 1;
+    }
 
-    .distant-stage-horizon {
+    .spot-beam {
       position: absolute;
-      top: 43%;
+      top: -8%;
+      width: clamp(92px, 28vw, 210px);
+      height: 78vh;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        var(--spot-mid, rgba(255, 77, 141, 0.18)) 46%,
+        transparent 90%
+      );
+      clip-path: polygon(47% 0%, 53% 0%, 100% 100%, 0% 100%);
+      filter: blur(7px);
+      transform-origin: 50% 0%;
+      animation: spotSweep var(--sw-dur, 2.7s) ease-in-out infinite alternate;
+      animation-delay: var(--sw-delay, 0s);
+    }
+    .spot-beam::after {
+      content: "";
+      position: absolute;
+      top: 4%;
       left: 50%;
       transform: translateX(-50%);
-      width: min(680px, 94vw);
-      height: 20px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, var(--stage-border, #ff4d8d) 0%, transparent 72%);
-      filter: blur(10px);
-      opacity: 0.52;
+      background: radial-gradient(circle, #ffffff 0%, var(--spot-core, rgba(255, 77, 141, 0.85)) 55%, transparent 75%);
+      filter: blur(1.5px);
+    }
+
+    /* 左右対称6本の配置＆両端へ大きく振り抜ける角度 */
+    .spot-1 { left: -4%;  --ang-a: -56deg; --ang-b: -18deg; --sw-dur: 2.8s; --sw-delay: -0.2s; }
+    .spot-2 { left: 15%;  --ang-a: -38deg; --ang-b:   8deg; --sw-dur: 2.5s; --sw-delay: -1.1s; }
+    .spot-3 { left: 35%;  --ang-a: -22deg; --ang-b:  24deg; --sw-dur: 2.3s; --sw-delay: -0.6s; }
+    .spot-4 { right: 35%; --ang-a:  22deg; --ang-b: -24deg; --sw-dur: 2.3s; --sw-delay: -0.6s; }
+    .spot-5 { right: 15%; --ang-a:  38deg; --ang-b:  -8deg; --sw-dur: 2.5s; --sw-delay: -1.1s; }
+    .spot-6 { right: -4%; --ang-a:  56deg; --ang-b:  18deg; --sw-dur: 2.8s; --sw-delay: -0.2s; }
+
+    @media (max-width: 600px) {
+      .spot-1 { left: -8%;  --ang-a: -62deg; --ang-b: -20deg; }
+      .spot-2 { left: 12%;  --ang-a: -44deg; --ang-b:  10deg; }
+      .spot-3 { left: 32%;  --ang-a: -26deg; --ang-b:  28deg; }
+      .spot-4 { right: 32%; --ang-a:  26deg; --ang-b: -28deg; }
+      .spot-5 { right: 12%; --ang-a:  44deg; --ang-b: -10deg; }
+      .spot-6 { right: -8%; --ang-a:  62deg; --ang-b:  20deg; }
+    }
+
+    @keyframes spotSweep {
+      0%   { transform: rotate(var(--ang-a)); }
+      100% { transform: rotate(var(--ang-b)); }
+    }
+
+    .stage-floor-line {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(740px, 96vw);
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--monitor-glow, rgba(255, 77, 141, 0.65)) 0%, transparent 72%);
+      filter: blur(11px);
       z-index: 2;
     }
 
-    .countdown-stage-anchor {
+    /* 角を丸めない直角の16:9大型LEDスクリーン枠 */
+    .stage-wide-monitor {
       position: absolute;
-      top: 32%;
+      top: 34%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 248px;
-      height: 248px;
+      width: min(350px, 84vw);
+      aspect-ratio: 16 / 9;
+      border-radius: 2px;
+      border: 3px solid var(--monitor-border, #ff4d8d);
+      background: radial-gradient(circle at 50% 50%, rgba(16, 20, 38, 0.9) 0%, rgba(5, 7, 15, 0.98) 100%);
+      box-shadow:
+        0 0 28px var(--monitor-glow, rgba(255, 77, 141, 0.75)),
+        0 18px 40px rgba(0, 0, 0, 0.85),
+        inset 0 0 24px var(--monitor-glow, rgba(255, 77, 141, 0.45));
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       z-index: 6;
+    }
+    .stage-wide-monitor::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0px 1px, transparent 1px 4px);
+      z-index: 2;
       pointer-events: none;
     }
+    .monitor-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(255, 255, 255, 0.85);
+      border-style: solid;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .mc-tl { top: 5px; left: 5px; border-width: 2px 0 0 2px; }
+    .mc-tr { top: 5px; right: 5px; border-width: 2px 2px 0 0; }
+    .mc-bl { bottom: 5px; left: 5px; border-width: 0 0 2px 2px; }
+    .mc-br { bottom: 5px; right: 5px; border-width: 0 2px 2px 0; }
 
-    .stage-portal-ring {
+    /* 数字を囲む回転・鼓動二重サークル */
+    .monitor-inner-ring {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    .ring-outer-spin {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 4px solid var(--ring-main, #ff6b95);
-      background: radial-gradient(
-        circle,
-        rgba(8, 11, 22, 0.72) 0%,
-        rgba(8, 11, 22, 0.42) 64%,
-        var(--ring-soft, rgba(255, 107, 149, 0.24)) 100%
-      );
-      box-shadow:
-        0 0 26px var(--ring-glow, rgba(255, 107, 149, 0.85)),
-        inset 0 0 24px var(--ring-glow, rgba(255, 107, 149, 0.65));
-      z-index: 1;
+      border: 3px solid transparent;
+      border-top-color: var(--ring-main, #ff4d8d);
+      border-bottom-color: var(--ring-main, #ff4d8d);
+      border-left-color: rgba(255, 255, 255, 0.45);
+      border-right-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 18px var(--ring-glow, rgba(255, 77, 141, 0.8));
+      animation: spinRingCW 2.4s linear infinite;
     }
-
-    .stage-portal-ring-inner {
+    .ring-inner-dash {
       position: absolute;
-      inset: 14px;
+      inset: 11px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 0 12px var(--ring-glow, rgba(255, 107, 149, 0.55));
-      z-index: 2;
+      border: 1.5px dashed rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 0 14px var(--ring-glow, rgba(255, 77, 141, 0.45));
+      animation: spinRingCCW 3.6s linear infinite;
+    }
+    @keyframes spinRingCW {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes spinRingCCW {
+      0%   { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
     }
 
+    /* 途切れずくっきり見える白抜き＋ネオン発光数字 */
     .metallic-count-num {
       position: relative;
-      display: inline-block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: "Arial Black", "Impact", "Hiragino Sans", sans-serif;
-      font-size: 7.6rem;
+      font-size: 5.2rem;
       font-weight: 900;
       line-height: 1;
-      color: var(--count-main, #ff6b95);
-      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.88);
+      padding: 6px 12px;
+      color: #ffffff;
+      -webkit-text-stroke: 2px var(--count-stroke, #ff4d8d);
       text-shadow:
-        0 1px 0 #ffffff,
-        0 2px 0 var(--count-light, #fbcfe8),
-        0 3px 0 var(--count-dark, #831843),
-        0 4px 0 var(--count-dark, #831843),
-        0 5px 0 var(--count-dark, #831843),
-        0 6px 0 var(--count-dark, #831843),
-        0 10px 18px rgba(0, 0, 0, 0.92),
-        0 0 28px var(--count-glow, rgba(255, 107, 149, 0.9));
+        0 3px 0 var(--count-depth, #4c1d95),
+        0 6px 14px rgba(0, 0, 0, 0.92),
+        0 0 18px var(--count-glow, rgba(255, 77, 141, 0.95)),
+        0 0 34px var(--count-glow, rgba(255, 77, 141, 0.75));
       z-index: 5;
-      will-change: transform, opacity;
-    }
-
-    .metallic-count-num.beat-show {
-      opacity: 1;
-      transform: scale(1);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-    }
-    .metallic-count-num.beat-pulse {
-      transform: scale(var(--beat-scale, 1));
-    }
-    .metallic-count-num.beat-out {
-      opacity: 0;
-      transform: scale(calc(var(--beat-scale, 1) * 1.15));
-      transition: transform 0.2s ease-in, opacity 0.2s ease-in;
+      user-select: none;
     }
 
     .audience-sea {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 4;
+      z-index: 8;
     }
 
     .light-orb {
       position: absolute;
-      top: var(--y, 68%);
+      top: var(--y, 70%);
       left: var(--x, 50%);
       width: var(--size, 18px);
       height: var(--size, 18px);
@@ -2355,13 +2426,13 @@
       background: radial-gradient(
         circle,
         #ffffff 0%,
-        var(--orb-color, #ff4d8d) 40%,
+        var(--orb-color, #ff4d8d) 42%,
         var(--orb-glow, rgba(255, 77, 141, 0)) 75%
       );
       filter: blur(var(--blur, 2px));
-      transform: translate(-50%, -50%) scale(0.4);
+      transform: translate(-50%, -50%);
       opacity: 0;
-      transition: opacity 0.28s ease, transform 0.32s ease;
+      transition: opacity 0.3s ease;
       transition-delay: var(--wave-delay, 0s);
     }
 
@@ -3143,13 +3214,28 @@
   <div id="liveOverlay" class="live-overlay">
     <div class="stage-flash-veil"></div>
     <div class="arena-camera" id="arenaCamera">
-      <div class="stage-sunburst"></div>
-      <div class="distant-stage-horizon"></div>
+      <div class="stage-floor-line"></div>
 
-      <div class="countdown-stage-anchor">
-        <div class="stage-portal-ring"></div>
-        <div class="stage-portal-ring-inner"></div>
-        <div class="metallic-count-num" id="metallicCountNum">3</div>
+      <div class="stage-wide-monitor">
+        <span class="monitor-corner mc-tl"></span>
+        <span class="monitor-corner mc-tr"></span>
+        <span class="monitor-corner mc-bl"></span>
+        <span class="monitor-corner mc-br"></span>
+        <div class="monitor-inner-ring" id="ringAnchor">
+          <div class="ring-outer-spin"></div>
+          <div class="ring-inner-dash"></div>
+          <div class="metallic-count-num" id="metallicCountNum">3</div>
+        </div>
+      </div>
+
+      <!-- スクリーン手前の6本スイングスポットライト -->
+      <div class="stage-spotlights">
+        <div class="spot-beam spot-1"></div>
+        <div class="spot-beam spot-2"></div>
+        <div class="spot-beam spot-3"></div>
+        <div class="spot-beam spot-4"></div>
+        <div class="spot-beam spot-5"></div>
+        <div class="spot-beam spot-6"></div>
       </div>
 
       <div class="audience-sea" id="audienceSea"></div>
@@ -5669,30 +5755,30 @@
     ========================================================= */
     function buildArenaElements() {
       const sea = document.getElementById('audienceSea');
-      const rows = 9;
-      const cols = 22;
+      const rows = 8;
+      const cols = 20;
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const orb = document.createElement('div');
           orb.className = 'light-orb';
 
-          const baseY = 42 + ((r + Math.random()) / rows) * 55;
-          const baseX = 1 + ((c + Math.random()) / cols) * 98;
-          const yPct = Math.max(42, Math.min(97, baseY + (Math.random() * 3.5 - 1.75)));
-          const xPct = Math.max(1, Math.min(99, baseX + (Math.random() * 3.5 - 1.75)));
+          const baseY = 49 + ((r + Math.random()) / rows) * 48;
+          const baseX = 2 + ((c + Math.random()) / cols) * 96;
+          const yPct = Math.max(49, Math.min(97, baseY + (Math.random() * 3.2 - 1.6)));
+          const xPct = Math.max(2, Math.min(98, baseX + (Math.random() * 3.2 - 1.6)));
 
-          const depth = Math.max(0, Math.min(1, (yPct - 42) / 55));
-          const sizePx = Math.round(9 + depth * 34);
-          const blurPx = (0.8 + depth * 3.4).toFixed(1);
-          const waveDelay = ((1 - depth) * 0.25 + Math.random() * 0.08).toFixed(2);
+          const depth = Math.max(0, Math.min(1, (yPct - 49) / 48));
+          const sizePx = Math.round(10 + depth * 32);
+          const blurPx = (0.8 + depth * 3.2).toFixed(1);
+          const waveDelay = ((1 - depth) * 0.22 + Math.random() * 0.08).toFixed(2);
 
           orb.style.setProperty('--x', xPct.toFixed(1) + '%');
           orb.style.setProperty('--y', yPct.toFixed(1) + '%');
           orb.style.setProperty('--size', sizePx + 'px');
           orb.style.setProperty('--blur', blurPx + 'px');
-          orb.style.setProperty('--dur', (0.85 + Math.random() * 0.65).toFixed(2) + 's');
-          orb.style.setProperty('--delay', (Math.random() * 0.55).toFixed(2) + 's');
+          orb.style.setProperty('--dur', (0.85 + Math.random() * 0.6).toFixed(2) + 's');
+          orb.style.setProperty('--delay', (Math.random() * 0.5).toFixed(2) + 's');
           orb.style.setProperty('--wave-delay', waveDelay + 's');
           orb.style.setProperty('--op', (0.74 + depth * 0.24).toFixed(2));
           sea.appendChild(orb);
@@ -5779,8 +5865,8 @@
     }
 
     function triggerHeartbeatCount(text, peakScale) {
-      const anchor = document.querySelector('.countdown-stage-anchor');
-      const camera = document.getElementById('arenaCamera');
+      const anchor = document.getElementById('ringAnchor');
+      const ringOuter = anchor ? anchor.querySelector('.ring-outer-spin') : null;
       if (!anchor) return;
 
       const oldEl = document.getElementById('metallicCountNum');
@@ -5794,25 +5880,24 @@
 
       if (freshEl.animate) {
         freshEl.animate([
-          { opacity: 0, transform: 'scale(0.18)', offset: 0 },
-          { opacity: 1, transform: 'scale(' + peakScale + ')', offset: 0.24 },
-          { opacity: 1, transform: 'scale(' + (peakScale * 0.88).toFixed(2) + ')', offset: 0.42 },
-          { opacity: 1, transform: 'scale(' + (peakScale * 0.94).toFixed(2) + ')', offset: 0.78 },
-          { opacity: 0, transform: 'scale(' + (peakScale * 1.18).toFixed(2) + ')', offset: 1 }
+          { opacity: 0.2, transform: 'scale(0.55)', offset: 0 },
+          { opacity: 1,   transform: 'scale(' + peakScale + ')', offset: 0.2 },
+          { opacity: 1,   transform: 'scale(' + (peakScale * 0.94).toFixed(2) + ')', offset: 0.4 },
+          { opacity: 1,   transform: 'scale(' + (peakScale * 0.96).toFixed(2) + ')', offset: 1 }
         ], {
-          duration: 900,
+          duration: 940,
           easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
           fill: 'forwards'
         });
       }
 
-      if (camera && camera.animate) {
-        camera.animate([
+      if (ringOuter && ringOuter.animate) {
+        ringOuter.animate([
           { transform: 'scale(1)' },
-          { transform: 'scale(1.045)' },
+          { transform: 'scale(1.13)' },
           { transform: 'scale(1)' }
         ], {
-          duration: 380,
+          duration: 360,
           easing: 'ease-out'
         });
       }
@@ -5825,23 +5910,24 @@
       const stageHex = isKX ? '#f1f5f9' : groupHex;
       const isOrig = song.subCategory === 'オリ曲';
 
-      const countMain = isKX ? '#e2e8f0' : groupHex;
-      const countLight = '#ffffff';
-      const countDark = shadeHex(countMain, -42);
+      /* スクリーン枠は常にグループカラー、リングとスポットライトはオリ曲のみ金色 */
+      const frameHex = stageHex;
+      const accentHex = isOrig ? '#ffd000' : stageHex;
+      const strokeHex = isKX ? '#cbd5e1' : groupHex;
+      const depthHex = isKX ? '#1e293b' : shadeHex(groupHex, -48);
 
-      overlay.style.setProperty('--count-main', countMain);
-      overlay.style.setProperty('--count-light', countLight);
-      overlay.style.setProperty('--count-dark', countDark);
-      overlay.style.setProperty('--count-glow', hexToRgba(countMain, 0.88));
+      overlay.style.setProperty('--monitor-border', frameHex);
+      overlay.style.setProperty('--monitor-glow', hexToRgba(frameHex, 0.78));
+      overlay.style.setProperty('--ring-main', accentHex);
+      overlay.style.setProperty('--ring-glow', hexToRgba(accentHex, 0.85));
 
-      const ringMain = isOrig ? '#ffd000' : countMain;
-      overlay.style.setProperty('--ring-main', ringMain);
-      overlay.style.setProperty('--ring-glow', hexToRgba(ringMain, 0.85));
-      overlay.style.setProperty('--ring-soft', hexToRgba(ringMain, 0.24));
+      overlay.style.setProperty('--count-stroke', strokeHex);
+      overlay.style.setProperty('--count-depth', depthHex);
+      overlay.style.setProperty('--count-glow', hexToRgba(strokeHex, 0.92));
 
-      overlay.style.setProperty('--stage-border', stageHex);
-      overlay.style.setProperty('--stage-ambient', hexToRgba(stageHex, 0.34));
-      overlay.style.setProperty('--stage-ray', hexToRgba(stageHex, 0.16));
+      overlay.style.setProperty('--stage-ambient', hexToRgba(accentHex, 0.28));
+      overlay.style.setProperty('--spot-mid', hexToRgba(accentHex, 0.22));
+      overlay.style.setProperty('--spot-core', hexToRgba(accentHex, 0.9));
 
       const palette = (song.type === '個人')
         ? [song.artistColor || groupHex]
@@ -5853,38 +5939,42 @@
         orb.style.setProperty('--orb-glow', hexToRgba(chosenHex, 0));
       });
 
+      /* 0.00s: 点灯＆カウント「3」 */
       overlay.className = 'live-overlay show lit';
-      triggerHeartbeatCount('3', 0.96);
+      triggerHeartbeatCount('3', 0.98);
 
+      /* 0.95s: カウント「2」 */
       setTimeout(function() {
-        triggerHeartbeatCount('2', 1.06);
+        triggerHeartbeatCount('2', 1.03);
       }, 950);
 
+      /* 1.90s: カウント「1」＋ ゆっくり始まり終盤で加速するズームイン開始 */
       setTimeout(function() {
-        triggerHeartbeatCount('1', 1.18);
+        triggerHeartbeatCount('1', 1.08);
+        overlay.classList.add('zoom-in');
       }, 1900);
 
+      /* 2.62s: 加速のピークでホワイトアウトフラッシュ */
       setTimeout(function() {
-        overlay.classList.add('zoom-in');
-        setTimeout(function() {
-          overlay.classList.add('phase-flash');
-        }, 260);
-        setTimeout(function() {
-          overlay.className = 'live-overlay';
-          openSongResult(song, true, false);
+        overlay.classList.add('phase-flash');
+      }, 2620);
 
-          if (earnedTicket) {
-            setTimeout(function() {
-              showToast('★ ' + SPECIAL_TICKET_NAME + 'を手に入れました！（ホームから使用可能）', true);
-            }, 320);
-          } else if (newlyUnlockedStamps && newlyUnlockedStamps.length > 0) {
-            const firstSt = newlyUnlockedStamps[0];
-            const extra = newlyUnlockedStamps.length > 1 ? (' ほか' + (newlyUnlockedStamps.length - 1) + '件') : '';
-            setTimeout(function() {
-              showToast('スタンプ獲得：「' + firstSt.title + '」' + extra, true);
-            }, 350);
-          }
-        }, 520);
+      /* 2.85s: カウント終了と同時に結果画面へ切り替え */
+      setTimeout(function() {
+        overlay.className = 'live-overlay';
+        openSongResult(song, true, false);
+
+        if (earnedTicket) {
+          setTimeout(function() {
+            showToast('★ ' + SPECIAL_TICKET_NAME + 'を手に入れました！（ホームから使用可能）', true);
+          }, 320);
+        } else if (newlyUnlockedStamps && newlyUnlockedStamps.length > 0) {
+          const firstSt = newlyUnlockedStamps[0];
+          const extra = newlyUnlockedStamps.length > 1 ? (' ほか' + (newlyUnlockedStamps.length - 1) + '件') : '';
+          setTimeout(function() {
+            showToast('スタンプ獲得：「' + firstSt.title + '」' + extra, true);
+          }, 350);
+        }
       }, 2850);
     }
 
