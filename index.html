@@ -3229,6 +3229,12 @@
       flex-direction: column;
       gap: 12px;
     }
+
+    .deco-choice-btn.is-locked {
+      opacity: 0.45;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 
@@ -3790,24 +3796,24 @@
       <div class="field-group">
         <label class="field-label">フレームスタイル</label>
         <div class="deco-choice-grid" id="decoFrameChoices">
-          <button type="button" class="deco-choice-btn" data-val="normal" onclick="selectFavDecoFrame('normal')">ノーマル発光枠</button>
-          <button type="button" class="deco-choice-btn" data-val="gold" onclick="selectFavDecoFrame('gold')">ゴールドステージ</button>
-          <button type="button" class="deco-choice-btn" data-val="ticket" onclick="selectFavDecoFrame('ticket')">ライブチケット風</button>
-          <button type="button" class="deco-choice-btn" data-val="neon" onclick="selectFavDecoFrame('neon')">ネオンサイン</button>
-          <button type="button" class="deco-choice-btn" data-val="hologram" onclick="selectFavDecoFrame('hologram')">ホログラム・プリズム</button>
-          <button type="button" class="deco-choice-btn" data-val="vipgold" onclick="selectFavDecoFrame('vipgold')">VIP二重ゴールド</button>
+          <button type="button" class="deco-choice-btn" data-val="normal" data-req="0" data-label="ノーマル発光枠" onclick="selectFavDecoFrame('normal')">ノーマル発光枠</button>
+          <button type="button" class="deco-choice-btn" data-val="gold" data-req="0" data-label="ゴールドステージ" onclick="selectFavDecoFrame('gold')">ゴールドステージ</button>
+          <button type="button" class="deco-choice-btn" data-val="ticket" data-req="10" data-label="ライブチケット風" onclick="selectFavDecoFrame('ticket')">ライブチケット風</button>
+          <button type="button" class="deco-choice-btn" data-val="neon" data-req="30" data-label="ネオンサイン" onclick="selectFavDecoFrame('neon')">ネオンサイン</button>
+          <button type="button" class="deco-choice-btn" data-val="hologram" data-req="60" data-label="ホログラム・プリズム" onclick="selectFavDecoFrame('hologram')">ホログラム・プリズム</button>
+          <button type="button" class="deco-choice-btn" data-val="vipgold" data-req="100" data-label="VIP二重ゴールド" onclick="selectFavDecoFrame('vipgold')">VIP二重ゴールド</button>
         </div>
       </div>
 
       <div class="field-group">
         <label class="field-label">舞うエフェクト</label>
         <div class="deco-choice-grid" id="decoEffectChoices">
-          <button type="button" class="deco-choice-btn" data-val="none" onclick="selectFavDecoEffect('none')">なし</button>
-          <button type="button" class="deco-choice-btn" data-val="sparkle" onclick="selectFavDecoEffect('sparkle')">キラキラ光粉</button>
-          <button type="button" class="deco-choice-btn" data-val="confetti" onclick="selectFavDecoEffect('confetti')">紙吹雪</button>
-          <button type="button" class="deco-choice-btn" data-val="symbol" onclick="selectFavDecoEffect('symbol')">音符・星</button>
-          <button type="button" class="deco-choice-btn" data-val="heart" onclick="selectFavDecoEffect('heart')">ハート・リボン</button>
-          <button type="button" class="deco-choice-btn" data-val="halo" onclick="selectFavDecoEffect('halo')">光輪・スパークル</button>
+          <button type="button" class="deco-choice-btn" data-val="none" data-req="0" data-label="なし" onclick="selectFavDecoEffect('none')">なし</button>
+          <button type="button" class="deco-choice-btn" data-val="sparkle" data-req="0" data-label="キラキラ光粉" onclick="selectFavDecoEffect('sparkle')">キラキラ光粉</button>
+          <button type="button" class="deco-choice-btn" data-val="confetti" data-req="10" data-label="紙吹雪" onclick="selectFavDecoEffect('confetti')">紙吹雪</button>
+          <button type="button" class="deco-choice-btn" data-val="symbol" data-req="30" data-label="音符・星" onclick="selectFavDecoEffect('symbol')">音符・星</button>
+          <button type="button" class="deco-choice-btn" data-val="heart" data-req="60" data-label="ハート・リボン" onclick="selectFavDecoEffect('heart')">ハート・リボン</button>
+          <button type="button" class="deco-choice-btn" data-val="halo" data-req="100" data-label="光輪・スパークル" onclick="selectFavDecoEffect('halo')">光輪・スパークル</button>
         </div>
       </div>
 
@@ -5524,29 +5530,91 @@
       box.appendChild(card);
     }
 
+    const FAV_DECO_REQ = {
+      frame: {
+        normal: 0,
+        gold: 0,
+        ticket: 10,
+        neon: 30,
+        hologram: 60,
+        vipgold: 100
+      },
+      effect: {
+        none: 0,
+        sparkle: 0,
+        confetti: 10,
+        symbol: 30,
+        heart: 60,
+        halo: 100
+      }
+    };
+
+    function getCurrentTotalDraws() {
+      return Math.max(Number(totalDrawsCount) || 0, historyList.length);
+    }
+
+    function isFavDecoUnlocked(kind, val) {
+      const map = FAV_DECO_REQ[kind] || {};
+      const req = Number(map[val]) || 0;
+      return getCurrentTotalDraws() >= req;
+    }
+
     function openFavDecoModal() {
       tempDecoDraft = Object.assign({}, topFavDeco);
+      if (!isFavDecoUnlocked('frame', tempDecoDraft.frame)) tempDecoDraft.frame = 'normal';
+      if (!isFavDecoUnlocked('effect', tempDecoDraft.effect)) tempDecoDraft.effect = 'none';
       document.getElementById('favDecoRibbonInput').value = tempDecoDraft.ribbon || '';
       syncFavDecoChoiceButtons();
       openModal('favDecoModal');
     }
 
     function selectFavDecoFrame(val) {
+      const req = FAV_DECO_REQ.frame[val] || 0;
+      if (!isFavDecoUnlocked('frame', val)) {
+        const left = Math.max(0, req - getCurrentTotalDraws());
+        showToast('累計ガチャ' + req + '回で解放（あと' + left + '回）');
+        return;
+      }
       tempDecoDraft.frame = val;
       syncFavDecoChoiceButtons();
     }
 
     function selectFavDecoEffect(val) {
+      const req = FAV_DECO_REQ.effect[val] || 0;
+      if (!isFavDecoUnlocked('effect', val)) {
+        const left = Math.max(0, req - getCurrentTotalDraws());
+        showToast('累計ガチャ' + req + '回で解放（あと' + left + '回）');
+        return;
+      }
       tempDecoDraft.effect = val;
       syncFavDecoChoiceButtons();
     }
 
     function syncFavDecoChoiceButtons() {
+      const curDraws = getCurrentTotalDraws();
+
       document.querySelectorAll('#decoFrameChoices .deco-choice-btn').forEach(function(btn) {
-        btn.classList.toggle('selected', btn.getAttribute('data-val') === tempDecoDraft.frame);
+        const val = btn.getAttribute('data-val');
+        const req = Number(btn.getAttribute('data-req')) || 0;
+        const baseLabel = btn.getAttribute('data-label') || btn.textContent;
+        const unlocked = curDraws >= req;
+
+        btn.classList.toggle('is-locked', !unlocked);
+        btn.classList.toggle('selected', unlocked && tempDecoDraft.frame === val);
+        btn.setAttribute('aria-disabled', String(!unlocked));
+        btn.textContent = unlocked ? baseLabel : (baseLabel + '（' + req + '回）');
       });
+
       document.querySelectorAll('#decoEffectChoices .deco-choice-btn').forEach(function(btn) {
-        btn.classList.toggle('selected', btn.getAttribute('data-val') === tempDecoDraft.effect);
+        const val = btn.getAttribute('data-val');
+        const req = Number(btn.getAttribute('data-req')) || 0;
+        const baseLabel = btn.getAttribute('data-label') || btn.textContent;
+        const unlocked = curDraws >= req;
+
+        btn.classList.toggle('is-locked', !unlocked);
+        btn.classList.toggle('selected', unlocked && tempDecoDraft.effect === val);
+        btn.setAttribute('aria-disabled', String(!unlocked));
+        btn.textContent = unlocked ? baseLabel : (baseLabel + '（' + req + '回）');
       });
     }
 
@@ -5557,6 +5625,8 @@
     }
 
     function saveFavDeco() {
+      if (!isFavDecoUnlocked('frame', tempDecoDraft.frame)) tempDecoDraft.frame = 'normal';
+      if (!isFavDecoUnlocked('effect', tempDecoDraft.effect)) tempDecoDraft.effect = 'none';
       tempDecoDraft.ribbon = (document.getElementById('favDecoRibbonInput').value || '').trim().slice(0, 30);
       topFavDeco = Object.assign({}, tempDecoDraft);
       saveJson(TOP_FAV_DECO_KEY, topFavDeco);
