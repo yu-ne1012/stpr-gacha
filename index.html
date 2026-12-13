@@ -4746,30 +4746,25 @@
       vipSongsList = list;
       vipCardIndex = 0;
 
-      const welcomed = Boolean(loadJson(VIP_WELCOMED_KEY, false));
-      if (!welcomed) {
-        saveJson(VIP_WELCOMED_KEY, true);
-        clearVipEntranceTimers();
-        buildAndRenderVipCarousel();
-        document.getElementById('vipRoomScreen').classList.add('active');
-        document.getElementById('vipRoomScreen').setAttribute('aria-hidden', 'false');
+      clearVipEntranceTimers();
+      /* 扉が開く前に裏側へVIPルームを展開し、ホーム画面のチラ見えを防ぐ */
+      buildAndRenderVipCarousel();
+      document.getElementById('vipRoomScreen').classList.add('active');
+      document.getElementById('vipRoomScreen').setAttribute('aria-hidden', 'false');
 
-        const entranceOverlay = document.getElementById('entranceOverlay');
-        entranceOverlay.classList.remove('opening');
-        entranceOverlay.classList.add('active');
-        entranceOverlay.setAttribute('aria-hidden', 'false');
+      const entranceOverlay = document.getElementById('entranceOverlay');
+      entranceOverlay.classList.remove('opening');
+      entranceOverlay.classList.add('active');
+      entranceOverlay.setAttribute('aria-hidden', 'false');
 
-        vipEntranceTimers.push(setTimeout(function() {
-          entranceOverlay.classList.add('opening');
-          spawnVipGoldConfetti();
-        }, 240));
+      vipEntranceTimers.push(setTimeout(function() {
+        entranceOverlay.classList.add('opening');
+        spawnVipGoldConfetti();
+      }, 240));
 
-        vipEntranceTimers.push(setTimeout(function() {
-          finishVipEntranceAndOpenRoom();
-        }, 2350));
-      } else {
-        openVipRoomScreen();
-      }
+      vipEntranceTimers.push(setTimeout(function() {
+        finishVipEntranceAndOpenRoom();
+      }, 2350));
     }
 
     function openVipRoomScreen() {
@@ -4987,7 +4982,6 @@
       } else {
         const song = vipSongsList[idx];
         if (song && song.videoId) {
-          recordSongVisit(song);
           closeVipRoom();
           openSongResult(song, false, false, song.encoreCount || 1);
         }
