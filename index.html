@@ -5875,22 +5875,29 @@
       initRandom10MemberOptions();
     }
 
+    function getActiveSongIdSet() {
+      if (!cachedBundle || !Array.isArray(cachedBundle.songs)) return null;
+      return new Set(cachedBundle.songs.map(function(s) { return s.v; }));
+    }
+
     function applyRandom10ToCurrentSetlist(sourcePool, labelSuffix) {
       if (!Array.isArray(sourcePool) || sourcePool.length === 0) {
         showToast('対象の履歴（半券）がありません');
         return;
       }
 
+      const activeIdSet = getActiveSongIdSet();
       const uniqueById = [];
       const seen = new Set();
       sourcePool.forEach(function(s) {
         if (!s || !s.videoId || seen.has(s.videoId)) return;
+        if (activeIdSet && !activeIdSet.has(s.videoId)) return;
         seen.add(s.videoId);
         uniqueById.push(Object.assign({}, s, resolveSongColors(s)));
       });
 
       if (uniqueById.length === 0) {
-        showToast('対象の履歴（半券）がありません');
+        showToast('対象の有効な履歴（半券）がありません');
         return;
       }
 
@@ -5943,13 +5950,20 @@
         return;
       }
 
+      const activeIdSet = getActiveSongIdSet();
       const uniqueById = [];
       const seen = new Set();
       currentFilteredHistory.forEach(function(s) {
         if (!s || !s.videoId || seen.has(s.videoId)) return;
+        if (activeIdSet && !activeIdSet.has(s.videoId)) return;
         seen.add(s.videoId);
         uniqueById.push(Object.assign({}, s, resolveSongColors(s)));
       });
+
+      if (uniqueById.length === 0) {
+        showToast('対象の有効な履歴（半券）がありません');
+        return;
+      }
 
       const shuffled = uniqueById.slice();
       for (let i = shuffled.length - 1; i > 0; i--) {
