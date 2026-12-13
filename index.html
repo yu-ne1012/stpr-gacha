@@ -3438,6 +3438,30 @@
   <div id="setlistScreen" class="screen">
     <div class="setlist-tabs-wrap" id="setlistTabsWrap"></div>
 
+    <div class="panel" id="randomSetlistPanel" style="gap:10px;">
+      <div class="section-title-row">
+        <div class="section-title">履歴からランダム10曲生成</div>
+        <div class="section-sub">現在のセトリにセット</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <select id="random10GroupSelect" class="hist-filter-select" onchange="onRandom10GroupChanged()">
+          <option value="ALL">グループ：すべて</option>
+          <option value="すとぷり">すとぷり</option>
+          <option value="騎士X - Knight X -">騎士X - Knight X -</option>
+          <option value="AMPTAKxCOLORS">AMPTAKxCOLORS</option>
+          <option value="Meteorites">Meteorites</option>
+          <option value="すにすて">すにすて</option>
+          <option value="とぅるりぷ">とぅるりぷ</option>
+        </select>
+        <select id="random10MemberSelect" class="hist-filter-select">
+          <option value="ALL">個人：すべて</option>
+        </select>
+      </div>
+      <button type="button" class="secondary-btn" style="padding:10px 12px; font-size:0.84rem; font-weight:800;" onclick="generateRandom10SetlistFromSelector()">
+        ランダム10曲生成
+      </button>
+    </div>
+
     <div class="panel" id="activeSetlistPanel">
       <div class="setlist-meta-box">
         <div class="setlist-header-top">
@@ -3448,27 +3472,6 @@
           </div>
         </div>
         <div id="activeSetlistComment" class="setlist-comment-display" style="display:none;"></div>
-
-        <div style="display:flex; flex-direction:column; gap:8px; padding:10px 12px; border-radius:12px; background:rgba(139,61,255,0.09); border:1px solid rgba(167,139,250,0.28);">
-          <div class="section-sub" style="color:#e2e8f0; font-weight:700;">履歴からランダム10曲生成</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <select id="random10GroupSelect" class="hist-filter-select" onchange="onRandom10GroupChanged()">
-              <option value="ALL">グループ：すべて</option>
-              <option value="すとぷり">すとぷり</option>
-              <option value="騎士X - Knight X -">騎士X - Knight X -</option>
-              <option value="AMPTAKxCOLORS">AMPTAKxCOLORS</option>
-              <option value="Meteorites">Meteorites</option>
-              <option value="すにすて">すにすて</option>
-              <option value="とぅるりぷ">とぅるりぷ</option>
-            </select>
-            <select id="random10MemberSelect" class="hist-filter-select">
-              <option value="ALL">個人：すべて</option>
-            </select>
-          </div>
-          <button type="button" class="secondary-btn" style="padding:9px 12px; font-size:0.82rem; font-weight:800;" onclick="generateRandom10SetlistFromSelector()">
-            ランダム10曲生成
-          </button>
-        </div>
 
         <div class="setlist-action-bar">
           <button id="playAllYtBtn" class="yt-play-all-btn" type="button" onclick="playCurrentSetlistOnYouTube()">
