@@ -1721,15 +1721,14 @@
       );
     }
 
+    /* 切れ込み（半径9px）の頂点と外枠が揃うように内側の枠線だけを1本描く */
     .stub-ticket::after {
       content: "";
       position: absolute;
-      inset: 0;
-      border-radius: 14px 3px 3px 14px;
-      border: 2px solid var(--stub-border, rgba(255, 255, 255, 0.55));
+      inset: 2px;
+      border-radius: 12px 2px 2px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-right: none;
-      -webkit-mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
-      mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
       pointer-events: none;
     }
 
