@@ -1727,34 +1727,35 @@
       );
     }
 
+    /* 切り込み（半径9px・中心 0% 50%）のフチに寄り添う縁取り */
     .stub-ticket::after {
       content: "";
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        circle 11px at 0% 50%,
-        transparent 9.4px,
-        var(--stub-border, rgba(255, 255, 255, 0.45)) 9.6px 11px,
-        transparent 11.2px
+        circle 9px at 0% 50%,
+        transparent 6.8px,
+        var(--stub-border, rgba(255, 255, 255, 0.55)) 7px 9px,
+        transparent 9.2px
       );
       pointer-events: none;
     }
 
     .stub-ticket.rank-silver::after {
       background: radial-gradient(
-        circle 11px at 0% 50%,
-        transparent 9.4px,
-        #e2e8f0 9.6px 11px,
-        transparent 11.2px
+        circle 9px at 0% 50%,
+        transparent 6.8px,
+        #f1f5f9 7px 9px,
+        transparent 9.2px
       );
     }
 
     .stub-ticket.rank-gold::after {
       background: radial-gradient(
-        circle 11px at 0% 50%,
-        transparent 9.4px,
-        #fde047 9.6px 11px,
-        transparent 11.2px
+        circle 9px at 0% 50%,
+        transparent 6.8px,
+        #fef08a 7px 9px,
+        transparent 9.2px
       );
     }
 
