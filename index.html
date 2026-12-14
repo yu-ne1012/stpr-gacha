@@ -1636,8 +1636,8 @@
       overflow: hidden;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
-      -webkit-mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
-      mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
+      -webkit-mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.3px);
+      mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.3px);
     }
 
     .stub-ticket:hover {
@@ -1646,7 +1646,6 @@
     }
 
     .stub-ticket.rank-silver {
-      --stub-border: #e2e8f0;
       border-color: #e2e8f0;
       border-right-color: #f8fafc;
       box-shadow:
@@ -1655,7 +1654,6 @@
     }
 
     .stub-ticket.rank-gold {
-      --stub-border: #fde047;
       border-color: #fde047;
       border-right-color: #fef08a;
       box-shadow:
@@ -1682,62 +1680,6 @@
         inset 0 0 0 4.5px rgba(254, 240, 138, 0.82),
         0 0 18px rgba(250, 204, 21, 0.52),
         0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .stub-ticket.type-original {
-      background-image:
-        linear-gradient(45deg, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 25%, transparent 25%),
-        linear-gradient(-45deg, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 75%),
-        linear-gradient(-45deg, transparent 75%, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-    }
-
-    .stub-ticket.type-cover {
-      background-image:
-        radial-gradient(var(--stub-pattern, rgba(255, 255, 255, 0.16)) 1.6px, transparent 1.7px),
-        radial-gradient(var(--stub-pattern, rgba(255, 255, 255, 0.16)) 1.6px, transparent 1.7px);
-      background-size: 14px 14px;
-      background-position: 0 0, 7px 7px;
-    }
-
-    .stub-ticket::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 9px;
-      background: var(--stub-band, rgba(0, 0, 0, 0.25));
-    }
-
-    .stub-ticket.kind-group::before {
-      width: 12px;
-      background: linear-gradient(
-        90deg,
-        var(--stub-band, rgba(0, 0, 0, 0.3)) 0px 5px,
-        transparent 5px 7px,
-        var(--stub-band, rgba(0, 0, 0, 0.3)) 7px 11px,
-        transparent 11px 12px
-      );
-    }
-
-    /* 切れ込み（半径9px）の頂点と外枠が揃うように内側の枠線だけを1本描く */
-    .stub-ticket::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border-radius: 12px 2px 2px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-right: none;
-      pointer-events: none;
-    }
-
-    .stub-ticket.rank-silver::after {
-      border-color: #e2e8f0;
-    }
-
-    .stub-ticket.rank-gold::after {
-      border-color: #fde047;
     }
 
     .stub-main-col {
