@@ -3106,8 +3106,8 @@
     }
 
     @keyframes floatBokeh {
-      0% { transform: translate(-50%, -50%) translateY(3px) scale(0.92); }
-      100% { transform: translate(-50%, -50%) translateY(-8px) scale(1.14); }
+      0% { transform: translate(-50%, -50%) translateY(5px) scale(0.92); }
+      100% { transform: translate(-50%, -50%) translateY(-13px) scale(1.15); }
     }
 
     .report-link-btn {
@@ -7425,40 +7425,43 @@
     function openXShareIntent() {
       const text = document.getElementById('shareTextArea').value;
       const url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+      closeModal('shareModal');
       window.open(url, '_blank', 'noopener');
     }
-
     /* =========================================================
        新ライブ開幕・特効演出の構築＆実行
     ========================================================= */
     function buildArenaElements() {
       const sea = document.getElementById('audienceSea');
-      const rows = 8;
-      const cols = 20;
+      if (!sea) return;
+      sea.innerHTML = '';
+
+      const rows = 12;
+      const cols = 28;
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const orb = document.createElement('div');
           orb.className = 'light-orb';
 
-          const baseY = 49 + ((r + Math.random()) / rows) * 48;
-          const baseX = 2 + ((c + Math.random()) / cols) * 96;
-          const yPct = Math.max(49, Math.min(97, baseY + (Math.random() * 3.2 - 1.6)));
-          const xPct = Math.max(2, Math.min(98, baseX + (Math.random() * 3.2 - 1.6)));
+          const baseY = 48 + ((r + Math.random()) / rows) * 50;
+          const baseX = 1 + ((c + Math.random()) / cols) * 98;
+          const yPct = Math.max(48, Math.min(98, baseY + (Math.random() * 2.8 - 1.4)));
+          const xPct = Math.max(1, Math.min(99, baseX + (Math.random() * 2.8 - 1.4)));
 
-          const depth = Math.max(0, Math.min(1, (yPct - 49) / 48));
-          const sizePx = Math.round(10 + depth * 32);
-          const blurPx = (0.8 + depth * 3.2).toFixed(1);
-          const waveDelay = ((1 - depth) * 0.22 + Math.random() * 0.08).toFixed(2);
+          const depth = Math.max(0, Math.min(1, (yPct - 48) / 50));
+          const sizePx = Math.round(13 + depth * 36);
+          const blurPx = (0.7 + depth * 2.8).toFixed(1);
+          const waveDelay = ((1 - depth) * 0.2 + Math.random() * 0.08).toFixed(2);
 
           orb.style.setProperty('--x', xPct.toFixed(1) + '%');
           orb.style.setProperty('--y', yPct.toFixed(1) + '%');
           orb.style.setProperty('--size', sizePx + 'px');
           orb.style.setProperty('--blur', blurPx + 'px');
-          orb.style.setProperty('--dur', (0.85 + Math.random() * 0.6).toFixed(2) + 's');
+          orb.style.setProperty('--dur', (0.82 + Math.random() * 0.55).toFixed(2) + 's');
           orb.style.setProperty('--delay', (Math.random() * 0.5).toFixed(2) + 's');
           orb.style.setProperty('--wave-delay', waveDelay + 's');
-          orb.style.setProperty('--op', (0.74 + depth * 0.24).toFixed(2));
+          orb.style.setProperty('--op', (0.82 + depth * 0.18).toFixed(2));
           sea.appendChild(orb);
         }
       }
