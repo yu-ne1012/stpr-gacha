@@ -17,7 +17,7 @@
       --accent-purple: #8b3dff;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
@@ -1621,13 +1621,14 @@
       gap: 11px;
     }
 
+    /* チケット半券：左端切り込み（半径9px・中心0% 50%）にピタッと沿う縁＋シルバー/ゴールド装飾＋軽量キラッ */
     .stub-ticket {
       position: relative;
       display: flex;
       align-items: stretch;
       background-color: var(--stub-color, #FF6B95);
       color: var(--stub-text, #ffffff);
-      border: 1.5px solid var(--stub-border, rgba(255, 255, 255, 0.4));
+      border: 2px solid var(--stub-border, rgba(255, 255, 255, 0.42));
       border-right: 2px dashed var(--stub-border, rgba(255, 255, 255, 0.65));
       border-radius: 14px 3px 3px 14px;
       padding: 12px 14px 12px 24px;
@@ -1635,8 +1636,8 @@
       overflow: hidden;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
-      -webkit-mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.5px);
-      mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.5px);
+      -webkit-mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
+      mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
     }
 
     .stub-ticket:hover {
@@ -1645,22 +1646,24 @@
     }
 
     .stub-ticket.rank-silver {
-      border-width: 2.5px;
+      border-width: 2px;
       border-color: #e2e8f0;
       border-right-color: #f8fafc;
       box-shadow:
-        0 0 14px rgba(226, 232, 240, 0.42),
-        inset 0 0 12px rgba(255, 255, 255, 0.22),
+        0 0 0 1px rgba(148, 163, 184, 0.55),
+        0 0 15px rgba(203, 213, 225, 0.45),
+        inset 0 0 10px rgba(248, 250, 252, 0.22),
         0 6px 18px rgba(0, 0, 0, 0.4);
     }
 
     .stub-ticket.rank-gold {
-      border-width: 2.5px;
+      border-width: 2px;
       border-color: #fde047;
       border-right-color: #fef08a;
       box-shadow:
+        0 0 0 1px rgba(245, 158, 11, 0.65),
         0 0 18px rgba(250, 204, 21, 0.55),
-        inset 0 0 14px rgba(253, 224, 71, 0.25),
+        inset 0 0 12px rgba(254, 240, 138, 0.24),
         0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
@@ -1673,14 +1676,16 @@
     .stub-ticket.kind-group.rank-silver {
       box-shadow:
         inset 0 0 0 3px transparent,
-        inset 0 0 0 4.5px rgba(248, 250, 252, 0.72),
-        0 0 14px rgba(226, 232, 240, 0.42),
+        inset 0 0 0 4.5px rgba(226, 232, 240, 0.72),
+        0 0 0 1px rgba(148, 163, 184, 0.55),
+        0 0 15px rgba(203, 213, 225, 0.45),
         0 6px 18px rgba(0, 0, 0, 0.4);
     }
     .stub-ticket.kind-group.rank-gold {
       box-shadow:
         inset 0 0 0 3px transparent,
-        inset 0 0 0 4.5px rgba(254, 240, 138, 0.85),
+        inset 0 0 0 4.5px rgba(254, 240, 138, 0.82),
+        0 0 0 1px rgba(245, 158, 11, 0.65),
         0 0 18px rgba(250, 204, 21, 0.55),
         0 6px 20px rgba(0, 0, 0, 0.45);
     }
@@ -1727,12 +1732,30 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        circle 10.5px at -1.5px 50%,
-        transparent 9px,
-        var(--stub-border, rgba(255, 255, 255, 0.5)) 9.2px 10.5px,
-        transparent 10.7px
+        circle 11px at 0% 50%,
+        transparent 9.4px,
+        var(--stub-border, rgba(255, 255, 255, 0.45)) 9.6px 11px,
+        transparent 11.2px
       );
       pointer-events: none;
+    }
+
+    .stub-ticket.rank-silver::after {
+      background: radial-gradient(
+        circle 11px at 0% 50%,
+        transparent 9.4px,
+        #e2e8f0 9.6px 11px,
+        transparent 11.2px
+      );
+    }
+
+    .stub-ticket.rank-gold::after {
+      background: radial-gradient(
+        circle 11px at 0% 50%,
+        transparent 9.4px,
+        #fde047 9.6px 11px,
+        transparent 11.2px
+      );
     }
 
     .stub-main-col {
@@ -1773,19 +1796,75 @@
     }
 
     .stub-rank-badge {
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 4px;
       font-size: 0.58rem;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
     .stub-rank-badge.silver {
-      background: rgba(241, 245, 249, 0.9);
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 45%, #64748b 82%, #f1f5f9 100%);
       color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 5px rgba(148, 163, 184, 0.55);
     }
     .stub-rank-badge.gold {
-      background: linear-gradient(90deg, #fde047, #f59e0b);
+      background: linear-gradient(135deg, #fef9c3 0%, #facc15 45%, #b45309 85%, #fef08a 100%);
       color: #1c1304;
+      border: 1px solid rgba(254, 249, 195, 0.95);
+      box-shadow: 0 1px 7px rgba(250, 204, 21, 0.6);
+    }
+
+    .stub-shine-sweep {
+      position: absolute;
+      top: -35%;
+      bottom: -35%;
+      left: 0;
+      width: 34%;
+      pointer-events: none;
+      z-index: 2;
+      transform: translate3d(-160%, 0, 0) skewX(-22deg);
+      will-change: transform;
+      animation: stubShinePass 3.8s ease-in-out infinite;
+    }
+
+    .stub-ticket.rank-silver .stub-shine-sweep {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.14) 35%,
+        rgba(248, 250, 252, 0.42) 50%,
+        rgba(255, 255, 255, 0.14) 65%,
+        transparent 100%
+      );
+    }
+
+    .stub-ticket.rank-gold .stub-shine-sweep {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(254, 240, 138, 0.18) 35%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(254, 240, 138, 0.18) 65%,
+        transparent 100%
+      );
+      animation-duration: 3.2s;
+    }
+
+    @keyframes stubShinePass {
+      0%, 68% {
+        transform: translate3d(-170%, 0, 0) skewX(-22deg);
+      }
+      100% {
+        transform: translate3d(420%, 0, 0) skewX(-22deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stub-shine-sweep {
+        animation: none;
+        display: none;
+      }
     }
 
     .stub-dates-row {
@@ -2989,6 +3068,20 @@
       overflow: hidden;
       z-index: 6;
     }
+    .stage-wide-monitor.beat-pulse {
+      animation: monitorScreenPulse 0.36s ease-out;
+    }
+    @keyframes monitorScreenPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      30% {
+        transform: translate(-50%, -50%) scale(1.08);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
     .stage-wide-monitor::before {
       content: "";
       position: absolute;
@@ -4124,7 +4217,7 @@
     </div>
   </div>
 
-  <script>
+<script>
     /* Googleスプレッドシート公開CSV URL */
     const SHEET_CSV_URLS = [
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
@@ -6387,11 +6480,6 @@
       showToast('履歴とスタンプをリセットしました');
     }
 
-    const BOYS_NEW_MEMBERS = [
-      'おとみや', 'こあ', 'せーあ', '凜', '十六夜ルクス', 'しぇる。', 'めお。',
-      'いりやま', 'どろっぷ', 'かえくん', '青鹿ヒナタ', 'メガネアオ', 'しぶらいん', 'かんパリ。'
-    ];
-
     function normalizeGroupKey(name) {
       return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
@@ -6690,6 +6778,14 @@
 
         stub.appendChild(mainCol);
         stub.appendChild(rightCol);
+
+        if (encoreCount >= 2) {
+          const shineEl = document.createElement('span');
+          shineEl.className = 'stub-shine-sweep';
+          shineEl.setAttribute('aria-hidden', 'true');
+          stub.appendChild(shineEl);
+        }
+
         listDiv.appendChild(stub);
       });
 
@@ -7428,6 +7524,7 @@
       closeModal('shareModal');
       window.open(url, '_blank', 'noopener');
     }
+
     /* =========================================================
        新ライブ開幕・特効演出の構築＆実行
     ========================================================= */
@@ -7582,6 +7679,16 @@
           easing: 'ease-out'
         });
       }
+
+      triggerCountdownPulse();
+    }
+
+    function triggerCountdownPulse() {
+      const monitor = document.querySelector('.stage-wide-monitor');
+      if (!monitor) return;
+      monitor.classList.remove('beat-pulse');
+      void monitor.offsetWidth;
+      monitor.classList.add('beat-pulse');
     }
 
     function playLiveOpeningReveal(song, newlyUnlockedStamps, earnedTicket, encoreCount) {
