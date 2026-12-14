@@ -1621,6 +1621,104 @@
       gap: 11px;
     }
 
+    .stub-ticket {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      background-color: var(--stub-color, #FF6B95);
+      color: var(--stub-text, #ffffff);
+      border: 1.5px solid var(--stub-border, rgba(255, 255, 255, 0.42));
+      border-right: 2px dashed var(--stub-border, rgba(255, 255, 255, 0.65));
+      border-radius: 14px 3px 3px 14px;
+      padding: 12px 22px 12px 24px;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      -webkit-mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.5px);
+      mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.5px);
+    }
+
+    .stub-ticket:hover {
+      transform: translateX(3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+    }
+
+    /* シルバー・ゴールドは太さを変えず色と光彩だけで表現（二重線・切り込みズレ防止） */
+    .stub-ticket.rank-silver {
+      border-color: rgba(241, 245, 249, 0.88);
+      border-right-color: rgba(248, 250, 252, 0.92);
+      box-shadow:
+        0 0 12px rgba(226, 232, 240, 0.35),
+        0 6px 18px rgba(0, 0, 0, 0.38);
+    }
+
+    .stub-ticket.rank-gold {
+      border-color: rgba(253, 224, 71, 0.92);
+      border-right-color: rgba(254, 240, 138, 0.95);
+      box-shadow:
+        0 0 16px rgba(250, 204, 21, 0.48),
+        0 6px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    .stub-ticket.kind-group {
+      box-shadow:
+        inset 0 0 0 3px transparent,
+        inset 0 0 0 4.5px var(--stub-inner-frame, rgba(255, 255, 255, 0.38)),
+        0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .stub-ticket.kind-group.rank-silver {
+      box-shadow:
+        inset 0 0 0 3px transparent,
+        inset 0 0 0 4.5px rgba(241, 245, 249, 0.65),
+        0 0 12px rgba(226, 232, 240, 0.35),
+        0 6px 18px rgba(0, 0, 0, 0.38);
+    }
+    .stub-ticket.kind-group.rank-gold {
+      box-shadow:
+        inset 0 0 0 3px transparent,
+        inset 0 0 0 4.5px rgba(253, 224, 71, 0.78),
+        0 0 16px rgba(250, 204, 21, 0.48),
+        0 6px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    .stub-ticket.type-original {
+      background-image:
+        linear-gradient(45deg, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .stub-ticket.type-cover {
+      background-image:
+        radial-gradient(var(--stub-pattern, rgba(255, 255, 255, 0.16)) 1.6px, transparent 1.7px),
+        radial-gradient(var(--stub-pattern, rgba(255, 255, 255, 0.16)) 1.6px, transparent 1.7px);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+    }
+
+    .stub-ticket::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 9px;
+      background: var(--stub-band, rgba(0, 0, 0, 0.25));
+    }
+
+    .stub-ticket.kind-group::before {
+      width: 12px;
+      background: linear-gradient(
+        90deg,
+        var(--stub-band, rgba(0, 0, 0, 0.3)) 0px 5px,
+        transparent 5px 7px,
+        var(--stub-band, rgba(0, 0, 0, 0.3)) 7px 11px,
+        transparent 11px 12px
+      );
+    }
+
     /* 形・太さはそのまま、色だけを縁と合わせる */
     .stub-ticket::after {
       content: "";
@@ -1718,6 +1816,7 @@
       border: 1px solid rgba(254, 249, 195, 0.95);
       box-shadow: 0 1px 6px rgba(250, 204, 21, 0.55);
     }
+
 
     /* 軽量なキラッと光沢レイヤー（transform のみ動かして負荷を抑制） */
     .stub-shine-sweep {
