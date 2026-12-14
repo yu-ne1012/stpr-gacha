@@ -1796,23 +1796,26 @@
     }
 
     .stub-rank-badge {
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
       font-size: 0.58rem;
       font-weight: 900;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
     }
+
     .stub-rank-badge.silver {
-      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 45%, #64748b 82%, #f1f5f9 100%);
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 45%, #94a3b8 85%, #f1f5f9 100%);
       color: #0f172a;
       border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 1px 5px rgba(148, 163, 184, 0.55);
+      box-shadow: 0 1px 4px rgba(148, 163, 184, 0.45);
     }
+
     .stub-rank-badge.gold {
       background: linear-gradient(135deg, #fef9c3 0%, #facc15 45%, #b45309 85%, #fef08a 100%);
       color: #1c1304;
       border: 1px solid rgba(254, 249, 195, 0.95);
-      box-shadow: 0 1px 7px rgba(250, 204, 21, 0.6);
+      box-shadow: 0 1px 6px rgba(250, 204, 21, 0.55);
     }
 
     .stub-shine-sweep {
@@ -6660,19 +6663,19 @@
         noSpan.className = 'stub-no';
         noSpan.textContent = 'NO.' + String(serialNum).padStart(3, '0');
 
-        const catTag = document.createElement('span');
-        catTag.className = 'stub-cat-tag' + (isOrig ? ' is-orig' : '');
-        catTag.textContent = isOrig ? 'ORIGINAL' : 'COVER';
-
         headLine.appendChild(noSpan);
-        headLine.appendChild(catTag);
 
         if (encoreCount >= 2) {
           const rankBadge = document.createElement('span');
           rankBadge.className = 'stub-rank-badge ' + (encoreCount >= 3 ? 'gold' : 'silver');
-          rankBadge.textContent = encoreCount >= 3 ? ('GOLD ×' + encoreCount) : ('SILVER ×' + encoreCount);
+          rankBadge.textContent = '×' + encoreCount;
           headLine.appendChild(rankBadge);
         }
+
+        const catTag = document.createElement('span');
+        catTag.className = 'stub-cat-tag' + (isOrig ? ' is-orig' : '');
+        catTag.textContent = isOrig ? 'ORIGINAL' : 'COVER';
+        headLine.appendChild(catTag);
 
         const titleEl = document.createElement('div');
         titleEl.className = 'stub-song-title';
