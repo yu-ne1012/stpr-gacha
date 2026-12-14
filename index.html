@@ -1628,7 +1628,7 @@
       align-items: stretch;
       background-color: var(--stub-color, #FF6B95);
       color: var(--stub-text, #ffffff);
-      border: 2px solid var(--stub-border, rgba(255, 255, 255, 0.42));
+      border: 2px solid var(--stub-border, rgba(255, 255, 255, 0.45));
       border-right: 2px dashed var(--stub-border, rgba(255, 255, 255, 0.65));
       border-radius: 14px 3px 3px 14px;
       padding: 12px 14px 12px 24px;
@@ -1646,22 +1646,20 @@
     }
 
     .stub-ticket.rank-silver {
-      --stub-border: #e2e8f0;
       border-color: #e2e8f0;
       border-right-color: #f8fafc;
       box-shadow:
         0 0 14px rgba(226, 232, 240, 0.42),
-        inset 0 0 10px rgba(248, 250, 252, 0.22),
+        inset 0 0 10px rgba(248, 250, 252, 0.2),
         0 6px 18px rgba(0, 0, 0, 0.4);
     }
 
     .stub-ticket.rank-gold {
-      --stub-border: #fde047;
       border-color: #fde047;
       border-right-color: #fef08a;
       box-shadow:
-        0 0 18px rgba(250, 204, 21, 0.55),
-        inset 0 0 12px rgba(254, 240, 138, 0.24),
+        0 0 18px rgba(250, 204, 21, 0.52),
+        inset 0 0 12px rgba(254, 240, 138, 0.22),
         0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
@@ -1682,11 +1680,48 @@
       box-shadow:
         inset 0 0 0 3px transparent,
         inset 0 0 0 4.5px rgba(254, 240, 138, 0.82),
-        0 0 18px rgba(250, 204, 21, 0.55),
+        0 0 18px rgba(250, 204, 21, 0.52),
         0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* 左端切り込み（半径9px・0% 50%）のフチに沿うリング */
+    .stub-ticket.type-original {
+      background-image:
+        linear-gradient(45deg, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--stub-pattern, rgba(255, 255, 255, 0.13)) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .stub-ticket.type-cover {
+      background-image:
+        radial-gradient(var(--stub-pattern, rgba(255, 255, 255, 0.16)) 1.6px, transparent 1.7px),
+        radial-gradient(var(--stub-pattern, rgba(255, 255, 255, 0.16)) 1.6px, transparent 1.7px);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+    }
+
+    .stub-ticket::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 9px;
+      background: var(--stub-band, rgba(0, 0, 0, 0.25));
+    }
+
+    .stub-ticket.kind-group::before {
+      width: 12px;
+      background: linear-gradient(
+        90deg,
+        var(--stub-band, rgba(0, 0, 0, 0.3)) 0px 5px,
+        transparent 5px 7px,
+        var(--stub-band, rgba(0, 0, 0, 0.3)) 7px 11px,
+        transparent 11px 12px
+      );
+    }
+
+    /* 2枚目と同じように切り込み（半径9px・0% 50%）のフチに沿う枠線 */
     .stub-ticket::after {
       content: "";
       position: absolute;
@@ -1702,19 +1737,19 @@
 
     .stub-ticket.rank-silver::after {
       background: radial-gradient(
-        circle 9px at 0% 50%,
-        transparent 6.8px,
-        #f1f5f9 7px 9px,
-        transparent 9.2px
+        circle 11px at 0% 50%,
+        transparent 9px,
+        #e2e8f0 9.2px 11px,
+        transparent 11.2px
       );
     }
 
     .stub-ticket.rank-gold::after {
       background: radial-gradient(
-        circle 9px at 0% 50%,
-        transparent 6.8px,
-        #fef08a 7px 9px,
-        transparent 9.2px
+        circle 11px at 0% 50%,
+        transparent 9px,
+        #fde047 9.2px 11px,
+        transparent 11.2px
       );
     }
 
