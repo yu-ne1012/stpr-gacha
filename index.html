@@ -1090,8 +1090,8 @@
     }
     .setlist-pill.active {
       background: linear-gradient(135deg, #ff4d8d 0%, #8b3dff 100%);
+      color: #ffffff;
       border-color: transparent;
-      color: #fff;
       box-shadow: none;
     }
     .setlist-add-pill {
@@ -2323,9 +2323,6 @@
     .char-counter { text-align: right; font-size: 0.76rem; color: var(--text-sub); }
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
-    /* =========================================================
-       VIPルーム（観音開きウェルカム扉 ＋ シャープ二重枠カード）
-    ========================================================= */
     .entrance-overlay {
       position: fixed;
       inset: 0;
@@ -2495,7 +2492,7 @@
       opacity: 0;
       transition: opacity 0.4s ease;
     }
-    
+
     .vip-room-screen.active {
       display: flex;
       opacity: 1;
@@ -2847,9 +2844,6 @@
       color: rgba(254, 240, 138, 0.55);
     }
 
-    /* =========================================================
-       新ライブ開幕・特効演出
-    ========================================================= */
     .live-overlay {
       position: fixed;
       inset: 0;
@@ -3116,7 +3110,6 @@
       100% { transform: translate(-50%, -50%) translateY(-8px) scale(1.14); }
     }
 
-    /* 1. 動画報告ボタン（元の赤みのあるピルボタン） */
     .report-link-btn {
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid rgba(248, 113, 113, 0.45);
@@ -3142,7 +3135,6 @@
       cursor: default;
     }
 
-    /* 2. 報告理由のラジオボタン（1行ずつ縦並び） */
     .report-reason-list {
       display: flex;
       flex-direction: column;
@@ -3237,6 +3229,39 @@
       opacity: 0.45;
       border-style: dashed;
       cursor: not-allowed;
+    }
+
+    .filter-group-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    @media (max-width: 360px) {
+      .filter-group-chips { grid-template-columns: 1fr; }
+    }
+    .filter-group-chip {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #0c0f19;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .filter-group-chip:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+    .filter-group-chip.selected {
+      background: rgba(255, 77, 141, 0.18);
+      border-color: rgba(255, 77, 141, 0.8);
+      color: #ffffff;
     }
   </style>
 </head>
@@ -3452,6 +3477,7 @@
           <option value="Meteorites">Meteorites</option>
           <option value="すにすて">すにすて</option>
           <option value="とぅるりぷ">とぅるりぷ</option>
+          <option value="BOYS">BOYS</option>
         </select>
         <select id="random10MemberSelect" class="hist-filter-select">
           <option value="ALL">個人：すべて</option>
@@ -3520,6 +3546,7 @@
             <option value="G:Meteorites">Meteorites</option>
             <option value="G:すにすて">すにすて</option>
             <option value="G:とぅるりぷ">とぅるりぷ</option>
+            <option value="G:BOYS">BOYS</option>
           </optgroup>
           <optgroup label="個人">
             <option value="A:ころん">ころん</option>
@@ -3558,6 +3585,20 @@
             <option value="A:さとみ">さとみ</option>
             <option value="A:ななもり。">ななもり。</option>
             <option value="A:まひとくん">まひとくん</option>
+            <option value="A:おとみや">おとみや</option>
+            <option value="A:こあ">こあ</option>
+            <option value="A:せーあ">せーあ</option>
+            <option value="A:凜">凜</option>
+            <option value="A:十六夜ルクス">十六夜ルクス</option>
+            <option value="A:しぇる。">しぇる。</option>
+            <option value="A:めお。">めお。</option>
+            <option value="A:いりやま">いりやま</option>
+            <option value="A:どろっぷ">どろっぷ</option>
+            <option value="A:かえくん">かえくん</option>
+            <option value="A:青鹿ヒナタ">青鹿ヒナタ</option>
+            <option value="A:メガネアオ">メガネアオ</option>
+            <option value="A:しぶらいん">しぶらいん</option>
+            <option value="A:かんパリ。">かんパリ。</option>
           </optgroup>
         </select>
 
@@ -3752,17 +3793,20 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="modalGroupSelect">グループ</label>
-        <select id="modalGroupSelect" onchange="updateFilterPreviewCount()">
-          <option value="ALL">すべて</option>
-          <option value="すとぷり">すとぷり</option>
-          <option value="騎士X - Knight X -">騎士X - Knight X -</option>
-          <option value="AMPTAKxCOLORS">AMPTAKxCOLORS</option>
-          <option value="Meteorites">Meteorites</option>
-          <option value="すにすて">すにすて</option>
-          <option value="とぅるりぷ">とぅるりぷ</option>
-          <option value="other">other</option>
-        </select>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label class="field-label">グループ（複数選択可）</label>
+          <button type="button" class="ghost-btn" style="padding:3px 9px; font-size:0.7rem;" onclick="clearModalGroupChips()">すべて（解除）</button>
+        </div>
+        <div id="modalGroupChips" class="filter-group-chips">
+          <button type="button" class="filter-group-chip" data-group="すとぷり" onclick="toggleModalGroupChip(this)">すとぷり</button>
+          <button type="button" class="filter-group-chip" data-group="騎士X - Knight X -" onclick="toggleModalGroupChip(this)">騎士X - Knight X -</button>
+          <button type="button" class="filter-group-chip" data-group="AMPTAKxCOLORS" onclick="toggleModalGroupChip(this)">AMPTAKxCOLORS</button>
+          <button type="button" class="filter-group-chip" data-group="Meteorites" onclick="toggleModalGroupChip(this)">Meteorites</button>
+          <button type="button" class="filter-group-chip" data-group="すにすて" onclick="toggleModalGroupChip(this)">すにすて</button>
+          <button type="button" class="filter-group-chip" data-group="とぅるりぷ" onclick="toggleModalGroupChip(this)">とぅるりぷ</button>
+          <button type="button" class="filter-group-chip" data-group="BOYS" onclick="toggleModalGroupChip(this)">BOYS</button>
+          <button type="button" class="filter-group-chip" data-group="other" onclick="toggleModalGroupChip(this)">other</button>
+        </div>
       </div>
 
       <div class="field-group">
@@ -3960,6 +4004,7 @@
             <option value="G:Meteorites">Meteorites</option>
             <option value="G:すにすて">すにすて</option>
             <option value="G:とぅるりぷ">とぅるりぷ</option>
+            <option value="G:BOYS">BOYS</option>
           </optgroup>
           <optgroup label="個人クリエイター">
             <option value="A:ころん">ころん</option>
@@ -3998,6 +4043,20 @@
             <option value="A:さとみ">さとみ</option>
             <option value="A:ななもり。">ななもり。</option>
             <option value="A:まひとくん">まひとくん</option>
+            <option value="A:おとみや">おとみや</option>
+            <option value="A:こあ">こあ</option>
+            <option value="A:せーあ">せーあ</option>
+            <option value="A:凜">凜</option>
+            <option value="A:十六夜ルクス">十六夜ルクス</option>
+            <option value="A:しぇる。">しぇる。</option>
+            <option value="A:めお。">めお。</option>
+            <option value="A:いりやま">いりやま</option>
+            <option value="A:どろっぷ">どろっぷ</option>
+            <option value="A:かえくん">かえくん</option>
+            <option value="A:青鹿ヒナタ">青鹿ヒナタ</option>
+            <option value="A:メガネアオ">メガネアオ</option>
+            <option value="A:しぶらいん">しぶらいん</option>
+            <option value="A:かんパリ。">かんパリ。</option>
           </optgroup>
         </select>
       </div>
@@ -4065,7 +4124,7 @@
     </div>
   </div>
 
-<script>
+  <script>
     /* Googleスプレッドシート公開CSV URL */
     const SHEET_CSV_URLS = [
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
@@ -4084,7 +4143,7 @@
     const DRAW_COUNT_KEY = 'stpr_gacha_draw_count_v1';
     const PINNED_CREATORS_KEY = 'stpr_gacha_pinned_creators_v1';
     const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
-    const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v1';
+    const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v2';
 
     /* 確定チケット（10連天井）設定 */
     const PITY_STATE_KEY = 'stpr_gacha_pity_v1';
@@ -4103,7 +4162,7 @@
     let previousPage = 'stage';
 
     let filterState = {
-      group: 'ALL',
+      groups: [],
       category: 'ALL',
       unexploredOnly: false
     };
@@ -4155,7 +4214,9 @@
       '心音', 'ロゼ', 'Lapis', 'メルト・ダ・テンシ', 'みかさくん', '明雷らいと',
       'にしき', 'らお', 'だいきり', 'たちばな', 'ゆたくん', 'やなと', 'おさでい',
       'そあら', 'ものくろ', 'パルオ', 'つきしろやしろ。', 'はりま', 'まひろまる。',
-      'さとみ', 'ななもり。', 'まひとくん'
+      'さとみ', 'ななもり。', 'まひとくん',
+      'おとみや', 'こあ', 'せーあ', '凜', '十六夜ルクス', 'しぇる。', 'めお。',
+      'いりやま', 'どろっぷ', 'かえくん', '青鹿ヒナタ', 'メガネアオ', 'しぶらいん', 'かんパリ。'
     ];
 
     const ALBUM_GROUPS = [
@@ -4164,7 +4225,8 @@
       'AMPTAKxCOLORS',
       'Meteorites',
       'すにすて',
-      'とぅるりぷ'
+      'とぅるりぷ',
+      'BOYS'
     ];
 
     initState();
@@ -4269,6 +4331,7 @@
           'Meteorites': '#9B6BFF',
           'すにすて': '#7CE0FF',
           'とぅるりぷ': '#F23838',
+          'BOYS': '#38BDF8',
           'other': '#FFFFFF'
         },
         artist: {
@@ -4557,8 +4620,14 @@
     function getFilteredCandidates(state) {
       if (!cachedBundle || !cachedBundle.songs) return [];
       const seenSet = getHistoryIdSet();
+      const selectedGroups = Array.isArray(state.groups)
+        ? state.groups.filter(function(g) { return g && g !== 'ALL'; })
+        : (state.group && state.group !== 'ALL' ? [state.group] : []);
+
       return cachedBundle.songs.filter(function(s) {
-        const matchG = (state.group === 'ALL') || (s.g === state.group);
+        const matchG = (selectedGroups.length === 0) || selectedGroups.some(function(g) {
+          return matchHistoryGroup(s.g, g);
+        });
         const matchC = (state.category === 'ALL') || (s.c === state.category);
         const matchU = (!state.unexploredOnly) || (!seenSet.has(s.v));
         return matchG && matchC && matchU;
@@ -4620,7 +4689,7 @@
     }
 
     /* =========================================================
-       VIPルーム（ホームのみ王冠表示・観音開き＆金粉・サムネ付き三重枠カード・上下左右控えめチルト＆スワイプ）
+       VIPルーム
     ========================================================= */
     function getVipSongs() {
       const qualifiedIds = Object.keys(visitMap).filter(function(vid) {
@@ -4753,7 +4822,6 @@
       vipCardIndex = 0;
 
       clearVipEntranceTimers();
-      /* 扉が開く前に裏側へVIPルームを展開し、ホーム画面のチラ見えを防ぐ */
       buildAndRenderVipCarousel();
       document.getElementById('vipRoomScreen').classList.add('active');
       document.getElementById('vipRoomScreen').setAttribute('aria-hidden', 'false');
@@ -5070,7 +5138,7 @@
     }
 
     /* =========================================================
-       確定チケット（10連天井・専用ページ）
+       確定チケット
     ========================================================= */
     function renderPityOrbBar() {
       const dotsWrap = document.getElementById('pityDotsWrap');
@@ -5322,7 +5390,7 @@
     }
 
     /* =========================================================
-       STAGE画面（チケット・MY #1 FAVORITE ＋ デコ・TODAY'S PICK）
+       STAGE画面
     ========================================================= */
     function renderStage() {
       updateVipCrownVisibility();
@@ -5343,18 +5411,20 @@
       btn.style.removeProperty('--ticket-text');
       btn.style.removeProperty('--stamp-color');
 
-      const isFiltered = (filterState.group !== 'ALL') || (filterState.category !== 'ALL') || filterState.unexploredOnly;
+      const selectedGroups = Array.isArray(filterState.groups) ? filterState.groups : [];
+      const isFiltered = (selectedGroups.length > 0) || (filterState.category !== 'ALL') || filterState.unexploredOnly;
       filterBtn.classList.toggle('is-filtered', isFiltered);
       clearBtn.classList.toggle('show', isFiltered);
       stamp.classList.toggle('show', filterState.unexploredOnly);
 
-      if (filterState.group !== 'ALL') {
-        const isKX = isKnightXGroup(filterState.group);
-        passLabel.textContent = filterState.group + ' STAGE';
+      if (selectedGroups.length === 1) {
+        const singleGroup = selectedGroups[0];
+        const isKX = isKnightXGroup(singleGroup);
+        passLabel.textContent = singleGroup + ' STAGE';
         if (isKX) {
           btn.classList.add('mode-knightx');
         } else {
-          const gHex = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group[filterState.group]) || '#FF6B95';
+          const gHex = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group[singleGroup]) || '#FF6B95';
           const textCol = getContrastTextColor(gHex);
           btn.style.setProperty('--ticket-bg', 'linear-gradient(135deg, ' + gHex + ' 0%, ' + shadeHex(gHex, -24) + ' 100%)');
           btn.style.setProperty('--ticket-stub-bg', 'linear-gradient(160deg, ' + shadeHex(gHex, -20) + ' 0%, ' + shadeHex(gHex, -42) + ' 100%)');
@@ -5365,6 +5435,8 @@
             btn.style.setProperty('--stamp-color', 'rgba(248, 250, 252, 0.82)');
           }
         }
+      } else if (selectedGroups.length > 1) {
+        passLabel.textContent = selectedGroups.join(' / ') + ' STAGE';
       } else if (filterState.category === 'オリ曲') {
         btn.classList.add('mode-original');
         passLabel.textContent = 'ORIGINAL GOLD PASS';
@@ -5635,7 +5707,6 @@
       showToast('お気に入りデコを保存しました！');
     }
 
-    /* TODAY'S PICK */
     function renderDailyPickCard() {
       const box = document.getElementById('dailyPickContainer');
       const dateLabel = document.getElementById('dailyPickDateLabel');
@@ -5816,7 +5887,7 @@
     }
 
     /* =========================================================
-       SETLIST（セトリ）＆ ランダム10曲セトリ生成
+       SETLIST ＆ ランダム10曲セトリ生成
     ========================================================= */
     function getActiveSetlist() {
       let found = setlists.find(function(s) { return s.id === activeSetlistId; });
@@ -6763,7 +6834,7 @@
       list.push({
         id: 'comp_all_groups',
         label: 'ALL GROUPS',
-        title: '全6グループ制覇',
+        title: '全7グループ制覇',
         desc: '全グループで1曲以上出会う',
         unlocked: st.allGroupsCleared,
         accent: '#a78bfa'
@@ -6817,7 +6888,7 @@
       ALBUM_GROUPS.forEach(function(g, idx) {
         pages.push({ id: 'group:' + g, title: 'P.' + String(idx + 3).padStart(2, '0') + ' ' + g });
       });
-      pages.push({ id: 'creators', title: 'P.09 個人クリエイターログ' });
+      pages.push({ id: 'creators', title: 'P.10 個人クリエイターログ' });
       return pages;
     }
 
@@ -6975,7 +7046,8 @@
           'AMPTAKxCOLORS': 'AMPTAK',
           'Meteorites': 'めておら',
           'すにすて': 'すにすて',
-          'とぅるりぷ': 'とぅるりぷ'
+          'とぅるりぷ': 'とぅるりぷ',
+          'BOYS': 'BOYS'
         };
 
         let chipsHtml = `<button type="button" class="creator-chip ${creatorAlbumFilter === 'ALL' ? 'active' : ''}" onclick="setCreatorAlbumFilter('ALL')">すべて (${st.creatorList.length})</button>`;
@@ -7036,7 +7108,7 @@
           <div class="album-page-card" style="--album-accent:#38bdf8;">
             <div class="album-page-header">
               <div>
-                <div class="album-page-no">PAGE 09 // CREATOR LOG</div>
+                <div class="album-page-no">PAGE 10 // CREATOR LOG</div>
                 <div class="album-page-heading">個人クリエイター別記録</div>
               </div>
               <div class="album-stamp-counter">☆で上部に固定</div>
@@ -7094,8 +7166,42 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
 
+    function getSelectedModalGroups() {
+      const wrap = document.getElementById('modalGroupChips');
+      if (!wrap) return [];
+      return Array.from(wrap.querySelectorAll('.filter-group-chip.selected'))
+        .map(function(btn) { return btn.getAttribute('data-group'); })
+        .filter(Boolean);
+    }
+
+    function syncModalGroupChips(groups) {
+      const wrap = document.getElementById('modalGroupChips');
+      if (!wrap) return;
+      const list = Array.isArray(groups) ? groups : [];
+      wrap.querySelectorAll('.filter-group-chip').forEach(function(btn) {
+        const g = btn.getAttribute('data-group');
+        const active = list.indexOf(g) !== -1;
+        btn.classList.toggle('selected', active);
+        const baseLabel = btn.getAttribute('data-label') || btn.textContent.replace(/^✓\s*/, '');
+        btn.setAttribute('data-label', baseLabel);
+        btn.textContent = (active ? '✓ ' : '') + baseLabel;
+      });
+    }
+
+    function toggleModalGroupChip(btn) {
+      if (!btn) return;
+      btn.classList.toggle('selected');
+      syncModalGroupChips(getSelectedModalGroups());
+      updateFilterPreviewCount();
+    }
+
+    function clearModalGroupChips() {
+      syncModalGroupChips([]);
+      updateFilterPreviewCount();
+    }
+
     function openFilterModal() {
-      document.getElementById('modalGroupSelect').value = filterState.group;
+      syncModalGroupChips(filterState.groups || []);
       document.getElementById('modalCategorySelect').value = filterState.category;
       document.getElementById('modalUnexploredCheck').checked = filterState.unexploredOnly;
       updateFilterPreviewCount();
@@ -7109,7 +7215,7 @@
         return;
       }
       const tempState = {
-        group: document.getElementById('modalGroupSelect').value,
+        groups: getSelectedModalGroups(),
         category: document.getElementById('modalCategorySelect').value,
         unexploredOnly: document.getElementById('modalUnexploredCheck').checked
       };
@@ -7120,7 +7226,7 @@
     }
 
     function applyFilter() {
-      filterState.group = document.getElementById('modalGroupSelect').value;
+      filterState.groups = getSelectedModalGroups();
       filterState.category = document.getElementById('modalCategorySelect').value;
       filterState.unexploredOnly = document.getElementById('modalUnexploredCheck').checked;
       closeModal('filterModal');
@@ -7128,14 +7234,14 @@
     }
 
     function resetFilterFromModal() {
-      document.getElementById('modalGroupSelect').value = 'ALL';
+      syncModalGroupChips([]);
       document.getElementById('modalCategorySelect').value = 'ALL';
       document.getElementById('modalUnexploredCheck').checked = false;
       updateFilterPreviewCount();
     }
 
     function resetFilter() {
-      filterState = { group: 'ALL', category: 'ALL', unexploredOnly: false };
+      filterState = { groups: [], category: 'ALL', unexploredOnly: false };
       renderStage();
       showToast('絞り込みを解除しました');
     }
