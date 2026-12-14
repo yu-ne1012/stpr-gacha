@@ -6387,11 +6387,25 @@
       showToast('履歴とスタンプをリセットしました');
     }
 
+    const BOYS_NEW_MEMBERS = [
+      'おとみや', 'こあ', 'せーあ', '凜', '十六夜ルクス', 'しぇる。', 'めお。',
+      'いりやま', 'どろっぷ', 'かえくん', '青鹿ヒナタ', 'メガネアオ', 'しぶらいん', 'かんパリ。'
+    ];
+
+    function normalizeGroupKey(name) {
+      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
     function matchHistoryGroup(songGroup, filterGroup) {
+      if (!filterGroup || filterGroup === 'ALL') return true;
       if (filterGroup === '騎士X - Knight X -') {
         return isKnightXGroup(songGroup);
       }
-      return songGroup === filterGroup;
+      if (filterGroup === 'BOYS') {
+        const gNorm = normalizeGroupKey(songGroup);
+        return gNorm === 'boys' || gNorm === 'stpr boys' || gNorm.indexOf('stpr boys') !== -1;
+      }
+      return String(songGroup || '').trim() === String(filterGroup || '').trim();
     }
 
     function renderHistoryPage() {
