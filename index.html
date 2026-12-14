@@ -1628,8 +1628,8 @@
       align-items: stretch;
       background-color: var(--stub-color, #FF6B95);
       color: var(--stub-text, #ffffff);
-      border: 2px solid var(--stub-border, rgba(255, 255, 255, 0.45));
-      border-right: 2px dashed var(--stub-border, rgba(255, 255, 255, 0.65));
+      border: 2px solid var(--stub-border, rgba(255, 255, 255, 0.55));
+      border-right: 2px dashed var(--stub-border, rgba(255, 255, 255, 0.72));
       border-radius: 14px 3px 3px 14px;
       padding: 12px 14px 12px 24px;
       cursor: pointer;
@@ -1650,7 +1650,6 @@
       border-right-color: #f8fafc;
       box-shadow:
         0 0 14px rgba(226, 232, 240, 0.42),
-        inset 0 0 10px rgba(248, 250, 252, 0.2),
         0 6px 18px rgba(0, 0, 0, 0.4);
     }
 
@@ -1659,7 +1658,6 @@
       border-right-color: #fef08a;
       box-shadow:
         0 0 18px rgba(250, 204, 21, 0.52),
-        inset 0 0 12px rgba(254, 240, 138, 0.22),
         0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
@@ -1721,36 +1719,25 @@
       );
     }
 
-    /* 2枚目と同じように切り込み（半径9px・0% 50%）のフチに沿う枠線 */
+    /* 切り込み（半径9px）のフチにそのままつながる枠線 */
     .stub-ticket::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(
-        circle 11px at 0% 50%,
-        transparent 9px,
-        var(--stub-border, rgba(255, 255, 255, 0.45)) 9.2px 11px,
-        transparent 11.2px
-      );
+      border-radius: 14px 3px 3px 14px;
+      border: 2px solid var(--stub-border, rgba(255, 255, 255, 0.55));
+      border-right: none;
+      -webkit-mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
+      mask-image: radial-gradient(circle 9px at 0% 50%, transparent 9px, #000 9.4px);
       pointer-events: none;
     }
 
     .stub-ticket.rank-silver::after {
-      background: radial-gradient(
-        circle 11px at 0% 50%,
-        transparent 9px,
-        #e2e8f0 9.2px 11px,
-        transparent 11.2px
-      );
+      border-color: #e2e8f0;
     }
 
     .stub-ticket.rank-gold::after {
-      background: radial-gradient(
-        circle 11px at 0% 50%,
-        transparent 9px,
-        #fde047 9.2px 11px,
-        transparent 11.2px
-      );
+      border-color: #fde047;
     }
 
     .stub-main-col {
