@@ -5123,6 +5123,30 @@
       crownInner.style.animation = '';
     }
 
+  　function playCrownPopMotion() {
+  const crownBtn = document.getElementById('vipCrownBtn');
+  const crownInner = crownBtn ? crownBtn.querySelector('.vip-crown-inner') : null;
+  if (!crownBtn || !crownInner || !crownBtn.classList.contains('show')) return;
+
+  if (crownInner._popAnim) {
+    crownInner._popAnim.cancel();
+  }
+
+  if (crownInner.animate) {
+    crownInner._popAnim = crownInner.animate([
+      { opacity: 0, transform: 'scale(0.35) rotate(-14deg)' },
+      { opacity: 1, transform: 'scale(1.12) rotate(3deg)', offset: 0.65 },
+      { opacity: 1, transform: 'scale(1) rotate(0deg)' }
+    ], {
+      duration: 650,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'none'
+    });
+  } else {
+    replayCrownSwitchMotion();
+  }
+}
+
     function applyThemeMode(mode) {
       const isLight = mode === 'light';
       const body = document.body;
@@ -5137,8 +5161,12 @@
       }
 
       if (previousMode !== mode) {
-        replayCrownSwitchMotion();
-      }
+  　　　　if (isLight) {
+   　　　　　　 playCrownPopMotion();
+  　　　　　} else {
+    　　　　　　replayCrownSwitchMotion();
+ 　　　　　 }
+　　　　}
 
       requestAnimationFrame(function() {
         requestAnimationFrame(function() {
