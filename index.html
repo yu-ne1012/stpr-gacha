@@ -6617,16 +6617,19 @@
       }
       const picked10 = shuffled.slice(0, 10);
 
-      const activeSl = getActiveSetlist();
-      if (!activeSl) return;
+      const todayLabel = formatShortDate(new Date());
+      const newSl = {
+        id: 'sl_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: 'ランダム10曲 (' + labelSuffix + '・' + todayLabel + ')',
+        comment: '履歴からランダム生成（' + labelSuffix + ' / ' + picked10.length + '曲）',
+        songs: picked10
+      };
 
-      activeSl.songs = picked10;
-      if (!activeSl.comment || !activeSl.comment.trim()) {
-        activeSl.comment = '履歴からランダム生成（' + labelSuffix + ' / ' + picked10.length + '曲）';
-      }
+      setlists.push(newSl);
+      activeSetlistId = newSl.id;
       saveJson(SETLISTS_KEY, setlists);
       renderSetlistPage();
-      showToast('「' + activeSl.name + '」にランダム' + picked10.length + '曲をセットしました！');
+      showToast('新しいセトリ「' + newSl.name + '」を作成しました！');
     }
 
     function generateRandom10SetlistFromSelector() {
