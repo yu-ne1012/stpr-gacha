@@ -97,6 +97,7 @@
       text-shadow: 0 0 28px rgba(255, 77, 141, 0.42);
     }
 
+    /* ホーム画面のみ：囲みなしのさりげない王冠アイコン */
     @keyframes crownPopReveal {
       0% { opacity: 0; transform: scale(0.35) rotate(-14deg); }
       65% { opacity: 1; transform: scale(1.12) rotate(3deg); }
@@ -112,6 +113,17 @@
         filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 12px rgba(254, 249, 195, 0.7));
       }
     }
+    @keyframes crownFloatingLightSharp {
+      0%, 100% {
+        transform: translateY(0px);
+        filter: brightness(1.04) saturate(1.15);
+      }
+      50% {
+        transform: translateY(-2px);
+        filter: brightness(1.08) saturate(1.2);
+      }
+    }
+
     .vip-crown-btn {
       display: none;
       position: absolute;
@@ -139,6 +151,13 @@
       animation:
         crownPopReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
         crownFloatingGlow 3.2s ease-in-out 0.65s infinite;
+    }
+
+    /* ライトモード時の王冠：登場（0.65s）→ 浮遊（3.2s） */
+    body.light-mode .vip-crown-btn.show .vip-crown-inner {
+      animation:
+        crownPopReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        crownFloatingLightSharp 3.2s ease-in-out 0.65s infinite !important;
     }
 
     .theme-toggle-btn {
@@ -5122,7 +5141,6 @@
       void crownInner.offsetWidth;
       crownInner.style.animation = '';
     }
-
   　function playCrownPopMotion() {
   const crownBtn = document.getElementById('vipCrownBtn');
   const crownInner = crownBtn ? crownBtn.querySelector('.vip-crown-inner') : null;
@@ -5161,12 +5179,8 @@
       }
 
       if (previousMode !== mode) {
-  　　　　if (isLight) {
-   　　　　　　 playCrownPopMotion();
-  　　　　　} else {
-    　　　　　　replayCrownSwitchMotion();
- 　　　　　 }
-　　　　}
+      replayCrownSwitchMotion();
+    }
 
       requestAnimationFrame(function() {
         requestAnimationFrame(function() {
@@ -5217,9 +5231,9 @@
       updateVipCrownVisibility();
 
       if (page === 'stage') {
-        renderStage();
-        replayCrownSwitchMotion();
-      }
+      renderStage();
+      replayCrownSwitchMotion();
+    }
       if (page === 'special') renderSpecialPage();
       if (page === 'new') renderNewPage();
       if (page === 'setlist') {
