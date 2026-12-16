@@ -4906,91 +4906,66 @@
       return rows;
     }
 
-    function findHeaderIndex(headers, candidates, fallbackIndex) {
-      for (let i = 0; i < candidates.length; i++) {
-        const idx = headers.indexOf(candidates[i]);
-        if (idx !== -1) return idx;
-      }
-      return typeof fallbackIndex === 'number' ? fallbackIndex : -1;
-    }
-
-    function isRowInactive(row, colActive) {
-      if (colActive === -1 || colActive >= row.length) return false;
-      const act = String(row[colActive] || '').trim().toUpperCase();
-      return act === 'FALSE' || act === '0' || act === '無効';
-    }
-
-    function extractSheetSongFromRow(row, headers, isAlbumSheet) {
-      if (!row || row.length < 4) return null;
-
-      const colId = findHeaderIndex(headers, ['id', 'track_id', 'song_id'], isAlbumSheet ? 0 : -1);
-      const colPosted = findHeaderIndex(headers, ['posted_at', 'リリース日', '投稿日'], isAlbumSheet ? 1 : 0);
-      const colGroup = findHeaderIndex(headers, ['group', 'グループ', 'グループ名'], isAlbumSheet ? 2 : 1);
-      const colArtist = findHeaderIndex(headers, ['artist', 'アーティスト', 'メンバー'], isAlbumSheet ? 3 : 2);
-      const colType = findHeaderIndex(headers, ['type', '種別', '区分'], isAlbumSheet ? 4 : 3);
-      const colTitle = findHeaderIndex(headers, ['title', '曲名', 'タイトル'], isAlbumSheet ? 5 : 4);
-      const colVideoId = findHeaderIndex(headers, ['video_id', 'videoid', 'youtube_id'], isAlbumSheet ? -1 : 5);
-      const colSubCat = findHeaderIndex(headers, ['sub_category', 'subcategory', 'category', 'ジャンル'], isAlbumSheet ? -1 : 6);
-      const colAlbumName = findHeaderIndex(headers, ['album_name', 'album', 'アルバム名'], isAlbumSheet ? 6 : -1);
-      const colSpotify = findHeaderIndex(headers, ['spotify_url', 'spotify'], -1);
-      const colApple = findHeaderIndex(headers, ['apple_music_url', 'apple_music', 'applemusic_url'], -1);
-      const colYtMusic = findHeaderIndex(headers, ['youtube_music_url', 'youtube_music', 'youtubemusic_url'], -1);
-      const colAmazon = findHeaderIndex(headers, ['amazon_music_url', 'amazon_music', 'amazonmusic_url'], -1);
-      const colJacket = findHeaderIndex(headers, ['jacket_url', 'jacket', 'ジャケットurl'], -1);
-      const colActive = findHeaderIndex(headers, ['is_active', 'active', '有効'], row.length - 1);
-
-      if (isRowInactive(row, colActive)) return null;
-
-      const id = colId !== -1 ? String(row[colId] || '').trim() : '';
-      const title = colTitle !== -1 ? String(row[colTitle] || '').trim() : '';
-      const videoId = colVideoId !== -1 ? String(row[colVideoId] || '').trim() : '';
-      const albumName = colAlbumName !== -1 ? String(row[colAlbumName] || '').trim() : '';
-      const spotifyUrl = colSpotify !== -1 ? String(row[colSpotify] || '').trim() : '';
-      const appleMusicUrl = colApple !== -1 ? String(row[colApple] || '').trim() : '';
-      const youtubeMusicUrl = colYtMusic !== -1 ? String(row[colYtMusic] || '').trim() : '';
-      const amazonMusicUrl = colAmazon !== -1 ? String(row[colAmazon] || '').trim() : '';
-      const jacketUrl = colJacket !== -1 ? String(row[colJacket] || '').trim() : '';
-
-      const hasAlbumInfo = Boolean(
-        isAlbumSheet ||
-        albumName ||
-        jacketUrl ||
-        spotifyUrl ||
-        appleMusicUrl ||
-        youtubeMusicUrl ||
-        amazonMusicUrl
-      );
-
-      if (!title) return null;
-      if (!videoId && !id && !hasAlbumInfo) return null;
-
-      const postedAt = colPosted !== -1 ? String(row[colPosted] || '').trim() : '';
-      const group = colGroup !== -1 ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
-      const artist = colArtist !== -1 ? (String(row[colArtist] || group).trim() || group) : group;
-
-      let type = colType !== -1 ? String(row[colType] || '').trim() : '';
-      if (!type) type = (artist === group) ? 'グループ' : '個人';
-
-      let subCategory = colSubCat !== -1 ? String(row[colSubCat] || '').trim() : '';
-      if (!subCategory) {
-        subCategory = hasAlbumInfo ? 'アルバム' : 'その他・未分類';
-      }
-
+    function getDefaultColorConfig() {
       return {
-        id: id,
-        d: postedAt,
-        g: group,
-        a: artist,
-        t: type,
-        n: title,
-        v: videoId,
-        c: subCategory,
-        al: albumName,
-        j: jacketUrl,
-        sp: spotifyUrl,
-        am: appleMusicUrl,
-        ym: youtubeMusicUrl,
-        az: amazonMusicUrl
+        group: {
+          'すとぷり': '#FF6B95',
+          '騎士X - Knight X -': '#3D424D',
+          'Knight A - 騎士A -': '#3D424D',
+          'AMPTAKxCOLORS': '#FFA01C',
+          'Meteorites': '#9B6BFF',
+          'すにすて': '#7CE0FF',
+          'とぅるりぷ': '#F23838',
+          'BOYS': '#38BDF8',
+          'other': '#FFFFFF'
+        },
+        artist: {
+          'ころん': '#00B2FF',
+          'るぅと': '#FFE000',
+          'ジェル': '#FF6D00',
+          '莉犬': '#FF1736',
+          'しゆん': '#00C875',
+          'タケヤキ翔': '#F8FAFC',
+          'ばぁう': '#D90036',
+          'てるとくん': '#FF5CA8',
+          'あっきぃ': '#FED600',
+          'まぜ太': '#7850FF',
+          'ぷりっつ': '#65E600',
+          'ちぐさくん': '#00AADD',
+          'あっと': '#E60000',
+          'けちゃ': '#FE629F',
+          '心音': '#8A2BE2',
+          'ロゼ': '#FF002B',
+          'Lapis': '#1CC5FF',
+          'メルト・ダ・テンシ': '#F8FAFC',
+          'みかさくん': '#FF3B9A',
+          '明雷らいと': '#FFD000',
+          'にしき': '#FFFFFF',
+          'らお': '#FF2438',
+          'だいきり': '#FFE100',
+          'たちばな': '#0055FF',
+          'ゆたくん': '#00C8FF',
+          'やなと': '#FFE600',
+          'おさでい': '#1ED4FF',
+          'そあら': '#38BDF8',
+          'ものくろ': '#F4F7FA',
+          'パルオ': '#FF5789',
+          'つきしろやしろ。': '#8E3DFF',
+          'はりま': '#FF5E1A',
+          'まひろまる。': '#FFC800',
+          'さとみ': '#FF75B5',
+          'ななもり。': '#9B51E0',
+          'まひとくん': '#29D0FF'
+        },
+        groupMembers: {
+          'すとぷり': ['#00B2FF', '#FFE000', '#FF6D00', '#FF1736'],
+          '騎士X - Knight X -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
+          'Knight A - 騎士A -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
+          'AMPTAKxCOLORS': ['#FED600', '#7850FF', '#65E600', '#00AADD', '#E60000', '#FE629F'],
+          'Meteorites': ['#8A2BE2', '#FF002B', '#1CC5FF', '#F8FAFC', '#FF3B9A', '#FFD000'],
+          'すにすて': ['#FFFFFF', '#FF2438', '#FFE100', '#0055FF', '#00C8FF', '#FFE600', '#1ED4FF'],
+          'とぅるりぷ': ['#38BDF8', '#F4F7FA', '#FF5789', '#8E3DFF', '#FF5E1A', '#FFC800']
+        }
       };
     }
 
@@ -5003,21 +4978,21 @@
         })
       );
 
-      const parsedSheets = [];
+      let songRows = null;
       let colorRows = null;
 
       texts.forEach(function(csvText) {
         const parsed = parseCsvRows(csvText);
         if (!parsed || parsed.length < 2) return;
-        const headers = parsed[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
-        if (headers.indexOf('対象名') !== -1 || headers.indexOf('カラーコード') !== -1) {
+        const header = parsed[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
+        if (header.indexOf('対象名') !== -1 || header.indexOf('カラーコード') !== -1) {
           colorRows = parsed;
         } else {
-          parsedSheets.push({ rows: parsed, headers: headers });
+          songRows = parsed;
         }
       });
 
-      if (parsedSheets.length === 0) {
+      if (!songRows || songRows.length < 2) {
         throw new Error('楽曲CSVデータが空です');
       }
 
@@ -5052,25 +5027,52 @@
         });
       }
 
-      const songs = [];
-      parsedSheets.forEach(function(sheetObj) {
-        const headers = sheetObj.headers;
-        const rows = sheetObj.rows;
-        const isAlbumSheet =
-          headers.indexOf('album_name') !== -1 ||
-          headers.indexOf('jacket_url') !== -1 ||
-          headers.indexOf('spotify_url') !== -1 ||
-          headers.indexOf('apple_music_url') !== -1 ||
-          headers.indexOf('youtube_music_url') !== -1 ||
-          headers.indexOf('amazon_music_url') !== -1;
+      const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
+      let colPosted = h0.indexOf('posted_at');
+      let colGroup = h0.indexOf('group');
+      let colArtist = h0.indexOf('artist');
+      let colType = h0.indexOf('type');
+      let colTitle = h0.indexOf('title');
+      let colVideoId = h0.indexOf('video_id');
+      let colSubCat = h0.indexOf('sub_category');
+      let colActive = h0.indexOf('is_active');
 
-        for (let i = 1; i < rows.length; i++) {
-          const song = extractSheetSongFromRow(rows[i], headers, isAlbumSheet);
-          if (song) {
-            songs.push(song);
-          }
+      if (colTitle === -1) {
+        colPosted = 0; colGroup = 1; colArtist = 2; colType = 3;
+        colTitle = 4; colVideoId = 5; colSubCat = 6;
+      }
+
+      const songs = [];
+      for (let i = 1; i < songRows.length; i++) {
+        const row = songRows[i];
+        if (!row || row.length < 5) continue;
+
+        if (colActive !== -1 && colActive < row.length) {
+          const act = String(row[colActive] || '').trim().toUpperCase();
+          if (act === 'FALSE' || act === '0' || act === '無効') continue;
         }
-      });
+
+        const videoId = String(row[colVideoId] || '').trim();
+        const title = String(row[colTitle] || '').trim();
+        if (!videoId || !title) continue;
+
+        const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
+        const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
+        const artist = (colArtist !== -1) ? (String(row[colArtist] || group).trim() || group) : group;
+        let type = (colType !== -1) ? String(row[colType] || '').trim() : '';
+        if (!type) type = (artist === group) ? 'グループ' : '個人';
+        const subCategory = (colSubCat !== -1) ? (String(row[colSubCat] || 'その他・未分類').trim() || 'その他・未分類') : 'その他・未分類';
+
+        songs.push({
+          d: postedAt,
+          g: group,
+          a: artist,
+          t: type,
+          n: title,
+          v: videoId,
+          c: subCategory
+        });
+      }
 
       return { songs: songs, colors: colors };
     }
