@@ -98,7 +98,6 @@
       text-shadow: 0 0 28px rgba(255, 77, 141, 0.42);
     }
 
-    /* ホーム画面のみ：囲みなしのさりげない王冠アイコン */
     @keyframes crownPopReveal {
       0% { opacity: 0; transform: scale(0.35) rotate(-14deg); }
       65% { opacity: 1; transform: scale(1.12) rotate(3deg); }
@@ -151,19 +150,19 @@
       top: 4px;
       left: 4px;
       width: 40px;
-      height: 34px;
+      height: 36px;
       padding: 0;
       border: none;
       background: transparent;
       cursor: pointer;
       z-index: 20;
-      font-size: 1.15rem;
-      line-height: 1;
+      border-radius: 10px;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.16s ease;
     }
-    body:not(.stage-active) .theme-toggle-btn {
-      display: none;
-    }
-  
+    .theme-toggle-btn:active { transform: scale(0.92); }
+    body:not(.stage-active) .theme-toggle-btn { display: none; }
+
     .error-banner {
       display: none;
       margin-top: 10px;
@@ -305,7 +304,6 @@
       transition: border-right-color 0.2s ease;
     }
 
-    /* 切れたあとのミシン目（点線・破線）を強調 */
     .ticket-main::before {
       content: "";
       position: absolute;
@@ -539,9 +537,7 @@
       --ticket-text: #fef08a;
       --ticket-border: #fde047;
     }
-    .ticket-btn.mode-luxury .ticket-shell {
-      --ticket-glow: rgba(250, 204, 21, 0.62);
-    }
+    .ticket-btn.mode-luxury .ticket-shell { --ticket-glow: rgba(250, 204, 21, 0.62); }
     .ticket-btn.mode-luxury .ticket-main::before {
       content: "";
       position: absolute;
@@ -619,9 +615,7 @@
       box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
       animation: pulseTicketBtn 2.2s ease-in-out infinite;
     }
-    .pity-ticket-entry-btn.show {
-      display: inline-flex;
-    }
+    .pity-ticket-entry-btn.show { display: inline-flex; }
     @keyframes pulseTicketBtn {
       0%, 100% { box-shadow: 0 0 12px rgba(250, 204, 21, 0.28); transform: scale(1); }
       50% { box-shadow: 0 0 20px rgba(250, 204, 21, 0.58); transform: scale(1.03); }
@@ -727,7 +721,6 @@
     }
     .clear-filter-btn.show { display: inline-block; }
 
-    /* MY #1 FAVORITE ＋ デコレーションスタイル */
     .top-fav-showcase {
       position: relative;
       background: linear-gradient(180deg, #151929 0%, #0e111d 100%);
@@ -1670,7 +1663,6 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
     }
 
-    /* シルバー・ゴールドは太さを変えず色と光彩だけで表現（二重線・切り込みズレ防止） */
     .stub-ticket.rank-silver {
       border-color: rgba(241, 245, 249, 0.88);
       border-right-color: rgba(248, 250, 252, 0.92);
@@ -1745,7 +1737,6 @@
       );
     }
 
-    /* 形・太さはそのまま、色だけを縁と合わせる */
     .stub-ticket::after {
       content: "";
       position: absolute;
@@ -1781,7 +1772,6 @@
       opacity: 1;
     }
 
-
     .stub-main-col {
       flex: 1;
       min-width: 0;
@@ -1793,7 +1783,6 @@
       z-index: 1;
     }
 
-    /* シルバー／ゴールドバッジ（メタリックグラデーションで銀らしさを強調） */
     .stub-rank-badge {
       padding: 1px 6px;
       border-radius: 4px;
@@ -1817,7 +1806,6 @@
       box-shadow: 0 1px 6px rgba(250, 204, 21, 0.55);
     }
 
-    /* 軽量なキラッと光沢レイヤー（transform のみ動かして負荷を抑制） */
     .stub-shine-sweep {
       position: absolute;
       top: -35%;
@@ -1855,30 +1843,12 @@
     }
 
     @keyframes stubShinePass {
-      0%, 68% {
-        transform: translate3d(-170%, 0, 0) skewX(-22deg);
-      }
-      100% {
-        transform: translate3d(420%, 0, 0) skewX(-22deg);
-      }
+      0%, 68% { transform: translate3d(-170%, 0, 0) skewX(-22deg); }
+      100% { transform: translate3d(420%, 0, 0) skewX(-22deg); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .stub-shine-sweep {
-        animation: none;
-        display: none;
-      }
-    }
-
-    .stub-main-col {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-right: 10px;
-      position: relative;
-      z-index: 1;
+      .stub-shine-sweep { animation: none; display: none; }
     }
 
     .stub-header-line {
@@ -1905,22 +1875,6 @@
 
     .stub-cat-tag.is-orig {
       border: 1px solid var(--stub-border, rgba(255, 255, 255, 0.45));
-    }
-
-    .stub-rank-badge {
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.58rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-    }
-    .stub-rank-badge.silver {
-      background: rgba(241, 245, 249, 0.9);
-      color: #0f172a;
-    }
-    .stub-rank-badge.gold {
-      background: linear-gradient(90deg, #fde047, #f59e0b);
-      color: #1c1304;
     }
 
     .stub-dates-row {
@@ -2458,9 +2412,7 @@
     .char-counter { text-align: right; font-size: 0.76rem; color: var(--text-sub); }
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
-    /* =========================================================
-       VIPルーム（観音開きウェルカム扉 ＋ 動画イメージのシャープ二重枠カード）
-    ========================================================= */
+    /* VIPルーム＆観音開き */
     .entrance-overlay {
       position: fixed;
       inset: 0;
@@ -2471,9 +2423,7 @@
       overflow: hidden;
       background: #020203;
     }
-    .entrance-overlay.active {
-      display: flex;
-    }
+    .entrance-overlay.active { display: flex; }
     .door-light-burst {
       position: absolute;
       inset: 0;
@@ -2484,10 +2434,7 @@
       transition: opacity 0.85s ease, transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 2;
     }
-    .entrance-overlay.opening .door-light-burst {
-      opacity: 1;
-      transform: scale(1.85);
-    }
+    .entrance-overlay.opening .door-light-burst { opacity: 1; transform: scale(1.85); }
     .luxury-door {
       position: fixed;
       top: 0;
@@ -2615,7 +2562,6 @@
       100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4); }
     }
 
-    /* VIP ROOM ショーケース画面 */
     .vip-room-screen {
       position: fixed;
       inset: 0;
@@ -2631,11 +2577,7 @@
       opacity: 0;
       transition: opacity 0.4s ease;
     }
-    
-    .vip-room-screen.active {
-      display: flex;
-      opacity: 1;
-    }
+    .vip-room-screen.active { display: flex; opacity: 1; }
 
     .vip-spotlight {
       position: absolute;
@@ -2679,14 +2621,9 @@
       cursor: pointer;
       transition: color 0.15s ease, transform 0.15s ease;
     }
-    .vip-close-left-btn:hover {
-      color: #fef9c3;
-      transform: translateX(-2px);
-    }
+    .vip-close-left-btn:hover { color: #fef9c3; transform: translateX(-2px); }
 
-    .vip-brand-right {
-      text-align: right;
-    }
+    .vip-brand-right { text-align: right; }
     .vip-brand-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -2737,15 +2674,9 @@
       50% { transform: translateY(-6px); }
     }
 
-    .vip-card-slot.is-center .vip-card-float {
-      animation: floatVipCard 3.8s ease-in-out infinite;
-    }
+    .vip-card-slot.is-center .vip-card-float { animation: floatVipCard 3.8s ease-in-out infinite; }
+    .vip-card-slot.is-tilting .vip-card-float { animation-play-state: paused; }
 
-    .vip-card-slot.is-tilting .vip-card-float {
-      animation-play-state: paused;
-    }
-
-    /* 外枠シャンパンゴールド → 間隔＋四角の強調枠 → 内枠グループ/個人カラー */
     .vip-card-inner {
       position: relative;
       height: min(60vh, 456px);
@@ -2772,7 +2703,6 @@
       cursor: pointer;
     }
 
-    /* 四角の強調枠（外枠と内枠の間の間隔） */
     .vip-card-inner::before {
       content: "";
       position: absolute;
@@ -2830,9 +2760,7 @@
     .cc-bl { bottom: 4px; left: 4px; border-width: 0 0 1.5px 1.5px; }
     .cc-br { bottom: 4px; right: 4px; border-width: 0 1.5px 1.5px 0; }
 
-    .vip-card-inner.is-interacting {
-      transition: transform 0.06s ease-out;
-    }
+    .vip-card-inner.is-interacting { transition: transform 0.06s ease-out; }
 
     .vip-card-glare {
       position: absolute;
@@ -2974,10 +2902,7 @@
       cursor: pointer;
       transition: all 0.28s ease;
     }
-    .vip-dot-btn.active {
-      width: 22px;
-      background: #D4AF37;
-    }
+    .vip-dot-btn.active { width: 22px; background: #D4AF37; }
     .vip-swipe-caption {
       font-family: 'Cinzel', serif;
       font-size: 10px;
@@ -2985,9 +2910,7 @@
       color: rgba(254, 240, 138, 0.55);
     }
 
-    /* =========================================================
-       新ライブ開幕・特効演出（16:9直角スクリーン ＋ スイングスポット ＋ 加速ズーム）
-    ========================================================= */
+    /* ライブ開幕演出＆アルバムひび割れ演出 */
     .live-overlay {
       position: fixed;
       inset: 0;
@@ -3005,10 +2928,7 @@
       transition: opacity 0.2s ease;
     }
 
-    .live-overlay.show {
-      display: flex;
-      opacity: 1;
-    }
+    .live-overlay.show { display: flex; opacity: 1; }
 
     .stage-flash-veil {
       position: absolute;
@@ -3019,9 +2939,7 @@
       z-index: 30;
       transition: opacity 0.22s ease;
     }
-    .live-overlay.phase-flash .stage-flash-veil {
-      opacity: 0.96;
-    }
+    .live-overlay.phase-flash .stage-flash-veil { opacity: 0.96; }
 
     .arena-camera {
       position: relative;
@@ -3032,9 +2950,7 @@
       transition: transform 0.95s cubic-bezier(0.7, 0, 0.9, 0.35);
       will-change: transform;
     }
-    .live-overlay.zoom-in .arena-camera {
-      transform: scale(3.4);
-    }
+    .live-overlay.zoom-in .arena-camera { transform: scale(3.4); }
 
     .stage-spotlights {
       position: absolute;
@@ -3045,9 +2961,7 @@
       opacity: 0;
       transition: opacity 0.35s ease;
     }
-    .live-overlay.lit .stage-spotlights {
-      opacity: 1;
-    }
+    .live-overlay.lit .stage-spotlights { opacity: 1; }
 
     .spot-beam {
       position: absolute;
@@ -3256,7 +3170,6 @@
       100% { transform: translate(-50%, -50%) translateY(-9px) scale(1.08); }
     }
 
-    /* 1. 動画報告ボタン（元の赤みのあるピルボタン） */
     .report-link-btn {
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid rgba(248, 113, 113, 0.45);
@@ -3269,27 +3182,20 @@
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-
     .report-link-btn:hover,
     .report-link-btn:active {
       background: rgba(239, 68, 68, 0.24);
       border-color: rgba(248, 113, 113, 0.75);
       color: #fecaca;
     }
+    .report-link-btn:disabled { opacity: 0.55; cursor: default; }
 
-    .report-link-btn:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
-
-    /* 2. 報告理由のラジオボタン（1行ずつ縦並び） */
     .report-reason-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-top: 2px;
     }
-
     .report-reason-opt {
       display: flex;
       align-items: center;
@@ -3305,12 +3211,7 @@
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-
-    .report-reason-opt:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
+    .report-reason-opt:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.25); }
     .report-reason-opt input[type="radio"] {
       width: 17px;
       height: 17px;
@@ -3320,11 +3221,7 @@
       cursor: pointer;
     }
 
-    .deco-choice-btn.is-locked {
-      opacity: 0.45;
-      border-style: dashed;
-      cursor: not-allowed;
-    }
+    .deco-choice-btn.is-locked { opacity: 0.45; border-style: dashed; cursor: not-allowed; }
 
     .filter-group-chips {
       display: grid;
@@ -3349,252 +3246,179 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .filter-group-chip:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-    }
+    .filter-group-chip:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
     .filter-group-chip.selected {
       background: rgba(255, 77, 141, 0.18);
       border-color: rgba(255, 77, 141, 0.8);
       color: #ffffff;
     }
-    .stage-wide-monitor.beat-pulse {
-      animation: monitorScreenPulse 0.36s ease-out;
-    }
+
+    .stage-wide-monitor.beat-pulse { animation: monitorScreenPulse 0.36s ease-out; }
     @keyframes monitorScreenPulse {
-      0% {
-        transform: translate(-50%, -50%) scale(1);
-      }
-      30% {
-        transform: translate(-50%, -50%) scale(1.08);
-      }
-      100% {
-        transform: translate(-50%, -50%) scale(1);
-      }
+      0% { transform: translate(-50%, -50%) scale(1); }
+      30% { transform: translate(-50%, -50%) scale(1.08); }
+      100% { transform: translate(-50%, -50%) scale(1); }
     }
 
-    /* =========================================================
-   アルバム曲専用演出（カウントなし・暗転スクリーン・放射状ひび割れ＆光漏れ・ジャケット提示）
-========================================================= */
-.live-overlay.is-album-mode .stage-wide-monitor {
-  background: radial-gradient(circle at 50% 50%, rgba(3, 5, 11, 0.98) 0%, rgba(0, 1, 3, 1) 100%);
-  box-shadow:
-    0 0 24px rgba(0, 0, 0, 0.94),
-    0 18px 40px rgba(0, 0, 0, 0.96),
-    inset 0 0 44px rgba(0, 0, 0, 0.98);
-}
+    /* アルバム曲専用演出 */
+    .live-overlay.is-album-mode .stage-wide-monitor {
+      background: radial-gradient(circle at 50% 50%, rgba(3, 5, 11, 0.98) 0%, rgba(0, 1, 3, 1) 100%);
+      box-shadow:
+        0 0 24px rgba(0, 0, 0, 0.94),
+        0 18px 40px rgba(0, 0, 0, 0.96),
+        inset 0 0 44px rgba(0, 0, 0, 0.98);
+    }
+    .live-overlay.is-album-mode .stage-wide-monitor::before,
+    .live-overlay.is-album-mode .monitor-inner-ring,
+    .live-overlay.is-album-mode .metallic-count-num {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
 
-/* アルバム曲時はカウント数字・リング・スキャン線を抑えて暗転＆ヒビを際立たせる */
-.live-overlay.is-album-mode .stage-wide-monitor::before,
-.live-overlay.is-album-mode .monitor-inner-ring,
-.live-overlay.is-album-mode .metallic-count-num {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-}
+    .album-light-leak {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.72);
+      mix-blend-mode: screen;
+      background: radial-gradient(circle at 52% 48%, rgba(255, 255, 255, 0.72) 0%, var(--leak-color, rgba(253, 224, 71, 0.55)) 32%, transparent 72%);
+      transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .live-overlay.is-album-mode .album-light-leak { display: block; }
+    .live-overlay.crack-step-1 .album-light-leak { opacity: 0.28; transform: scale(0.84); }
+    .live-overlay.crack-step-2 .album-light-leak { opacity: 0.58; transform: scale(0.98); }
+    .live-overlay.crack-step-3 .album-light-leak { opacity: 0.92; transform: scale(1.14); }
 
-.album-light-leak {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(0.72);
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at 52% 48%, rgba(255, 255, 255, 0.72) 0%, var(--leak-color, rgba(253, 224, 71, 0.55)) 32%, transparent 72%);
-  transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
+    .album-crack-layer {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .live-overlay.is-album-mode .album-crack-layer { display: block; }
 
-.live-overlay.is-album-mode .album-light-leak {
-  display: block;
-}
+    .album-crack-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
 
-.live-overlay.crack-step-1 .album-light-leak {
-  opacity: 0.28;
-  transform: scale(0.84);
-}
+    .crack-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      opacity: 0;
+      transition: stroke-dashoffset 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease;
+    }
+    .crack-path.core {
+      stroke: #ffffff;
+      stroke-width: var(--cr-w, 1.8);
+      filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 11px var(--crack-glow, #fde047));
+    }
+    .crack-path.shard-edge {
+      stroke: var(--crack-glow, #fde047);
+      stroke-width: calc(var(--cr-w, 1.8) * 1.9);
+      opacity: 0;
+      filter: blur(1.4px);
+    }
 
-.live-overlay.crack-step-2 .album-light-leak {
-  opacity: 0.58;
-  transform: scale(0.98);
-}
+    .live-overlay.crack-step-1 .crack-tier-1 .crack-path.core { stroke-dashoffset: 0; opacity: 0.96; }
+    .live-overlay.crack-step-1 .crack-tier-1 .crack-path.shard-edge { stroke-dashoffset: 0; opacity: 0.52; }
 
-.live-overlay.crack-step-3 .album-light-leak {
-  opacity: 0.92;
-  transform: scale(1.14);
-}
+    .live-overlay.crack-step-2 .crack-tier-1 .crack-path.core,
+    .live-overlay.crack-step-2 .crack-tier-2 .crack-path.core { stroke-dashoffset: 0; opacity: 1; }
+    .live-overlay.crack-step-2 .crack-tier-1 .crack-path.shard-edge,
+    .live-overlay.crack-step-2 .crack-tier-2 .crack-path.shard-edge { stroke-dashoffset: 0; opacity: 0.68; }
 
-.album-crack-layer {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  overflow: hidden;
-}
+    .live-overlay.crack-step-3 .crack-tier-1 .crack-path.core,
+    .live-overlay.crack-step-3 .crack-tier-2 .crack-path.core,
+    .live-overlay.crack-step-3 .crack-tier-3 .crack-path.core { stroke-dashoffset: 0; opacity: 1; }
+    .live-overlay.crack-step-3 .crack-tier-1 .crack-path.shard-edge,
+    .live-overlay.crack-step-3 .crack-tier-2 .crack-path.shard-edge,
+    .live-overlay.crack-step-3 .crack-tier-3 .crack-path.shard-edge { stroke-dashoffset: 0; opacity: 0.85; }
 
-.live-overlay.is-album-mode .album-crack-layer {
-  display: block;
-}
+    .album-jacket-reveal {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      align-items: center;
+      justify-content: center;
+      background: #05070f;
+      opacity: 0;
+      transform: scale(0.84);
+      transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .live-overlay.is-album-mode .album-jacket-reveal {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #03050b;
+      overflow: hidden;
+    }
+    .live-overlay.is-album-mode .album-jacket-img {
+      display: block;
+      height: 100% !important;
+      width: auto !important;
+      max-width: none !important;
+      max-height: 100% !important;
+      aspect-ratio: auto !important;
+      object-fit: contain;
+    }
+    .live-overlay.jacket-revealed .album-jacket-reveal {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 28px var(--leak-color, rgba(253, 224, 71, 0.65));
+    }
+    .live-overlay.jacket-revealed .album-crack-layer,
+    .live-overlay.jacket-revealed .album-light-leak {
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
 
-.album-crack-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
+    .album-jacket-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .album-jacket-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 30%, var(--jacket-accent, rgba(255, 77, 141, 0.38)), rgba(10, 13, 24, 0.96) 80%);
+    }
+    .album-jacket-fallback-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #fde047;
+      text-transform: uppercase;
+    }
+    .album-jacket-fallback-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-.crack-path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  opacity: 0;
-  transition: stroke-dashoffset 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease;
-}
-
-.crack-path.core {
-  stroke: #ffffff;
-  stroke-width: var(--cr-w, 1.8);
-  filter:
-    drop-shadow(0 0 4px #ffffff)
-    drop-shadow(0 0 11px var(--crack-glow, #fde047));
-}
-
-.crack-path.shard-edge {
-  stroke: var(--crack-glow, #fde047);
-  stroke-width: calc(var(--cr-w, 1.8) * 1.9);
-  opacity: 0;
-  filter: blur(1.4px);
-}
-
-/* 1段階目：中心の衝撃点から主な放射クラックが走る */
-.live-overlay.crack-step-1 .crack-tier-1 .crack-path.core {
-  stroke-dashoffset: 0;
-  opacity: 0.96;
-}
-.live-overlay.crack-step-1 .crack-tier-1 .crack-path.shard-edge {
-  stroke-dashoffset: 0;
-  opacity: 0.52;
-}
-
-/* 2段階目：枝分かれ＆クロスするガラス亀裂が広がる */
-.live-overlay.crack-step-2 .crack-tier-1 .crack-path.core,
-.live-overlay.crack-step-2 .crack-tier-2 .crack-path.core {
-  stroke-dashoffset: 0;
-  opacity: 1;
-}
-.live-overlay.crack-step-2 .crack-tier-1 .crack-path.shard-edge,
-.live-overlay.crack-step-2 .crack-tier-2 .crack-path.shard-edge {
-  stroke-dashoffset: 0;
-  opacity: 0.68;
-}
-
-/* 3段階目：細かい破片ラインまで全面に走って光が溢れる */
-.live-overlay.crack-step-3 .crack-tier-1 .crack-path.core,
-.live-overlay.crack-step-2 .crack-tier-2 .crack-path.core,
-.live-overlay.crack-step-3 .crack-tier-2 .crack-path.core,
-.live-overlay.crack-step-3 .crack-tier-3 .crack-path.core {
-  stroke-dashoffset: 0;
-  opacity: 1;
-}
-.live-overlay.crack-step-3 .crack-tier-1 .crack-path.shard-edge,
-.live-overlay.crack-step-3 .crack-tier-2 .crack-path.shard-edge,
-.live-overlay.crack-step-3 .crack-tier-3 .crack-path.shard-edge {
-  stroke-dashoffset: 0;
-  opacity: 0.85;
-}
-
-/* ズーム直前：暗転＆ひび割れスクリーンが割れてジャケット写真が提示される */
-.album-jacket-reveal {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  align-items: center;
-  justify-content: center;
-  background: #05070f;
-  opacity: 0;
-  transform: scale(0.84);
-  transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.live-overlay.is-album-mode .album-jacket-reveal {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #03050b;
-  overflow: hidden;
-}
-
-.live-overlay.is-album-mode .album-jacket-img {
-  display: block;
-  height: 100% !important;
-  width: auto !important;
-  max-width: none !important;
-  max-height: 100% !important;
-  aspect-ratio: auto !important;
-  object-fit: contain;
-}
-.live-overlay.jacket-revealed .album-jacket-reveal {
-  opacity: 1;
-  transform: scale(1);
-  box-shadow: 0 0 28px var(--leak-color, rgba(253, 224, 71, 0.65));
-}
-
-.live-overlay.jacket-revealed .album-crack-layer,
-.live-overlay.jacket-revealed .album-light-leak {
-  opacity: 0;
-  transition: opacity 0.16s ease;
-}
-
-.album-jacket-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.album-jacket-fallback {
-  width: 100%;
-  height: 100%;
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  text-align: center;
-  background: radial-gradient(circle at 50% 30%, var(--jacket-accent, rgba(255, 77, 141, 0.38)), rgba(10, 13, 24, 0.96) 80%);
-}
-
-.album-jacket-fallback-label {
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #fde047;
-  text-transform: uppercase;
-}
-
-.album-jacket-fallback-title {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-    /* =========================================================
-       ライトモード（オフホワイト方眼 × 高コントラスト文字）
-    ========================================================= */
+    /* ライトモード */
     body.light-mode {
       background-color: #f5f3ef;
       background-image:
@@ -3603,25 +3427,10 @@
       background-size: 24px 24px, 24px 24px;
       color: #1e293b;
     }
-
-    body.light-mode .ambient-orb {
-      opacity: 0.08;
-    }
-
-    body.light-mode .header-sub {
-      color: #64748b;
-    }
-
-    body.light-mode h1 {
-      color: #0f172a;
-      text-shadow: none;
-    }
-
-    body.light-mode .theme-toggle-btn {
-      color: #1e293b;
-    }
-
-    /* パネル・カード・結果カード */
+    body.light-mode .ambient-orb { opacity: 0.08; }
+    body.light-mode .header-sub { color: #64748b; }
+    body.light-mode h1 { color: #0f172a; text-shadow: none; }
+    body.light-mode .theme-toggle-btn { color: #1e293b; }
     body.light-mode .panel,
     body.light-mode .album-page-card,
     body.light-mode .result-card {
@@ -3630,17 +3439,13 @@
       border-color: rgba(30, 41, 59, 0.14);
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
-
     body.light-mode .result-card.is-original {
       background: linear-gradient(165deg, #fffdf7 0%, #ffffff 55%, #f8fafc 100%);
     }
-
     body.light-mode .top-fav-showcase {
       background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       color: #1e293b;
-      box-shadow:
-        0 0 24px var(--fav-glow, rgba(15, 23, 42, 0.12)),
-        0 8px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 0 24px var(--fav-glow, rgba(15, 23, 42, 0.12)), 0 8px 20px rgba(15, 23, 42, 0.06);
     }
     body.light-mode .top-fav-showcase.is-original {
       background: linear-gradient(155deg, #fffdf5 0%, #fdf2f8 55%, #ffffff 100%);
@@ -3652,10 +3457,7 @@
     body.light-mode .daily-pick-title,
     body.light-mode .new-song-title,
     body.light-mode .creator-name-txt,
-    body.light-mode .stamp-name {
-      color: #0f172a;
-    }
-
+    body.light-mode .stamp-name { color: #0f172a; }
     body.light-mode .section-sub,
     body.light-mode .unexplored-pill,
     body.light-mode .song-meta,
@@ -3670,18 +3472,12 @@
     body.light-mode .field-label,
     body.light-mode .switch-row-desc,
     body.light-mode .history-page-indicator,
-    body.light-mode .batch-setlist-info {
-      color: #475569;
-    }
-
+    body.light-mode .batch-setlist-info { color: #475569; }
     body.light-mode .unexplored-pill strong,
     body.light-mode .discovery-numbers strong,
     body.light-mode .album-stat-val,
     body.light-mode .switch-row-title,
-    body.light-mode .modal-title {
-      color: #0f172a;
-    }
-
+    body.light-mode .modal-title { color: #0f172a; }
     body.light-mode .top-fav-empty,
     body.light-mode .daily-pick-card,
     body.light-mode .new-song-card,
@@ -3694,14 +3490,9 @@
       border-color: rgba(30, 41, 59, 0.12);
       color: #1e293b;
     }
-
     body.light-mode .daily-pick-card:hover,
     body.light-mode .new-song-card.is-discovered:hover,
-    body.light-mode .track-item:hover {
-      background: #f1f5f9;
-    }
-
-    /* ボタン・チップ・入力欄 */
+    body.light-mode .track-item:hover { background: #f1f5f9; }
     body.light-mode .ghost-btn,
     body.light-mode .clear-filter-btn,
     body.light-mode .tool-chip-btn,
@@ -3715,36 +3506,24 @@
     }
     body.light-mode .ghost-btn:hover,
     body.light-mode .tool-chip-btn:hover,
-    body.light-mode .secondary-btn:hover {
-      background: #e7e5df;
-      color: #0f172a;
-    }
-
+    body.light-mode .secondary-btn:hover { background: #e7e5df; color: #0f172a; }
     body.light-mode .setlist-pill.active {
       background: linear-gradient(135deg, #ff4d8d 0%, #8b3dff 100%);
       color: #ffffff;
       border-color: transparent;
     }
-
-    /* 確定チケットボタン＆10曲カウントドット（イエローゴールド統一） */
     body.light-mode .pity-ticket-entry-btn {
       background: #fef9c3;
       color: #854d0e;
       border-color: rgba(202, 138, 4, 0.45);
       box-shadow: 0 4px 12px rgba(202, 138, 4, 0.16);
     }
-
-    body.light-mode .pity-dot {
-      background: #e2e8f0;
-      border-color: #cbd5e1;
-    }
-
+    body.light-mode .pity-dot { background: #e2e8f0; border-color: #cbd5e1; }
     body.light-mode .pity-dot.lit {
       background: radial-gradient(circle at 35% 35%, #fef9c3 0%, #facc15 55%, #eab308 100%);
       border-color: #ca8a04;
       box-shadow: 0 0 8px rgba(250, 204, 21, 0.72), 0 1px 2px rgba(161, 98, 7, 0.35);
     }
-
     body.light-mode .search-input,
     body.light-mode .hist-filter-select,
     body.light-mode .album-page-select,
@@ -3755,168 +3534,51 @@
       color: #0f172a;
       border-color: rgba(30, 41, 59, 0.2);
     }
-
-    body.light-mode .badge-cover {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    body.light-mode .youtube-link {
-      background: #1e293b;
-      color: #ffffff;
-      border-color: #1e293b;
-    }
-    body.light-mode .youtube-link:hover {
-      background: #0f172a;
-      color: #ffffff;
-    }
-
-    body.light-mode .report-link-btn {
-      background: #ffe4e6;
-      border-color: rgba(244, 63, 94, 0.45);
-      color: #be123c;
-    }
-
-    body.light-mode .progress-track {
-      background: rgba(15, 23, 42, 0.1);
-    }
-
-    body.light-mode .history-subtabs {
-      background: #efede8;
-      border-color: rgba(30, 41, 59, 0.12);
-    }
-    body.light-mode .history-subtab-btn {
-      color: #475569;
-    }
-    body.light-mode .history-subtab-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-    }
-
+    body.light-mode .badge-cover { background: #e2e8f0; color: #1e293b; }
+    body.light-mode .youtube-link { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+    body.light-mode .youtube-link:hover { background: #0f172a; color: #ffffff; }
+    body.light-mode .report-link-btn { background: #ffe4e6; border-color: rgba(244, 63, 94, 0.45); color: #be123c; }
+    body.light-mode .progress-track { background: rgba(15, 23, 42, 0.1); }
+    body.light-mode .history-subtabs { background: #efede8; border-color: rgba(30, 41, 59, 0.12); }
+    body.light-mode .history-subtab-btn { color: #475569; }
+    body.light-mode .history-subtab-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
     body.light-mode .album-stamp-counter,
-    body.light-mode .creator-group-tag {
-      background: rgba(15, 23, 42, 0.07);
-      color: #334155;
-    }
-
-    body.light-mode .stamp-badge-card {
-      background: rgba(255, 255, 255, 0.72);
-      border-color: rgba(30, 41, 59, 0.2);
-    }
-    body.light-mode .stamp-badge-card.unlocked {
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-    }
-
-    /* モーダル */
-    body.light-mode .modal-card {
-      background: #ffffff;
-      color: #1e293b;
-      border-color: rgba(30, 41, 59, 0.16);
-      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
-    }
-    body.light-mode .modal-close {
-      color: #475569;
-    }
-    body.light-mode .modal-close:hover {
-      color: #0f172a;
-    }
+    body.light-mode .creator-group-tag { background: rgba(15, 23, 42, 0.07); color: #334155; }
+    body.light-mode .stamp-badge-card { background: rgba(255, 255, 255, 0.72); border-color: rgba(30, 41, 59, 0.2); }
+    body.light-mode .stamp-badge-card.unlocked { background: #ffffff; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    body.light-mode .modal-card { background: #ffffff; color: #1e293b; border-color: rgba(30, 41, 59, 0.16); box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18); }
+    body.light-mode .modal-close { color: #475569; }
+    body.light-mode .modal-close:hover { color: #0f172a; }
     body.light-mode .switch-row,
     body.light-mode .picker-item,
     body.light-mode .deco-choice-btn,
     body.light-mode .filter-group-chip,
-    body.light-mode .report-reason-opt {
-      background: #f8f7f4;
-      color: #1e293b;
-      border-color: rgba(30, 41, 59, 0.16);
-    }
-
-    /* 下部ナビゲーション */
-    body.light-mode .bottom-nav {
-      background: rgba(255, 255, 255, 0.94);
-      border-top-color: rgba(30, 41, 59, 0.12);
-    }
-    body.light-mode .nav-item {
-      background: transparent;
-      color: #64748b;
-    }
-    body.light-mode .nav-item.active {
-      background: #fce7f3;
-      border-color: rgba(244, 114, 182, 0.45);
-      color: #0f172a;
-    }
-
-    /* ホームチケットの左右の縁・半円切り込みの縁取りを統一してくっきり表示 */
-    body.light-mode #ticketDrawBtn {
-      --ticket-border: rgba(131, 24, 67, 0.42);
-    }
-    body.light-mode .ticket-main {
-      border-color: var(--ticket-border, rgba(30, 41, 59, 0.35));
-    }
+    body.light-mode .report-reason-opt { background: #f8f7f4; color: #1e293b; border-color: rgba(30, 41, 59, 0.16); }
+    body.light-mode .bottom-nav { background: rgba(255, 255, 255, 0.94); border-top-color: rgba(30, 41, 59, 0.12); }
+    body.light-mode .nav-item { background: transparent; color: #64748b; }
+    body.light-mode .nav-item.active { background: #fce7f3; border-color: rgba(244, 114, 182, 0.45); color: #0f172a; }
+    body.light-mode #ticketDrawBtn { --ticket-border: rgba(131, 24, 67, 0.42); }
+    body.light-mode .ticket-main { border-color: var(--ticket-border, rgba(30, 41, 59, 0.35)); }
     body.light-mode .ticket-stub,
-    body.light-mode .stub-card {
-      border-color: var(--ticket-border, rgba(30, 41, 59, 0.35));
-    }
-    body.light-mode .ticket-stub {
-      border-left-color: rgba(255, 255, 255, 0.65);
-    }
-
+    body.light-mode .stub-card { border-color: var(--ticket-border, rgba(30, 41, 59, 0.35)); }
+    body.light-mode .ticket-stub { border-left-color: rgba(255, 255, 255, 0.65); }
     body.light-mode .discovery-numbers,
     body.light-mode .comp-row-top,
     body.light-mode .album-page-heading,
-    body.light-mode .creator-card-sub span {
-      color: #1e293b !important;
-    }
-
+    body.light-mode .creator-card-sub span { color: #1e293b !important; }
     body.light-mode .hist-filter-select.is-active,
-    body.light-mode .ghost-btn.is-filtered {
-      background: #ffe4e6;
-      border-color: rgba(244, 63, 94, 0.55);
-      color: #be123c;
-    }
-
-    body.light-mode .batch-setlist-bar {
-      background: #f0f9ff;
-      border-color: rgba(14, 165, 233, 0.35);
-    }
-    body.light-mode .batch-setlist-btn {
-      background: #e0f2fe;
-      border-color: rgba(2, 132, 199, 0.45);
-      color: #0369a1;
-    }
-
-    /* ガチャ演出・VIPルーム・SPECIAL画面はダーク固定 */
+    body.light-mode .ghost-btn.is-filtered { background: #ffe4e6; border-color: rgba(244, 63, 94, 0.55); color: #be123c; }
+    body.light-mode .batch-setlist-bar { background: #f0f9ff; border-color: rgba(14, 165, 233, 0.35); }
+    body.light-mode .batch-setlist-btn { background: #e0f2fe; border-color: rgba(2, 132, 199, 0.45); color: #0369a1; }
     body.light-mode #liveOverlay,
     body.light-mode #specialScreen,
     body.light-mode #vipRoomScreen,
-    body.light-mode #entranceOverlay {
-      color: #f8fafc;
-    }
-
-    /* 履歴：ランダム10曲バーの視認性改善 */
-    body.light-mode #historyRandom10Bar {
-      background: #fdf2f8 !important;
-      border-color: rgba(219, 39, 119, 0.35) !important;
-    }
-    body.light-mode #historyRandom10Text {
-      color: #831843 !important;
-    }
-    body.light-mode #historyRandom10Bar .batch-setlist-btn {
-      background: #fbcfe8 !important;
-      border-color: rgba(190, 24, 93, 0.5) !important;
-      color: #831843 !important;
-    }
-
-    /* MY #1 FAVORITE バッジのライトモード調整 */
-    body.light-mode .top-fav-showcase .badge {
-      border: 1px solid rgba(15, 23, 42, 0.14);
-    }
-
-    /* ライトモード：セトリをシェアボタンの確実な表示＆視認性 */
-    body.light-mode .setlist-action-bar {
-      display: grid !important;
-    }
+    body.light-mode #entranceOverlay { color: #f8fafc; }
+    body.light-mode #historyRandom10Bar { background: #fdf2f8 !important; border-color: rgba(219, 39, 119, 0.35) !important; }
+    body.light-mode #historyRandom10Text { color: #831843 !important; }
+    body.light-mode #historyRandom10Bar .batch-setlist-btn { background: #fbcfe8 !important; border-color: rgba(190, 24, 93, 0.5) !important; color: #831843 !important; }
+    body.light-mode .top-fav-showcase .badge { border: 1px solid rgba(15, 23, 42, 0.14); }
+    body.light-mode .setlist-action-bar { display: grid !important; }
     body.light-mode .share-outline-btn {
       display: flex !important;
       background: #ffffff !important;
@@ -3926,38 +3588,24 @@
       visibility: visible !important;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    body.light-mode .share-outline-btn:hover:not(:disabled) {
-      background: #f1f5f9 !important;
-    }
-    body.light-mode .share-outline-btn:disabled {
-      opacity: 0.45 !important;
-    }
+    body.light-mode .share-outline-btn:hover:not(:disabled) { background: #f1f5f9 !important; }
+    body.light-mode .share-outline-btn:disabled { opacity: 0.45 !important; }
 
-    /* ライトモード時の王冠：遅延なしで即反映＆影を抑えてクッキリ表示 */
     @keyframes crownFloatingLightSharp {
-      0%, 100% {
-        transform: translateY(0px);
-        filter: brightness(1.04) saturate(1.15);
-      }
-      50% {
-        transform: translateY(-2px);
-        filter: brightness(1.08) saturate(1.2);
-      }
+      0%, 100% { transform: translateY(0px); filter: brightness(1.04) saturate(1.15); }
+      50% { transform: translateY(-2px); filter: brightness(1.08) saturate(1.2); }
     }
-
-    /* ライトモード時の王冠（通常は浮遊モーション） */
     body.light-mode .vip-crown-btn.show .vip-crown-inner {
-      animation: crownFloatingLightSharp 3.2s ease-in-out infinite !important;
+      animation:
+        crownPopReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        crownFloatingLightSharp 3.2s ease-in-out 0.65s infinite !important;
     }
-
-    /* ダーク→ライト切替直後の0.65s間：登場モーションを先に再生 */
     body.light-mode .vip-crown-btn.show .vip-crown-inner.is-light-entering {
       animation:
         crownPopReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
         crownFloatingGlow 3.2s ease-in-out 0.65s infinite !important;
     }
 
-    /* テーマ切替時：テーマ切替アイコン以外の要素はトランジションを0sにして即座に反映 */
     body.is-theme-switching,
     body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *),
     body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *)::before,
@@ -3966,135 +3614,55 @@
       transition-delay: 0s !important;
     }
 
-    /* =========================================================
-       テーマ切替アイコン（太陽5本光線 ⇄ 三日月＆星）
-       ダーク ⇄ ライト どちら向きでもモーションが途切れない設計
-    ========================================================= */
-    .theme-toggle-btn {
-      width: 40px;
-      height: 36px;
-      border: none;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.16s ease;
-    }
-    .theme-toggle-btn:active {
-      transform: scale(0.92);
-    }
-    .theme-toggle-svg {
-      width: 34px;
-      height: 34px;
-      overflow: visible;
-      display: block;
-    }
-
+    .theme-toggle-svg { width: 34px; height: 34px; overflow: visible; display: block; }
     .theme-sun-group,
     .theme-moon-group {
       transform-origin: 50px 56px;
       will-change: transform, opacity;
-      transition:
-        transform 0.52s cubic-bezier(0.34, 1.36, 0.64, 1),
-        opacity 0.34s ease;
+      transition: transform 0.52s cubic-bezier(0.34, 1.36, 0.64, 1), opacity 0.34s ease;
     }
     .theme-sun-ray-wrap {
       transform-origin: 50px 56px;
       will-change: transform, opacity;
-      transition:
-        transform 0.44s cubic-bezier(0.34, 1.4, 0.64, 1),
-        opacity 0.3s ease;
+      transition: transform 0.44s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease;
     }
     .theme-moon-star {
       transform-box: fill-box;
       transform-origin: center;
       will-change: transform, opacity;
-      transition:
-        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.3s ease;
+      transition: transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
     }
 
-    /* ダークモード時（太陽が昇り、月＆星が沈む） */
-    body:not(.light-mode) .theme-sun-group {
-      transform: translateY(0px) scale(1);
-      opacity: 1;
-      transition-delay: 0.08s, 0.06s;
-    }
-    body:not(.light-mode) .theme-sun-ray-wrap {
-      transform: scale(1);
-      opacity: 1;
-    }
+    body:not(.light-mode) .theme-sun-group { transform: translateY(0px) scale(1); opacity: 1; transition-delay: 0.08s, 0.06s; }
+    body:not(.light-mode) .theme-sun-ray-wrap { transform: scale(1); opacity: 1; }
     body:not(.light-mode) .theme-sun-ray-wrap.r1 { transition-delay: 0.12s; }
     body:not(.light-mode) .theme-sun-ray-wrap.r2 { transition-delay: 0.16s; }
     body:not(.light-mode) .theme-sun-ray-wrap.r3 { transition-delay: 0.2s; }
     body:not(.light-mode) .theme-sun-ray-wrap.r4 { transition-delay: 0.16s; }
     body:not(.light-mode) .theme-sun-ray-wrap.r5 { transition-delay: 0.12s; }
+    body:not(.light-mode) .theme-moon-group { transform: translateY(28px) scale(0.78); opacity: 0; transition-delay: 0s, 0s; }
+    body:not(.light-mode) .theme-moon-star { transform: scale(0) rotate(-30deg); opacity: 0; transition-delay: 0s, 0s; }
 
-    body:not(.light-mode) .theme-moon-group {
-      transform: translateY(28px) scale(0.78);
-      opacity: 0;
-      transition-delay: 0s, 0s;
-    }
-    body:not(.light-mode) .theme-moon-star {
-      transform: scale(0) rotate(-30deg);
-      opacity: 0;
-      transition-delay: 0s, 0s;
-    }
-
-    /* ライトモード時（太陽が沈み、月＆星が昇る） */
-    body.light-mode .theme-sun-group {
-      transform: translateY(28px) scale(0.78);
-      opacity: 0;
-      transition-delay: 0s, 0s;
-    }
-    body.light-mode .theme-sun-ray-wrap {
-      transform: scale(0.4);
-      opacity: 0;
-      transition-delay: 0s, 0s;
-    }
-    body.light-mode .theme-moon-group {
-      transform: translateY(0px) scale(1);
-      opacity: 1;
-      transition-delay: 0.08s, 0.06s;
-    }
-    body.light-mode .theme-moon-star {
-      transform: scale(1) rotate(0deg);
-      opacity: 1;
-    }
+    body.light-mode .theme-sun-group { transform: translateY(28px) scale(0.78); opacity: 0; transition-delay: 0s, 0s; }
+    body.light-mode .theme-sun-ray-wrap { transform: scale(0.4); opacity: 0; transition-delay: 0s, 0s; }
+    body.light-mode .theme-moon-group { transform: translateY(0px) scale(1); opacity: 1; transition-delay: 0.08s, 0.06s; }
+    body.light-mode .theme-moon-star { transform: scale(1) rotate(0deg); opacity: 1; }
     body.light-mode .theme-moon-star.s1 { transition-delay: 0.14s, 0.14s; }
     body.light-mode .theme-moon-star.s2 { transition-delay: 0.21s, 0.21s; }
     body.light-mode .theme-moon-star.s3 { transition-delay: 0.28s, 0.28s; }
 
-    .theme-water-bar {
-      fill: url(#themeSunWaterGrad);
-      transition: fill 0.28s ease;
-    }
-    body.light-mode .theme-water-bar {
-      fill: #1e293b;
-    }
+    .theme-water-bar { fill: url(#themeSunWaterGrad); transition: fill 0.28s ease; }
+    body.light-mode .theme-water-bar { fill: #1e293b; }
 
     @keyframes crownLightSwitchPop {
-      0% {
-        opacity: 0.35;
-        transform: scale(0.75) translateY(2px) rotate(-8deg);
-      }
-      55% {
-        opacity: 1;
-        transform: scale(1.08) translateY(-3px) rotate(2deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0px) rotate(0deg);
-      }
+      0% { opacity: 0.35; transform: scale(0.75) translateY(2px) rotate(-8deg); }
+      55% { opacity: 1; transform: scale(1.08) translateY(-3px) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) translateY(0px) rotate(0deg); }
     }
-
     body.light-mode .vip-crown-btn.show .vip-crown-inner.light-switch-motion {
       animation: crownLightSwitchPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     }
+
     /* アルバム曲用ジャケット枠＆縦4本サブスクボタン */
     .album-result-box {
       display: none;
@@ -4104,12 +3672,9 @@
       z-index: 1;
     }
     .result-card.is-album-track .video-wrapper,
-    .result-card.is-album-track #ytExternalLink {
-      display: none;
-    }
-    .result-card.is-album-track .album-result-box {
-      display: flex;
-    }
+    .result-card.is-album-track #ytExternalLink { display: none; }
+    .result-card.is-album-track .album-result-box { display: flex; }
+
     .album-result-cover-wrap {
       width: 100%;
       max-width: 280px;
@@ -4120,13 +3685,8 @@
       border: 1.5px solid rgba(255, 255, 255, 0.16);
       background: rgba(10, 13, 24, 0.9);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    } 
-    .album-result-cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
+    .album-result-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .album-result-cover-fallback {
       width: 100%;
       height: 100%;
@@ -4145,11 +3705,7 @@
       font-weight: 700;
       color: var(--text-sub);
     }
-    .streaming-stack-4 {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .streaming-stack-4 { display: flex; flex-direction: column; gap: 8px; }
     .streaming-bar-btn {
       display: flex;
       align-items: center;
@@ -4165,14 +3721,8 @@
       text-decoration: none;
       transition: transform 0.14s ease, background 0.14s ease, opacity 0.14s ease;
     }
-    .streaming-bar-btn:hover:not(.is-disabled) {
-      transform: translateY(-1px);
-      background: rgba(255, 255, 255, 0.14);
-    }
-    .streaming-bar-btn.is-disabled {
-      opacity: 0.38;
-      pointer-events: none;
-    }
+    .streaming-bar-btn:hover:not(.is-disabled) { transform: translateY(-1px); background: rgba(255, 255, 255, 0.14); }
+    .streaming-bar-btn.is-disabled { opacity: 0.38; pointer-events: none; }
     body.light-mode .streaming-bar-btn {
       background: #f8f7f4;
       color: #0f172a;
@@ -4194,37 +3744,29 @@
     <button id="themeToggleBtn" class="theme-toggle-btn" type="button" onclick="toggleThemeMode()" aria-label="テーマ切り替え">
       <svg class="theme-toggle-svg" viewBox="0 0 100 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <!-- 太陽グラデーション -->
           <linearGradient id="themeSunGrad" x1="20" y1="16" x2="80" y2="62" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#FDE047"/>
             <stop offset="50%" stop-color="#F59E0B"/>
             <stop offset="100%" stop-color="#EA580C"/>
           </linearGradient>
-          <!-- ダーク時の水平線＆波紋グラデーション -->
           <linearGradient id="themeSunWaterGrad" x1="12" y1="56" x2="88" y2="86" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#FACC15"/>
             <stop offset="55%" stop-color="#F59E0B"/>
             <stop offset="100%" stop-color="#EA580C"/>
           </linearGradient>
-          <!-- 三日月グラデーション -->
           <linearGradient id="themeMoonGrad" x1="34" y1="16" x2="66" y2="54" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#FEF9C3"/>
             <stop offset="55%" stop-color="#FACC15"/>
             <stop offset="100%" stop-color="#D97706"/>
           </linearGradient>
-          <!-- 水平線より上だけを表示するクリップ（昇り沈み演出用） -->
           <clipPath id="themeHorizonClip">
             <rect x="0" y="0" width="100" height="56"/>
           </clipPath>
         </defs>
 
-        <!-- 水平線より上のクリッピング領域 -->
         <g clip-path="url(#themeHorizonClip)">
-          <!-- 太陽グループ（半円＋5本の放射光線） -->
           <g class="theme-sun-group">
-            <!-- 半円アーチ -->
             <path d="M 31 56 A 19 19 0 0 1 69 56" stroke="url(#themeSunGrad)" stroke-width="5.2" stroke-linecap="butt" fill="none"/>
-            <!-- 5本の放射光線（-64°, -32°, 0°, +32°, +64°） -->
             <g class="theme-sun-ray-wrap r1">
               <g transform="translate(50,56) rotate(-64)">
                 <rect x="-2.4" y="-35.5" width="4.8" height="10.5" rx="1.6" fill="url(#themeSunGrad)"/>
@@ -4252,19 +3794,15 @@
             </g>
           </g>
 
-          <!-- 三日月＆星3つグループ -->
           <g class="theme-moon-group">
-            <!-- 三日月 -->
             <path d="M 52 17 C 40.5 18 33 27.5 34.5 39 C 36 50.5 46.5 57.5 58 55.5 C 63.5 54.5 68 51 70.5 46 C 63.5 49 55 46.5 50.5 40 C 46 33.5 47 24 52 17 Z"
                   fill="url(#themeMoonGrad)" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
-            <!-- 星 3つ -->
             <path class="theme-moon-star s1" d="M 24 31 L 25.6 35.4 L 30 37 L 25.6 38.6 L 24 43 L 22.4 38.6 L 18 37 L 22.4 35.4 Z" fill="#1e293b"/>
             <path class="theme-moon-star s2" d="M 73 16 L 75.3 22.7 L 82 25 L 75.3 27.3 L 73 34 L 70.7 27.3 L 64 25 L 70.7 22.7 Z" fill="#1e293b"/>
             <path class="theme-moon-star s3" d="M 63 32 L 64.2 35.3 L 67.5 36.5 L 64.2 37.7 L 63 41 L 61.8 37.7 L 58.5 36.5 L 61.8 35.3 Z" fill="#1e293b"/>
           </g>
         </g>
 
-        <!-- 水平線＆波紋3本（常時表示） -->
         <rect class="theme-water-bar" x="10" y="55" width="80" height="4.8" rx="2.4"/>
         <rect class="theme-water-bar" x="21" y="63.5" width="58" height="4.6" rx="2.3"/>
         <rect class="theme-water-bar" x="30" y="72" width="40" height="4.6" rx="2.3"/>
@@ -4594,7 +4132,6 @@
             <option value="A:メガネアオ">メガネアオ</option>
             <option value="A:しぶらいん">しぶらいん</option>
             <option value="A:かんパリ。">かんパリ。</option>
-            
           </optgroup>
         </select>
 
@@ -5061,7 +4598,6 @@
             <option value="A:メガネアオ">メガネアオ</option>
             <option value="A:しぶらいん">しぶらいん</option>
             <option value="A:かんパリ。">かんパリ。</option>
-            
           </optgroup>
         </select>
       </div>
@@ -5117,59 +4653,41 @@
         <div class="album-light-leak" id="albumLightLeak"></div>
         <div class="album-crack-layer" id="albumCrackLayer">
           <svg class="album-crack-svg" viewBox="0 0 360 202.5" preserveAspectRatio="none" aria-hidden="true">
-            <!-- 第1段階：中心衝撃点からのメイン放射クラック -->
             <g class="crack-tier-1">
               <path class="crack-path shard-edge" style="--cr-w:1.6;" d="M188,98 L166,76 L112,34 L48,8"/>
               <path class="crack-path core" style="--cr-w:1.8;" d="M188,98 L166,76 L112,34 L48,8"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.5;" d="M188,98 L216,72 L274,36 L338,10"/>
               <path class="crack-path core" style="--cr-w:1.7;" d="M188,98 L216,72 L274,36 L338,10"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.6;" d="M188,98 L156,114 L94,148 L22,188"/>
               <path class="crack-path core" style="--cr-w:1.8;" d="M188,98 L156,114 L94,148 L22,188"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.5;" d="M188,98 L222,122 L286,162 L346,194"/>
               <path class="crack-path core" style="--cr-w:1.7;" d="M188,98 L222,122 L286,162 L346,194"/>
             </g>
-
-            <!-- 第2段階：枝分かれ＆ガラス破片の折れ線 -->
             <g class="crack-tier-2">
               <path class="crack-path shard-edge" style="--cr-w:1.3;" d="M188,98 L184,54 L194,16 L202,0"/>
               <path class="crack-path core" style="--cr-w:1.4;" d="M188,98 L184,54 L194,16 L202,0"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.3;" d="M188,98 L138,96 L74,92 L6,102"/>
               <path class="crack-path core" style="--cr-w:1.4;" d="M188,98 L138,96 L74,92 L6,102"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.25;" d="M188,98 L244,98 L306,90 L356,82"/>
               <path class="crack-path core" style="--cr-w:1.35;" d="M188,98 L244,98 L306,90 L356,82"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.3;" d="M188,98 L182,142 L172,180 L160,202"/>
               <path class="crack-path core" style="--cr-w:1.4;" d="M188,98 L182,142 L172,180 L160,202"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.1;" d="M166,76 L146,84 L126,72"/>
               <path class="crack-path core" style="--cr-w:1.15;" d="M166,76 L146,84 L126,72"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.1;" d="M216,72 L238,84 L264,74"/>
               <path class="crack-path core" style="--cr-w:1.15;" d="M216,72 L238,84 L264,74"/>
             </g>
-
-            <!-- 第3段階：細かい亀裂＆破片クロスライン -->
             <g class="crack-tier-3">
               <path class="crack-path shard-edge" style="--cr-w:0.95;" d="M112,34 L128,18 L116,4"/>
               <path class="crack-path core" style="--cr-w:1.0;" d="M112,34 L128,18 L116,4"/>
-
               <path class="crack-path shard-edge" style="--cr-w:0.95;" d="M274,36 L256,20 L272,4"/>
               <path class="crack-path core" style="--cr-w:1.0;" d="M274,36 L256,20 L272,4"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.0;" d="M156,114 L132,122 L114,154 L96,198"/>
               <path class="crack-path core" style="--cr-w:1.05;" d="M156,114 L132,122 L114,154 L96,198"/>
-
               <path class="crack-path shard-edge" style="--cr-w:1.0;" d="M222,122 L246,134 L266,168 L286,200"/>
               <path class="crack-path core" style="--cr-w:1.05;" d="M222,122 L246,134 L266,168 L286,200"/>
-
               <path class="crack-path shard-edge" style="--cr-w:0.9;" d="M138,96 L122,114 L92,116"/>
               <path class="crack-path core" style="--cr-w:0.95;" d="M138,96 L122,114 L92,116"/>
-
               <path class="crack-path shard-edge" style="--cr-w:0.9;" d="M244,98 L264,116 L296,120"/>
               <path class="crack-path core" style="--cr-w:0.95;" d="M244,98 L264,116 L296,120"/>
             </g>
@@ -5191,7 +4709,15 @@
     </div>
   </div>
 
-  <script>
+<script>
+    const SHEET_CSV_URLS = [
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=1003&single=true&output=csv'
+      // 必要に応じて「アルバム曲マスタ」の公開CSV URLをここに追記
+    ];
+
+    const GAS_REPORT_API_URL = 'https://script.google.com/macros/s/AKfycbxE0rx_0D6CzItKQrvlcvcawDCkmiFAsY-prA_r463Ocde0zMbJK0s2fWabKfbPLSd78Q/exec';
+
     const OLD_FAV_KEY = 'stpr_gacha_favorites_v1';
     const SETLISTS_KEY = 'stpr_gacha_setlists_v2';
     const HISTORY_KEY = 'stpr_gacha_history_v2';
@@ -5201,7 +4727,7 @@
     const DRAW_COUNT_KEY = 'stpr_gacha_draw_count_v1';
     const PINNED_CREATORS_KEY = 'stpr_gacha_pinned_creators_v1';
     const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
-    const BUNDLE_CACHE_KEY = 'stpr_gacha_bundle_cache_v4';
+    const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v3';
 
     /* 確定チケット（10連天井）設定 */
     const PITY_STATE_KEY = 'stpr_gacha_pity_v1';
@@ -5303,21 +4829,311 @@
         updateFilterPreviewCount();
       }
 
-      google.script.run
-        .withSuccessHandler(function(bundle) {
+      loadBundleFromGoogleSheetsCsv()
+        .then(function(bundle) {
           cachedBundle = bundle;
           saveJson(BUNDLE_CACHE_KEY, bundle);
           initRandom10MemberOptions();
           renderAll();
           updateFilterPreviewCount();
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           if (!cachedBundle) {
             showError('楽曲データの読み込みに失敗しました: ' + err.message);
           }
-        })
-        .getGachaBundleCached();
+        });
     });
+
+    async function postToGasApi(payload) {
+      const res = await fetch(GAS_REPORT_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status);
+      }
+      return await res.json();
+    }
+
+    function parseCsvRows(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell);
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function findHeaderIndex(headers, candidates, fallbackIndex) {
+      for (let i = 0; i < candidates.length; i++) {
+        const idx = headers.indexOf(candidates[i]);
+        if (idx !== -1) return idx;
+      }
+      return typeof fallbackIndex === 'number' ? fallbackIndex : -1;
+    }
+
+    function isRowInactive(row, colActive) {
+      if (colActive === -1 || colActive >= row.length) return false;
+      const act = String(row[colActive] || '').trim().toUpperCase();
+      return act === 'FALSE' || act === '0' || act === '無効';
+    }
+
+    function extractSheetSongFromRow(row, headers, isAlbumSheet) {
+      if (!row || row.length < 4) return null;
+
+      const colPosted = findHeaderIndex(headers, ['posted_at', 'リリース日', '投稿日'], 0);
+      const colGroup = findHeaderIndex(headers, ['group', 'グループ', 'グループ名'], 1);
+      const colArtist = findHeaderIndex(headers, ['artist', 'アーティスト', 'メンバー'], 2);
+      const colType = findHeaderIndex(headers, ['type', '種別', '区分'], 3);
+      const colTitle = findHeaderIndex(headers, ['title', '曲名', 'タイトル'], 4);
+      const colVideoId = findHeaderIndex(headers, ['video_id', 'videoid', 'youtube_id'], isAlbumSheet ? -1 : 5);
+      const colSubCat = findHeaderIndex(headers, ['sub_category', 'subcategory', 'category', 'ジャンル'], isAlbumSheet ? -1 : 6);
+      const colAlbumName = findHeaderIndex(headers, ['album_name', 'album', 'アルバム名'], isAlbumSheet ? 6 : -1);
+      const colSpotify = findHeaderIndex(headers, ['spotify_url', 'spotify'], -1);
+      const colApple = findHeaderIndex(headers, ['apple_music_url', 'apple_music', 'applemusic_url'], -1);
+      const colYtMusic = findHeaderIndex(headers, ['youtube_music_url', 'youtube_music', 'youtubemusic_url'], -1);
+      const colAmazon = findHeaderIndex(headers, ['amazon_music_url', 'amazon_music', 'amazonmusic_url'], -1);
+      const colJacket = findHeaderIndex(headers, ['jacket_url', 'jacket', 'ジャケットurl'], -1);
+      const colActive = findHeaderIndex(headers, ['is_active', 'active', '有効'], row.length - 1);
+
+      if (isRowInactive(row, colActive)) return null;
+
+      const title = colTitle !== -1 ? String(row[colTitle] || '').trim() : '';
+      const videoId = colVideoId !== -1 ? String(row[colVideoId] || '').trim() : '';
+      const albumName = colAlbumName !== -1 ? String(row[colAlbumName] || '').trim() : '';
+      const spotifyUrl = colSpotify !== -1 ? String(row[colSpotify] || '').trim() : '';
+      const appleMusicUrl = colApple !== -1 ? String(row[colApple] || '').trim() : '';
+      const youtubeMusicUrl = colYtMusic !== -1 ? String(row[colYtMusic] || '').trim() : '';
+      const amazonMusicUrl = colAmazon !== -1 ? String(row[colAmazon] || '').trim() : '';
+      const jacketUrl = colJacket !== -1 ? String(row[colJacket] || '').trim() : '';
+
+      const hasAlbumInfo = Boolean(
+        isAlbumSheet ||
+        albumName ||
+        jacketUrl ||
+        spotifyUrl ||
+        appleMusicUrl ||
+        youtubeMusicUrl ||
+        amazonMusicUrl
+      );
+
+      if (!title) return null;
+      if (!videoId && !hasAlbumInfo) return null;
+
+      const postedAt = colPosted !== -1 ? String(row[colPosted] || '').trim() : '';
+      const group = colGroup !== -1 ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
+      const artist = colArtist !== -1 ? (String(row[colArtist] || group).trim() || group) : group;
+
+      let type = colType !== -1 ? String(row[colType] || '').trim() : '';
+      if (!type) type = (artist === group) ? 'グループ' : '個人';
+
+      let subCategory = colSubCat !== -1 ? String(row[colSubCat] || '').trim() : '';
+      if (!subCategory) {
+        subCategory = hasAlbumInfo ? 'アルバム' : 'その他・未分類';
+      }
+
+      return {
+        d: postedAt,
+        g: group,
+        a: artist,
+        t: type,
+        n: title,
+        v: videoId,
+        c: subCategory,
+        al: albumName,
+        j: jacketUrl,
+        sp: spotifyUrl,
+        am: appleMusicUrl,
+        ym: youtubeMusicUrl,
+        az: amazonMusicUrl
+      };
+    }
+
+    function getDefaultColorConfig() {
+      return {
+        group: {
+          'すとぷり': '#FF6B95',
+          '騎士X - Knight X -': '#3D424D',
+          'Knight A - 騎士A -': '#3D424D',
+          'AMPTAKxCOLORS': '#FFA01C',
+          'Meteorites': '#9B6BFF',
+          'すにすて': '#7CE0FF',
+          'とぅるりぷ': '#F23838',
+          'BOYS': '#38BDF8',
+          'other': '#FFFFFF'
+        },
+        artist: {
+          'ころん': '#00B2FF',
+          'るぅと': '#FFE000',
+          'ジェル': '#FF6D00',
+          '莉犬': '#FF1736',
+          'しゆん': '#00C875',
+          'タケヤキ翔': '#F8FAFC',
+          'ばぁう': '#D90036',
+          'てるとくん': '#FF5CA8',
+          'あっきぃ': '#FED600',
+          'まぜ太': '#7850FF',
+          'ぷりっつ': '#65E600',
+          'ちぐさくん': '#00AADD',
+          'あっと': '#E60000',
+          'けちゃ': '#FE629F',
+          '心音': '#8A2BE2',
+          'ロゼ': '#FF002B',
+          'Lapis': '#1CC5FF',
+          'メルト・ダ・テンシ': '#F8FAFC',
+          'みかさくん': '#FF3B9A',
+          '明雷らいと': '#FFD000',
+          'にしき': '#FFFFFF',
+          'らお': '#FF2438',
+          'だいきり': '#FFE100',
+          'たちばな': '#0055FF',
+          'ゆたくん': '#00C8FF',
+          'やなと': '#FFE600',
+          'おさでい': '#1ED4FF',
+          'そあら': '#38BDF8',
+          'ものくろ': '#F4F7FA',
+          'パルオ': '#FF5789',
+          'つきしろやしろ。': '#8E3DFF',
+          'はりま': '#FF5E1A',
+          'まひろまる。': '#FFC800',
+          'さとみ': '#FF75B5',
+          'ななもり。': '#9B51E0',
+          'まひとくん': '#29D0FF'
+        },
+        groupMembers: {
+          'すとぷり': ['#00B2FF', '#FFE000', '#FF6D00', '#FF1736'],
+          '騎士X - Knight X -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
+          'Knight A - 騎士A -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
+          'AMPTAKxCOLORS': ['#FED600', '#7850FF', '#65E600', '#00AADD', '#E60000', '#FE629F'],
+          'Meteorites': ['#8A2BE2', '#FF002B', '#1CC5FF', '#F8FAFC', '#FF3B9A', '#FFD000'],
+          'すにすて': ['#FFFFFF', '#FF2438', '#FFE100', '#0055FF', '#00C8FF', '#FFE600', '#1ED4FF'],
+          'とぅるりぷ': ['#38BDF8', '#F4F7FA', '#FF5789', '#8E3DFF', '#FF5E1A', '#FFC800']
+        }
+      };
+    }
+
+    async function loadBundleFromGoogleSheetsCsv() {
+      const texts = await Promise.all(
+        SHEET_CSV_URLS.map(async function(url) {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.text();
+        })
+      );
+
+      const parsedSheets = [];
+      let colorRows = null;
+
+      texts.forEach(function(csvText) {
+        const parsed = parseCsvRows(csvText);
+        if (!parsed || parsed.length < 2) return;
+        const headers = parsed[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
+        if (headers.indexOf('対象名') !== -1 || headers.indexOf('カラーコード') !== -1) {
+          colorRows = parsed;
+        } else {
+          parsedSheets.push({ rows: parsed, headers: headers });
+        }
+      });
+
+      if (parsedSheets.length === 0) {
+        throw new Error('楽曲CSVデータが空です');
+      }
+
+      const colors = getDefaultColorConfig();
+      if (colorRows && colorRows.length >= 2) {
+        const dynamicMembers = {};
+        for (let i = 1; i < colorRows.length; i++) {
+          const r = colorRows[i];
+          const name = String(r[0] || '').trim();
+          const kind = String(r[1] || '').trim();
+          const hex = String(r[3] || '').trim();
+          const belongsTo = String(r[5] || '').trim();
+
+          if (name && hex.indexOf('#') === 0) {
+            if (kind === 'グループ') {
+              colors.group[name] = hex;
+            } else {
+              colors.artist[name] = hex;
+              if (belongsTo) {
+                if (!dynamicMembers[belongsTo]) dynamicMembers[belongsTo] = [];
+                if (dynamicMembers[belongsTo].indexOf(hex) === -1) {
+                  dynamicMembers[belongsTo].push(hex);
+                }
+              }
+            }
+          }
+        }
+        Object.keys(dynamicMembers).forEach(function(gKey) {
+          if (dynamicMembers[gKey].length > 0) {
+            colors.groupMembers[gKey] = dynamicMembers[gKey];
+          }
+        });
+      }
+
+      const songs = [];
+      parsedSheets.forEach(function(sheetObj) {
+        const headers = sheetObj.headers;
+        const rows = sheetObj.rows;
+        const isAlbumSheet =
+          headers.indexOf('album_name') !== -1 ||
+          headers.indexOf('jacket_url') !== -1 ||
+          headers.indexOf('spotify_url') !== -1 ||
+          headers.indexOf('apple_music_url') !== -1 ||
+          headers.indexOf('youtube_music_url') !== -1 ||
+          headers.indexOf('amazon_music_url') !== -1;
+
+        for (let i = 1; i < rows.length; i++) {
+          const song = extractSheetSongFromRow(rows[i], headers, isAlbumSheet);
+          if (song) {
+            songs.push(song);
+          }
+        }
+      });
+
+      return { songs: songs, colors: colors };
+    }
 
     function initState() {
       historyList = loadJson(HISTORY_KEY, []);
@@ -5456,20 +5272,25 @@
       crownInner.style.animation = '';
     }
 
-    function triggerLightModeCrownMotion() {
+    function startDarkToLightCrownSequence() {
       const crownBtn = document.getElementById('vipCrownBtn');
       const crownInner = crownBtn ? crownBtn.querySelector('.vip-crown-inner') : null;
       if (!crownBtn || !crownInner || !crownBtn.classList.contains('show')) return;
 
-      crownInner.classList.remove('light-switch-motion');
+      clearTimeout(crownInner._lightSwitchTimer);
+      crownInner.classList.remove('is-light-entering');
+      crownInner.style.animation = 'none';
       void crownInner.offsetWidth;
-      crownInner.classList.add('light-switch-motion');
 
-      clearTimeout(crownInner._lightMotionTimer);
-      crownInner._lightMotionTimer = setTimeout(function() {
-        crownInner.classList.remove('light-switch-motion');
-        replayCrownSwitchMotion();
-      }, 560);
+      crownInner.classList.add('is-light-entering');
+      crownInner.style.animation = '';
+
+      crownInner._lightSwitchTimer = setTimeout(function() {
+        crownInner.classList.remove('is-light-entering');
+        crownInner.style.animation = 'none';
+        void crownInner.offsetWidth;
+        crownInner.style.animation = '';
+      }, 650);
     }
 
     function applyThemeMode(mode) {
@@ -5498,37 +5319,6 @@
           body.classList.remove('is-theme-switching');
         });
       });
-    }
-
-    function replayCrownSwitchMotion() {
-      const crownBtn = document.getElementById('vipCrownBtn');
-      const crownInner = crownBtn ? crownBtn.querySelector('.vip-crown-inner') : null;
-      if (!crownBtn || !crownInner || !crownBtn.classList.contains('show')) return;
-
-      crownInner.style.animation = 'none';
-      void crownInner.offsetWidth;
-      crownInner.style.animation = '';
-    }
-
-    function startDarkToLightCrownSequence() {
-      const crownBtn = document.getElementById('vipCrownBtn');
-      const crownInner = crownBtn ? crownBtn.querySelector('.vip-crown-inner') : null;
-      if (!crownBtn || !crownInner || !crownBtn.classList.contains('show')) return;
-
-      clearTimeout(crownInner._lightSwitchTimer);
-      crownInner.classList.remove('is-light-entering');
-      crownInner.style.animation = 'none';
-      void crownInner.offsetWidth;
-
-      crownInner.classList.add('is-light-entering');
-      crownInner.style.animation = '';
-
-      crownInner._lightSwitchTimer = setTimeout(function() {
-        crownInner.classList.remove('is-light-entering');
-        crownInner.style.animation = 'none';
-        void crownInner.offsetWidth;
-        crownInner.style.animation = '';
-      }, 650);
     }
 
     function toggleThemeMode() {
@@ -5624,7 +5414,7 @@
     }
 
     /* =========================================================
-       VIPルーム（ホームのみ王冠表示・観音開き＆金粉・サムネ付き三重枠カード・上下左右控えめチルト＆スワイプ）
+       VIPルーム
     ========================================================= */
     function getVipSongs() {
       const qualifiedIds = Object.keys(visitMap).filter(function(vid) {
@@ -5757,7 +5547,6 @@
       vipCardIndex = 0;
 
       clearVipEntranceTimers();
-      /* 扉が開く前に裏側へVIPルームを展開し、ホーム画面のチラ見えを防ぐ */
       buildAndRenderVipCarousel();
       document.getElementById('vipRoomScreen').classList.add('active');
       document.getElementById('vipRoomScreen').setAttribute('aria-hidden', 'false');
@@ -5950,7 +5739,6 @@
       const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
-      /* 上下左右の控えめな3Dチルト（最大約6.5度） */
       const rotateY = (relX - 0.5) * 13;
       const rotateX = (0.5 - relY) * 12;
 
@@ -6304,6 +6092,12 @@
             title: picked.n,
             videoId: picked.v,
             subCategory: picked.c,
+            spotifyUrl: picked.sp || '',
+            appleMusicUrl: picked.am || '',
+            youtubeMusicUrl: picked.ym || '',
+            amazonMusicUrl: picked.az || '',
+            jacketUrl: picked.j || '',
+            albumName: picked.al || '',
             groupColor: groupColor,
             artistColor: artistColor,
             memberColors: memberColors
@@ -6682,6 +6476,12 @@
         title: picked.n,
         videoId: picked.v,
         subCategory: picked.c,
+        spotifyUrl: picked.sp || '',
+        appleMusicUrl: picked.am || '',
+        youtubeMusicUrl: picked.ym || '',
+        amazonMusicUrl: picked.az || '',
+        jacketUrl: picked.j || '',
+        albumName: picked.al || '',
         groupColor: gColor,
         artistColor: aColor
       };
@@ -6790,6 +6590,12 @@
               title: s.n,
               videoId: s.v,
               subCategory: s.c,
+              spotifyUrl: s.sp || '',
+              appleMusicUrl: s.am || '',
+              youtubeMusicUrl: s.ym || '',
+              amazonMusicUrl: s.az || '',
+              jacketUrl: s.j || '',
+              albumName: s.al || '',
               groupColor: gColor,
               artistColor: aColor
             }, false, false, enc);
@@ -7356,11 +7162,20 @@
       showToast('履歴とスタンプをリセットしました');
     }
 
+    function normalizeGroupKey(name) {
+      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
     function matchHistoryGroup(songGroup, filterGroup) {
+      if (!filterGroup || filterGroup === 'ALL') return true;
       if (filterGroup === '騎士X - Knight X -') {
         return isKnightXGroup(songGroup);
       }
-      return songGroup === filterGroup;
+      if (filterGroup === 'BOYS') {
+        const gNorm = normalizeGroupKey(songGroup);
+        return gNorm === 'boys' || gNorm === 'stpr boys' || gNorm.indexOf('stpr boys') !== -1;
+      }
+      return String(songGroup || '').trim() === String(filterGroup || '').trim();
     }
 
     function renderHistoryPage() {
@@ -8345,9 +8160,9 @@
         ta.value = [
           'STPR 楽曲ガチャで出会った1曲！',
           '「' + currentSong.title + '」 / ' + singer,
-          'https://www.youtube.com/watch?v=' + currentSong.videoId,
+          currentSong.videoId ? ('https://www.youtube.com/watch?v=' + currentSong.videoId) : '',
           '#STPR楽曲ガチャ'
-        ].join(NL);
+        ].filter(Boolean).join(NL);
       } else if (shareContext.mode === 'setlist') {
         const sl = getActiveSetlist();
         if (!sl) return;
@@ -8395,7 +8210,7 @@
     }
 
     /* =========================================================
-       新ライブ開幕・特効演出の構築＆実行（鼓動ビート＋大リング内カウントダウン）
+       新ライブ開幕・特効演出の構築＆実行（鼓動ビート＋大リング内カウントダウン＋アルバムひび割れ）
     ========================================================= */
     function buildArenaElements() {
       const sea = document.getElementById('audienceSea');
@@ -8439,6 +8254,11 @@
       const ticketBtn = document.getElementById('ticketDrawBtn');
       const againBtn = document.getElementById('againDrawBtn');
 
+      if (!cachedBundle || !cachedBundle.songs || cachedBundle.songs.length === 0) {
+        showError('楽曲データを読み込み中です。数秒後にもう一度お試しください。');
+        return;
+      }
+
       if (!arenaBuilt) {
         try {
           buildArenaElements();
@@ -8463,69 +8283,48 @@
           if (ticketBtn) ticketBtn.classList.remove('is-tearing');
           if (againBtn) againBtn.classList.remove('is-tearing');
 
-          if (cachedBundle && cachedBundle.songs) {
-            const candidates = getFilteredCandidates(filterState);
-            if (!candidates || candidates.length === 0) {
-              showError(filterState.unexploredOnly
-                ? 'この条件の曲はすべて出会いました！絞り込みを変更してみてください。'
-                : '条件に合う曲がまだありませんでした');
-              return;
-            }
-
-            const picked = candidates[Math.floor(Math.random() * candidates.length)];
-            const colorsObj = (cachedBundle && cachedBundle.colors) || {};
-            const groupColor = (colorsObj.group && colorsObj.group[picked.g]) || '#64748b';
-            const artistColor = (colorsObj.artist && colorsObj.artist[picked.a]) || groupColor;
-            const memberColors = (colorsObj.groupMembers && colorsObj.groupMembers[picked.g]) || [groupColor];
-
-            const songObj = {
-              postedAt: picked.d,
-              group: picked.g,
-              artist: picked.a,
-              type: picked.t,
-              title: picked.n,
-              videoId: picked.v,
-              subCategory: picked.c,
-              spotifyUrl: picked.sp || '',
-              appleMusicUrl: picked.am || '',
-              youtubeMusicUrl: picked.ym || '',
-              amazonMusicUrl: picked.az || '',
-              jacketUrl: picked.j || '',
-              albumName: picked.al || '',
-              groupColor: groupColor,
-              artistColor: artistColor,
-              memberColors: memberColors
-            };
-
-            let drawMeta = { encoreCount: 1, newlyUnlocked: [] };
-            try {
-              drawMeta = recordSongToHistory(songObj) || { encoreCount: 1, newlyUnlocked: [] };
-            } catch (histErr) {
-              drawMeta = { encoreCount: 1, newlyUnlocked: [] };
-            }
-
-            const earnedTicket = advancePityGaugeOnNormalDraw();
-            playLiveOpeningReveal(songObj, drawMeta.newlyUnlocked, earnedTicket, drawMeta.encoreCount);
+          const candidates = getFilteredCandidates(filterState);
+          if (!candidates || candidates.length === 0) {
+            showError(filterState.unexploredOnly
+              ? 'この条件の曲はすべて出会いました！絞り込みを変更してみてください。'
+              : '条件に合う曲がまだありませんでした');
             return;
           }
 
-          google.script.run
-            .withSuccessHandler(function(res) {
-              if (!res || res.empty) {
-                showError('条件に合う曲がまだありませんでした');
-                return;
-              }
-              let drawMeta = { encoreCount: 1, newlyUnlocked: [] };
-              try {
-                drawMeta = recordSongToHistory(res.song) || { encoreCount: 1, newlyUnlocked: [] };
-              } catch (e) {}
-              const earnedTicket = advancePityGaugeOnNormalDraw();
-              playLiveOpeningReveal(res.song, drawMeta.newlyUnlocked, earnedTicket, drawMeta.encoreCount);
-            })
-            .withFailureHandler(function(err) {
-              showError('通信エラー: ' + err.message);
-            })
-            .drawOneSongFallback(filterState.group, filterState.category);
+          const picked = candidates[Math.floor(Math.random() * candidates.length)];
+          const colorsObj = (cachedBundle && cachedBundle.colors) || {};
+          const groupColor = (colorsObj.group && colorsObj.group[picked.g]) || '#64748b';
+          const artistColor = (colorsObj.artist && colorsObj.artist[picked.a]) || groupColor;
+          const memberColors = (colorsObj.groupMembers && colorsObj.groupMembers[picked.g]) || [groupColor];
+
+          const songObj = {
+            postedAt: picked.d,
+            group: picked.g,
+            artist: picked.a,
+            type: picked.t,
+            title: picked.n,
+            videoId: picked.v,
+            subCategory: picked.c,
+            spotifyUrl: picked.sp || '',
+            appleMusicUrl: picked.am || '',
+            youtubeMusicUrl: picked.ym || '',
+            amazonMusicUrl: picked.az || '',
+            jacketUrl: picked.j || '',
+            albumName: picked.al || '',
+            groupColor: groupColor,
+            artistColor: artistColor,
+            memberColors: memberColors
+          };
+
+          let drawMeta = { encoreCount: 1, newlyUnlocked: [] };
+          try {
+            drawMeta = recordSongToHistory(songObj) || { encoreCount: 1, newlyUnlocked: [] };
+          } catch (histErr) {
+            drawMeta = { encoreCount: 1, newlyUnlocked: [] };
+          }
+
+          const earnedTicket = advancePityGaugeOnNormalDraw();
+          playLiveOpeningReveal(songObj, drawMeta.newlyUnlocked, earnedTicket, drawMeta.encoreCount);
         } catch (err) {
           showError('くじ処理でエラーが発生しました: ' + err.message);
         } finally {
@@ -8714,7 +8513,6 @@
         if (isAlbumSong) {
           overlay.classList.add('crack-step-3');
           triggerCountdownPulse();
-          // ズーム（.zoom-in）に入る直前にひび割れスクリーンが開いてジャケット提示
           setTimeout(function() {
             overlay.classList.add('jacket-revealed');
             overlay.classList.add('zoom-in');
@@ -8861,79 +8659,69 @@
     }
 
     function renderAlbumResultSection(song) {
-      console.log('ALBUM DEBUG:', {
-    jacketUrl: song && song.jacketUrl,
-    j: song && song.j,
-    albumName: song && song.albumName,
-    al: song && song.al,
-    youtubeMusicUrl: song && song.youtubeMusicUrl,
-    ym: song && song.ym,
-    rawSong: song
-  });
+      const coverWrap = document.getElementById('albumResultCoverWrap');
+      const albumNameEl = document.getElementById('albumResultName');
+      const stackEl = document.getElementById('streamingButtonsStack');
+      if (!coverWrap || !stackEl) return;
 
-     const coverWrap = document.getElementById('albumResultCoverWrap');
-     const albumNameEl = document.getElementById('albumResultName');
-     const stackEl = document.getElementById('streamingButtonsStack');
-     if (!coverWrap || !stackEl) return;
+      const jacketUrl = toDisplayableJacketUrl(song && (song.jacketUrl || song.j));
+      const albumTitle = String((song && (song.albumName || song.al)) || '').trim();
+      const songTitle = String((song && song.title) || 'ALBUM TRACK');
 
-     const jacketUrl = toDisplayableJacketUrl(song && (song.jacketUrl || song.j));
-     const albumTitle = String((song && (song.albumName || song.al)) || '').trim();
-     const songTitle = String((song && song.title) || 'ALBUM TRACK');
+      if (jacketUrl) {
+        coverWrap.innerHTML =
+          '<img class="album-result-cover-img" src="' + escapeHtml(jacketUrl) + '" alt="' + escapeHtml(songTitle) + '" ' +
+          'onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
+          '<div class="album-result-cover-fallback" style="display:none;">' +
+            '<span style="font-size:0.7rem; font-weight:800; color:#fde047;">ALBUM JACKET</span>' +
+            '<span style="font-size:0.92rem; font-weight:800; color:#fff;">' + escapeHtml(songTitle) + '</span>' +
+          '</div>';
+      } else {
+        coverWrap.innerHTML =
+          '<div class="album-result-cover-fallback">' +
+            '<span style="font-size:0.7rem; font-weight:800; color:#fde047;">ALBUM JACKET</span>' +
+            '<span style="font-size:0.92rem; font-weight:800; color:#fff;">' + escapeHtml(songTitle) + '</span>' +
+          '</div>';
+      }
 
-     if (jacketUrl) {
-       coverWrap.innerHTML =
-         '<img class="album-result-cover-img" src="' + escapeHtml(jacketUrl) + '" alt="' + escapeHtml(songTitle) + '" ' +
-         'onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';">' +
-         '<div class="album-result-cover-fallback" style="display:none;">' +
-           '<span style="font-size:0.7rem; font-weight:800; color:#fde047;">ALBUM JACKET</span>' +
-           '<span style="font-size:0.92rem; font-weight:800; color:#fff;">' + escapeHtml(songTitle) + '</span>' +
-         '</div>';
-     } else {
-       coverWrap.innerHTML =
-         '<div class="album-result-cover-fallback">' +
-           '<span style="font-size:0.7rem; font-weight:800; color:#fde047;">ALBUM JACKET</span>' +
-           '<span style="font-size:0.92rem; font-weight:800; color:#fff;">' + escapeHtml(songTitle) + '</span>' +
-         '</div>';
-     }
-
-     if (albumNameEl) {
-       if (albumTitle) {
-         albumNameEl.textContent = '収録アルバム：' + albumTitle;
-         albumNameEl.style.display = 'block';
+      if (albumNameEl) {
+        if (albumTitle) {
+          albumNameEl.textContent = '収録アルバム：' + albumTitle;
+          albumNameEl.style.display = 'block';
         } else {
-         albumNameEl.textContent = '';
-         albumNameEl.style.display = 'none';
-       }
-     }
+          albumNameEl.textContent = '';
+          albumNameEl.style.display = 'none';
+        }
+      }
 
-     const services = [
-       { label: 'Spotify で聴く', url: String((song && (song.spotifyUrl || song.sp)) || '').trim() },
-       { label: 'Apple Music で聴く', url: String((song && (song.appleMusicUrl || song.am)) || '').trim() },
-       { label: 'YouTube Music で聴く', url: String((song && (song.youtubeMusicUrl || song.ym)) || '').trim() },
-       { label: 'Amazon Music で聴く', url: String((song && (song.amazonMusicUrl || song.az)) || '').trim() }
-     ];
+      const services = [
+        { label: 'Spotify で聴く', url: String((song && (song.spotifyUrl || song.sp)) || '').trim() },
+        { label: 'Apple Music で聴く', url: String((song && (song.appleMusicUrl || song.am)) || '').trim() },
+        { label: 'YouTube Music で聴く', url: String((song && (song.youtubeMusicUrl || song.ym)) || '').trim() },
+        { label: 'Amazon Music で聴く', url: String((song && (song.amazonMusicUrl || song.az)) || '').trim() }
+      ];
 
-     stackEl.innerHTML = '';
-     services.forEach(function(svc) {
-       const a = document.createElement('a');
-       a.className = 'streaming-bar-btn' + (svc.url ? '' : ' is-disabled');
-       a.innerHTML = '<span>' + escapeHtml(svc.label) + '</span><span>' + (svc.url ? '↗' : '—') + '</span>';
-       if (svc.url) {
-         a.href = svc.url;
-         a.target = '_blank';
-         a.rel = 'noopener';
-         a.onclick = function() {
-           recordSongVisit(song);
-         };
-       } else {
-         a.href = 'javascript:void(0)';
-         a.setAttribute('aria-disabled', 'true');
-       }
-       stackEl.appendChild(a);
-     });
-   }
+      stackEl.innerHTML = '';
+      services.forEach(function(svc) {
+        const a = document.createElement('a');
+        a.className = 'streaming-bar-btn' + (svc.url ? '' : ' is-disabled');
+        a.innerHTML = '<span>' + escapeHtml(svc.label) + '</span><span>' + (svc.url ? '↗' : '—') + '</span>';
+        if (svc.url) {
+          a.href = svc.url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.onclick = function() {
+            recordSongVisit(song);
+          };
+        } else {
+          a.href = 'javascript:void(0)';
+          a.setAttribute('aria-disabled', 'true');
+        }
+        stackEl.appendChild(a);
+      });
+    }
 
-    /* 報告＆収録確認 */
+    /* 報告＆収録確認（Git版：postToGasApi 経由） */
     function updateReportBtnState() {
       const btn = document.getElementById('reportVideoBtn');
       if (!btn || !currentSong) return;
@@ -8955,7 +8743,7 @@
       openModal('reportModal');
     }
 
-    function submitVideoReport() {
+    async function submitVideoReport() {
       if (!currentSong) return;
       const checkedRadio = document.querySelector('input[name="reportReason"]:checked');
       const reason = checkedRadio ? checkedRadio.value : 'ショート動画・予告';
@@ -8975,26 +8763,23 @@
         detail: detail
       };
 
-      google.script.run
-        .withSuccessHandler(function(res) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '報告を送信';
-          if (res && res.ok) {
-            reportedVideoSet.add(currentSong.videoId);
-            saveJson(REPORTED_VIDEOS_KEY, Array.from(reportedVideoSet));
-            updateReportBtnState();
-            closeModal('reportModal');
-            showToast('報告を送信しました！ありがとうございます');
-          } else {
-            showToast('送信に失敗しました: ' + ((res && res.error) || '不明なエラー'));
-          }
-        })
-        .withFailureHandler(function(err) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '報告を送信';
-          showToast('通信エラー: ' + err.message);
-        })
-        .reportVideoFromClient(payload);
+      try {
+        const res = await postToGasApi(payload);
+        if (res && res.ok) {
+          reportedVideoSet.add(currentSong.videoId);
+          saveJson(REPORTED_VIDEOS_KEY, Array.from(reportedVideoSet));
+          updateReportBtnState();
+          closeModal('reportModal');
+          showToast('報告を送信しました！ありがとうございます');
+        } else {
+          showToast('送信に失敗しました: ' + ((res && res.error) || '不明なエラー'));
+        }
+      } catch (err) {
+        showToast('通信エラー: ' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '報告を送信';
+      }
     }
 
     function openCatalogModal() {
@@ -9088,6 +8873,12 @@
               title: s.n,
               videoId: s.v,
               subCategory: s.c,
+              spotifyUrl: s.sp || '',
+              appleMusicUrl: s.am || '',
+              youtubeMusicUrl: s.ym || '',
+              amazonMusicUrl: s.az || '',
+              jacketUrl: s.j || '',
+              albumName: s.al || '',
               groupColor: gColor,
               artistColor: aColor
             });
@@ -9114,7 +8905,7 @@
       });
     }
 
-    function submitSongRequest() {
+    async function submitSongRequest() {
       const now = Date.now();
       if (now - lastRequestSentAt < 15000) {
         showToast('連続送信を防ぐため、少し時間を空けてから送信してください');
@@ -9142,26 +8933,23 @@
         youtube_url: youtubeUrl
       };
 
-      google.script.run
-        .withSuccessHandler(function(res) {
-          btn.disabled = false;
-          btn.textContent = 'リクエスト送信';
-          if (res && res.ok) {
-            lastRequestSentAt = Date.now();
-            document.getElementById('reqYoutubeUrlInput').value = '';
-            document.getElementById('reqSongTitleInput').value = '';
-            closeModal('catalogModal');
-            showToast('リクエストを送信しました！ありがとうございます');
-          } else {
-            showToast('送信に失敗しました: ' + ((res && res.error) || '不明なエラー'));
-          }
-        })
-        .withFailureHandler(function(err) {
-          btn.disabled = false;
-          btn.textContent = 'リクエスト送信';
-          showToast('通信エラー: ' + err.message);
-        })
-        .requestSongFromClient(payload);
+      try {
+        const res = await postToGasApi(payload);
+        if (res && res.ok) {
+          lastRequestSentAt = Date.now();
+          document.getElementById('reqYoutubeUrlInput').value = '';
+          document.getElementById('reqSongTitleInput').value = '';
+          closeModal('catalogModal');
+          showToast('リクエストを送信しました！ありがとうございます');
+        } else {
+          showToast('送信に失敗しました: ' + ((res && res.error) || '不明なエラー'));
+        }
+      } catch (err) {
+        showToast('通信エラー: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'リクエスト送信';
+      }
     }
 
     /* ユーティリティ */
