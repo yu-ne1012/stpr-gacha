@@ -4923,11 +4923,12 @@
     function extractSheetSongFromRow(row, headers, isAlbumSheet) {
       if (!row || row.length < 4) return null;
 
-      const colPosted = findHeaderIndex(headers, ['posted_at', 'リリース日', '投稿日'], 0);
-      const colGroup = findHeaderIndex(headers, ['group', 'グループ', 'グループ名'], 1);
-      const colArtist = findHeaderIndex(headers, ['artist', 'アーティスト', 'メンバー'], 2);
-      const colType = findHeaderIndex(headers, ['type', '種別', '区分'], 3);
-      const colTitle = findHeaderIndex(headers, ['title', '曲名', 'タイトル'], 4);
+      const colId = findHeaderIndex(headers, ['id', 'track_id', 'song_id'], isAlbumSheet ? 0 : -1);
+      const colPosted = findHeaderIndex(headers, ['posted_at', 'リリース日', '投稿日'], isAlbumSheet ? 1 : 0);
+      const colGroup = findHeaderIndex(headers, ['group', 'グループ', 'グループ名'], isAlbumSheet ? 2 : 1);
+      const colArtist = findHeaderIndex(headers, ['artist', 'アーティスト', 'メンバー'], isAlbumSheet ? 3 : 2);
+      const colType = findHeaderIndex(headers, ['type', '種別', '区分'], isAlbumSheet ? 4 : 3);
+      const colTitle = findHeaderIndex(headers, ['title', '曲名', 'タイトル'], isAlbumSheet ? 5 : 4);
       const colVideoId = findHeaderIndex(headers, ['video_id', 'videoid', 'youtube_id'], isAlbumSheet ? -1 : 5);
       const colSubCat = findHeaderIndex(headers, ['sub_category', 'subcategory', 'category', 'ジャンル'], isAlbumSheet ? -1 : 6);
       const colAlbumName = findHeaderIndex(headers, ['album_name', 'album', 'アルバム名'], isAlbumSheet ? 6 : -1);
@@ -4940,6 +4941,7 @@
 
       if (isRowInactive(row, colActive)) return null;
 
+      const id = colId !== -1 ? String(row[colId] || '').trim() : '';
       const title = colTitle !== -1 ? String(row[colTitle] || '').trim() : '';
       const videoId = colVideoId !== -1 ? String(row[colVideoId] || '').trim() : '';
       const albumName = colAlbumName !== -1 ? String(row[colAlbumName] || '').trim() : '';
@@ -4960,7 +4962,7 @@
       );
 
       if (!title) return null;
-      if (!videoId && !hasAlbumInfo) return null;
+      if (!videoId && !id && !hasAlbumInfo) return null;
 
       const postedAt = colPosted !== -1 ? String(row[colPosted] || '').trim() : '';
       const group = colGroup !== -1 ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
@@ -4975,6 +4977,7 @@
       }
 
       return {
+        id: id,
         d: postedAt,
         g: group,
         a: artist,
@@ -4988,69 +4991,6 @@
         am: appleMusicUrl,
         ym: youtubeMusicUrl,
         az: amazonMusicUrl
-      };
-    }
-
-    function getDefaultColorConfig() {
-      return {
-        group: {
-          'すとぷり': '#FF6B95',
-          '騎士X - Knight X -': '#3D424D',
-          'Knight A - 騎士A -': '#3D424D',
-          'AMPTAKxCOLORS': '#FFA01C',
-          'Meteorites': '#9B6BFF',
-          'すにすて': '#7CE0FF',
-          'とぅるりぷ': '#F23838',
-          'BOYS': '#38BDF8',
-          'other': '#FFFFFF'
-        },
-        artist: {
-          'ころん': '#00B2FF',
-          'るぅと': '#FFE000',
-          'ジェル': '#FF6D00',
-          '莉犬': '#FF1736',
-          'しゆん': '#00C875',
-          'タケヤキ翔': '#F8FAFC',
-          'ばぁう': '#D90036',
-          'てるとくん': '#FF5CA8',
-          'あっきぃ': '#FED600',
-          'まぜ太': '#7850FF',
-          'ぷりっつ': '#65E600',
-          'ちぐさくん': '#00AADD',
-          'あっと': '#E60000',
-          'けちゃ': '#FE629F',
-          '心音': '#8A2BE2',
-          'ロゼ': '#FF002B',
-          'Lapis': '#1CC5FF',
-          'メルト・ダ・テンシ': '#F8FAFC',
-          'みかさくん': '#FF3B9A',
-          '明雷らいと': '#FFD000',
-          'にしき': '#FFFFFF',
-          'らお': '#FF2438',
-          'だいきり': '#FFE100',
-          'たちばな': '#0055FF',
-          'ゆたくん': '#00C8FF',
-          'やなと': '#FFE600',
-          'おさでい': '#1ED4FF',
-          'そあら': '#38BDF8',
-          'ものくろ': '#F4F7FA',
-          'パルオ': '#FF5789',
-          'つきしろやしろ。': '#8E3DFF',
-          'はりま': '#FF5E1A',
-          'まひろまる。': '#FFC800',
-          'さとみ': '#FF75B5',
-          'ななもり。': '#9B51E0',
-          'まひとくん': '#29D0FF'
-        },
-        groupMembers: {
-          'すとぷり': ['#00B2FF', '#FFE000', '#FF6D00', '#FF1736'],
-          '騎士X - Knight X -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
-          'Knight A - 騎士A -': ['#00C875', '#F8FAFC', '#D90036', '#FF5CA8'],
-          'AMPTAKxCOLORS': ['#FED600', '#7850FF', '#65E600', '#00AADD', '#E60000', '#FE629F'],
-          'Meteorites': ['#8A2BE2', '#FF002B', '#1CC5FF', '#F8FAFC', '#FF3B9A', '#FFD000'],
-          'すにすて': ['#FFFFFF', '#FF2438', '#FFE100', '#0055FF', '#00C8FF', '#FFE600', '#1ED4FF'],
-          'とぅるりぷ': ['#38BDF8', '#F4F7FA', '#FF5789', '#8E3DFF', '#FF5E1A', '#FFC800']
-        }
       };
     }
 
@@ -5339,7 +5279,11 @@
     }
 
     function getHistoryIdSet() {
-      return new Set(historyList.map(function(s) { return s.videoId; }));
+      return new Set(
+        historyList
+          .map(function(s) { return getSongLogKey(s); })
+          .filter(Boolean)
+      );
     }
 
     function getFilteredCandidates(state) {
@@ -5354,7 +5298,7 @@
           return matchHistoryGroup(s.g, g);
         });
         const matchC = (state.category === 'ALL') || (s.c === state.category);
-        const matchU = (!state.unexploredOnly) || (!seenSet.has(s.v));
+        const matchU = (!state.unexploredOnly) || (!seenSet.has(getSongLogKey(s)));
         return matchG && matchC && matchU;
       });
     }
@@ -5364,7 +5308,7 @@
       const seenSet = getHistoryIdSet();
       let count = 0;
       cachedBundle.songs.forEach(function(s) {
-        if (!seenSet.has(s.v)) count++;
+        if (!seenSet.has(getSongLogKey(s))) count++;
       });
       return count;
     }
@@ -5377,12 +5321,13 @@
     }
 
     function recordSongVisit(song) {
-      if (!song || !song.videoId) return;
-      if (isCurrentSongDailyPick && currentSong && currentSong.videoId === song.videoId) {
+      const key = getSongLogKey(song);
+      if (!song || !key) return;
+      if (isCurrentSongDailyPick && currentSong && getSongLogKey(currentSong) === key) {
         return;
       }
-      const prev = visitMap[song.videoId] || { count: 0, lastDate: '' };
-      visitMap[song.videoId] = {
+      const prev = visitMap[key] || { count: 0, lastDate: '' };
+      visitMap[key] = {
         count: prev.count + 1,
         lastDate: formatShortDate(new Date())
       };
@@ -5399,7 +5344,8 @@
         el.textContent = "TODAY'S PICK（半券・参戦スタンプ対象外）";
         return;
       }
-      const info = visitMap[currentSong.videoId];
+      const key = getSongLogKey(currentSong);
+      const info = visitMap[key];
       if (!info || !info.count) {
         el.textContent = '未参戦（リンクから聴くと半券にスタンプ）';
       } else {
@@ -7015,12 +6961,16 @@
       totalDrawsCount += 1;
       saveJson(DRAW_COUNT_KEY, totalDrawsCount);
 
+      const songKey = getSongLogKey(song);
       const nowStr = formatShortDate(new Date());
-      const existingItem = historyList.find(function(item) { return item.videoId === song.videoId; });
+      const existingItem = historyList.find(function(item) {
+        return getSongLogKey(item) === songKey;
+      });
       const nextEncoreCount = existingItem ? ((Number(existingItem.encoreCount) || 1) + 1) : 1;
       const firstDate = existingItem ? (existingItem.firstTornAt || existingItem.tornAt || nowStr) : nowStr;
 
       const stampedSong = {
+        id: String(song.id || '').trim(),
         spotifyUrl: song.spotifyUrl || song.sp || '',
         appleMusicUrl: song.appleMusicUrl || song.am || '',
         youtubeMusicUrl: song.youtubeMusicUrl || song.ym || '',
@@ -7028,12 +6978,12 @@
         jacketUrl: song.jacketUrl || song.j || '',
         albumName: song.albumName || song.al || '',
         postedAt: song.postedAt || '',
-        group: song.group || '',
-        artist: song.artist || '',
-        type: song.type || '',
-        title: song.title || '',
-        videoId: song.videoId,
-        subCategory: song.subCategory || '',
+        group: song.group || song.g || '',
+        artist: song.artist || song.a || '',
+        type: song.type || song.t || '',
+        title: song.title || song.n || '',
+        videoId: String(song.videoId || song.v || '').trim(),
+        subCategory: song.subCategory || song.c || '',
         groupColor: song.groupColor || '',
         artistColor: song.artistColor || '',
         tornAt: nowStr,
@@ -7041,7 +6991,9 @@
         encoreCount: nextEncoreCount
       };
 
-      historyList = historyList.filter(function(item) { return item.videoId !== song.videoId; });
+      historyList = historyList.filter(function(item) {
+        return getSongLogKey(item) !== songKey;
+      });
       historyList.unshift(stampedSong);
       saveJson(HISTORY_KEY, historyList);
 
@@ -7304,10 +7256,11 @@
 
       visibleSongs.forEach(function(song) {
         const displaySong = Object.assign({}, song, resolveSongColors(song));
-        const originalIndex = historyList.findIndex(function(h) { return h.videoId === displaySong.videoId; });
+        const songKey = getSongLogKey(displaySong);
+        const originalIndex = historyList.findIndex(function(h) { return getSongLogKey(h) === songKey; });
         const serialNum = historyList.length - (originalIndex >= 0 ? originalIndex : 0);
         const stubColor = getSongMainColor(displaySong);
-        const isOrig = displaySong.subCategory === 'オリ曲';
+        const isOrig = isOriginalStyleSong(displaySong);
         const isGroupSong = displaySong.type === 'グループ';
         const encoreCount = Number(displaySong.encoreCount) || 1;
         const rankClass = encoreCount >= 3 ? ' rank-gold' : (encoreCount === 2 ? ' rank-silver' : '');
@@ -7386,7 +7339,7 @@
           mainCol.appendChild(datesRow);
         }
 
-        const visitInfo = visitMap[displaySong.videoId];
+        const visitInfo = visitMap[songKey];
         if (visitInfo && visitInfo.count > 0) {
           const pm = document.createElement('div');
           const isVip = visitInfo.count >= 5;
@@ -7420,19 +7373,26 @@
         const rightCol = document.createElement('div');
         rightCol.className = 'stub-right-col';
 
-        const ytBtn = document.createElement('a');
-        ytBtn.className = 'icon-mini-btn yt-jump';
-        ytBtn.href = 'https://www.youtube.com/watch?v=' + displaySong.videoId;
-        ytBtn.target = '_blank';
-        ytBtn.rel = 'noopener';
-        ytBtn.title = 'YouTubeで聴く（スタンプ更新）';
-        ytBtn.textContent = '▶';
-        ytBtn.onclick = function(e) {
-          e.stopPropagation();
-          recordSongVisit(displaySong);
-        };
+        const ytUrl = displaySong.videoId
+          ? ('https://www.youtube.com/watch?v=' + displaySong.videoId)
+          : (displaySong.youtubeMusicUrl || displaySong.spotifyUrl || displaySong.appleMusicUrl || displaySong.amazonMusicUrl || '');
 
-        const isTop = topFavorite && topFavorite.videoId === displaySong.videoId;
+        if (ytUrl) {
+          const ytBtn = document.createElement('a');
+          ytBtn.className = 'icon-mini-btn yt-jump';
+          ytBtn.href = ytUrl;
+          ytBtn.target = '_blank';
+          ytBtn.rel = 'noopener';
+          ytBtn.title = '聴く（スタンプ更新）';
+          ytBtn.textContent = '▶';
+          ytBtn.onclick = function(e) {
+            e.stopPropagation();
+            recordSongVisit(displaySong);
+          };
+          rightCol.appendChild(ytBtn);
+        }
+
+        const isTop = topFavorite && getSongLogKey(topFavorite) === songKey;
         const starBtn = document.createElement('button');
         starBtn.type = 'button';
         starBtn.className = 'icon-mini-btn' + (isTop ? ' is-star' : '');
@@ -7454,7 +7414,6 @@
           openAddToSetlistModal(displaySong);
         };
 
-        rightCol.appendChild(ytBtn);
         rightCol.appendChild(starBtn);
         rightCol.appendChild(addBtn);
 
@@ -7930,7 +7889,8 @@
     }
 
     function setTopFavorite(song) {
-      if (topFavorite && topFavorite.videoId === song.videoId) {
+      const key = getSongLogKey(song);
+      if (topFavorite && getSongLogKey(topFavorite) === key) {
         topFavorite = null;
         showToast('1番お気に入りを解除しました');
       } else {
@@ -7950,7 +7910,7 @@
     function updateResultTopFavBtn() {
       const btn = document.getElementById('resultTopFavBtn');
       if (!currentSong) return;
-      const isTop = topFavorite && topFavorite.videoId === currentSong.videoId;
+      const isTop = topFavorite && getSongLogKey(topFavorite) === getSongLogKey(currentSong);
       btn.classList.toggle('is-active', Boolean(isTop));
       btn.textContent = isTop ? '1番お気に入り中' : '1番お気に入り';
     }
@@ -8051,16 +8011,17 @@
     function renderSetlistPicker() {
       const listEl = document.getElementById('setlistPickerList');
       listEl.innerHTML = '';
+      const targetKey = getSongLogKey(pickerTargetSong);
 
       setlists.forEach(function(sl) {
-        const exists = sl.songs.some(function(s) { return s.videoId === pickerTargetSong.videoId; });
+        const exists = sl.songs.some(function(s) { return getSongLogKey(s) === targetKey; });
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'picker-item' + (exists ? ' in-list' : '');
         btn.innerHTML = '<span>' + escapeHtml(sl.name) + '（' + sl.songs.length + '曲）</span><span>' + (exists ? '追加済み' : '+ 追加') + '</span>';
         btn.onclick = function() {
           if (exists) {
-            sl.songs = sl.songs.filter(function(s) { return s.videoId !== pickerTargetSong.videoId; });
+            sl.songs = sl.songs.filter(function(s) { return getSongLogKey(s) !== targetKey; });
             showToast('「' + sl.name + '」から外しました');
           } else {
             sl.songs.push(pickerTargetSong);
@@ -8298,6 +8259,7 @@
           const memberColors = (colorsObj.groupMembers && colorsObj.groupMembers[picked.g]) || [groupColor];
 
           const songObj = {
+            id: picked.id || '',
             postedAt: picked.d,
             group: picked.g,
             artist: picked.a,
