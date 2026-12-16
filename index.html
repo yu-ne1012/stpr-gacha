@@ -6220,13 +6220,10 @@ const SHEET_CSV_URLS = [
       const displaySong = Object.assign({}, topFavorite, resolved);
       const mainHex = getSongMainColor(displaySong);
       const isKX = isKnightXGroup(displaySong.group);
-      const isOriginal = isOriginalStyleSong(displaySong);
+      const isOriginal = displaySong.subCategory === 'オリ曲';
       const ytUrl = displaySong.videoId
         ? ('https://www.youtube.com/watch?v=' + displaySong.videoId)
         : (displaySong.youtubeMusicUrl || displaySong.spotifyUrl || displaySong.appleMusicUrl || displaySong.amazonMusicUrl || '');
-      const thumbUrl = displaySong.videoId
-        ? ('https://i.ytimg.com/vi/' + displaySong.videoId + '/hqdefault.jpg')
-        : (toDisplayableJacketUrl(displaySong.jacketUrl || displaySong.j) || '');
 
       const frameCls = (topFavDeco.frame && topFavDeco.frame !== 'normal') ? (' deco-frame-' + topFavDeco.frame) : '';
       const card = document.createElement('div');
@@ -6282,7 +6279,7 @@ const SHEET_CSV_URLS = [
 
       const catBadge = document.createElement('span');
       catBadge.className = 'badge ' + (isOriginal ? 'badge-original' : 'badge-cover');
-      catBadge.textContent = displaySong.subCategory === 'オリ曲' ? 'ORIGINAL MV' : displaySong.subCategory;
+      catBadge.textContent = isOriginal ? 'ORIGINAL MV' : displaySong.subCategory;
       badges.appendChild(catBadge);
 
       const groupBadge = document.createElement('span');
@@ -6310,42 +6307,42 @@ const SHEET_CSV_URLS = [
       meta.className = 'top-fav-meta';
       meta.textContent = '投稿日：' + (displaySong.postedAt || '');
 
-      card.appendChild(badges);
-      card.appendChild(title);
-      card.appendChild(meta);
-
-      if (thumbUrl && ytUrl) {
-        const thumbLink = document.createElement('a');
-        thumbLink.className = 'top-fav-thumb-wrap';
+      const thumbLink = document.createElement('a');
+      thumbLink.className = 'top-fav-thumb-wrap';
+      if (ytUrl) {
         thumbLink.href = ytUrl;
         thumbLink.target = '_blank';
         thumbLink.rel = 'noopener';
         thumbLink.onclick = function() { recordSongVisit(displaySong); };
-
-        const thumbImg = document.createElement('img');
-        thumbImg.alt = displaySong.title;
-        thumbImg.loading = 'lazy';
-        thumbImg.src = thumbUrl;
-        if (displaySong.videoId) {
-          thumbImg.onerror = function() {
-            this.onerror = null;
-            this.src = 'https://i.ytimg.com/vi/' + displaySong.videoId + '/mqdefault.jpg';
-          };
-        }
-        thumbLink.appendChild(thumbImg);
-        card.appendChild(thumbLink);
       }
 
-      if (ytUrl) {
-        const ytBtn = document.createElement('a');
-        ytBtn.className = 'top-fav-yt-btn';
-        ytBtn.href = ytUrl;
-        ytBtn.target = '_blank';
-        ytBtn.rel = 'noopener';
-        ytBtn.textContent = displaySong.videoId ? 'YouTubeで聴く' : '配信リンクで聴く';
-        ytBtn.onclick = function() { recordSongVisit(displaySong); };
-        card.appendChild(ytBtn);
+      const thumbImg = document.createElement('img');
+      thumbImg.alt = displaySong.title;
+      thumbImg.loading = 'lazy';
+      if (displaySong.videoId) {
+        thumbImg.src = 'https://i.ytimg.com/vi/' + displaySong.videoId + '/hqdefault.jpg';
+        thumbImg.onerror = function() {
+          this.onerror = null;
+          this.src = 'https://i.ytimg.com/vi/' + displaySong.videoId + '/mqdefault.jpg';
+        };
+      } else {
+        thumbImg.src = toDisplayableJacketUrl(displaySong.jacketUrl || displaySong.j) || '';
       }
+      thumbLink.appendChild(thumbImg);
+
+      const ytBtn = document.createElement('a');
+      ytBtn.className = 'top-fav-yt-btn';
+      ytBtn.href = ytUrl || '#';
+      ytBtn.target = '_blank';
+      ytBtn.rel = 'noopener';
+      ytBtn.textContent = 'YouTubeで聴く';
+      ytBtn.onclick = function() { recordSongVisit(displaySong); };
+
+      card.appendChild(badges);
+      card.appendChild(title);
+      card.appendChild(meta);
+      card.appendChild(thumbLink);
+      card.appendChild(ytBtn);
 
       box.innerHTML = '';
       box.appendChild(card);
