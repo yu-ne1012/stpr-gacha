@@ -4853,18 +4853,9 @@ const SHEET_CSV_URLS = [
 
     function isAlbumTrackSong(song) {
       if (!song) return false;
-      const cat = String(song.subCategory || song.c || '').trim();
-      if (cat === 'アルバム') return true;
       if (song.isAlbum === true) return true;
-
-      return Boolean(
-        String(song.albumName || song.al || '').trim() ||
-        String(song.jacketUrl || song.j || '').trim() ||
-        String(song.spotifyUrl || song.sp || '').trim() ||
-        String(song.appleMusicUrl || song.am || '').trim() ||
-        String(song.youtubeMusicUrl || song.ym || '').trim() ||
-        String(song.amazonMusicUrl || song.az || '').trim()
-      );
+      const mVal = String(song.mCol || song.albumName || song.al || '').trim();
+      return mVal.length > 0;
     }
 
     function isOriginalStyleSong(song) {
@@ -5054,29 +5045,24 @@ const SHEET_CSV_URLS = [
 
       songSheetRowsList.forEach(function(songRows) {
         const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
-        const isExplicitAlbumSheet =
-          h0.indexOf('album_name') !== -1 ||
-          h0.indexOf('jacket_url') !== -1 ||
-          h0.indexOf('spotify_url') !== -1 ||
-          h0.indexOf('apple_music_url') !== -1 ||
-          h0.indexOf('youtube_music_url') !== -1 ||
-          h0.indexOf('amazon_music_url') !== -1;
 
-        let colId = pickCol(h0, ['id', 'track_id', 'song_id'], isExplicitAlbumSheet ? 0 : -1);
-        let colPosted = pickCol(h0, ['posted_at', 'リリース日', '投稿日'], isExplicitAlbumSheet ? 1 : 0);
-        let colGroup = pickCol(h0, ['group', 'グループ', 'グループ名'], isExplicitAlbumSheet ? 2 : 1);
-        let colArtist = pickCol(h0, ['artist', 'アーティスト', 'メンバー'], isExplicitAlbumSheet ? 3 : 2);
-        let colType = pickCol(h0, ['type', '種別', '区分'], isExplicitAlbumSheet ? 4 : 3);
-        let colTitle = pickCol(h0, ['title', '曲名', 'タイトル'], isExplicitAlbumSheet ? 5 : 4);
-        let colVideoId = pickCol(h0, ['video_id', 'videoid', 'youtube_id'], isExplicitAlbumSheet ? -1 : 5);
-        let colSubCat = pickCol(h0, ['sub_category', 'subcategory', 'category', 'ジャンル'], isExplicitAlbumSheet ? -1 : 6);
-        let colAlbumName = isExplicitAlbumSheet ? pickCol(h0, ['album_name', 'album', 'アルバム名'], 6) : -1;
+        let colId = pickCol(h0, ['id', 'track_id', 'song_id'], -1);
+        let colPosted = pickCol(h0, ['posted_at', 'リリース日', '投稿日'], 0);
+        let colGroup = pickCol(h0, ['group', 'グループ', 'グループ名'], 1);
+        let colArtist = pickCol(h0, ['artist', 'アーティスト', 'メンバー'], 2);
+        let colType = pickCol(h0, ['type', '種別', '区分'], 3);
+        let colTitle = pickCol(h0, ['title', '曲名', 'タイトル'], 4);
+        let colVideoId = pickCol(h0, ['video_id', 'videoid', 'youtube_id'], 5);
+        let colSubCat = pickCol(h0, ['sub_category', 'subcategory', 'category', 'ジャンル'], 6);
+        let colAlbumName = pickCol(h0, ['album_name', 'album', 'アルバム名'], -1);
         let colSpotify = pickCol(h0, ['spotify_url', 'spotify'], -1);
         let colApple = pickCol(h0, ['apple_music_url', 'apple_music', 'applemusic_url'], -1);
         let colYtMusic = pickCol(h0, ['youtube_music_url', 'youtube_music', 'youtubemusic_url'], -1);
         let colAmazon = pickCol(h0, ['amazon_music_url', 'amazon_music', 'amazonmusic_url'], -1);
         let colJacket = pickCol(h0, ['jacket_url', 'jacket', 'ジャケットurl'], -1);
         let colActive = pickCol(h0, ['is_active', 'active', '有効'], -1);
+        // M列（インデックス 12）
+        const colM = 12;
 
         for (let i = 1; i < songRows.length; i++) {
           const row = songRows[i];
@@ -5087,27 +5073,21 @@ const SHEET_CSV_URLS = [
             if (act === 'FALSE' || act === '0' || act === '無効') continue;
           }
 
+          const mVal = (row.length > colM) ? String(row[colM] || '').trim() : '';
+          const isAlbumItem = mVal.length > 0;
+
           const id = (colId !== -1) ? String(row[colId] || '').trim() : '';
           const videoId = (colVideoId !== -1) ? String(row[colVideoId] || '').trim() : '';
           const title = (colTitle !== -1) ? String(row[colTitle] || '').trim() : '';
-          const albumName = (colAlbumName !== -1) ? String(row[colAlbumName] || '').trim() : '';
+          const albumName = (colAlbumName !== -1) ? String(row[colAlbumName] || '').trim() : (isAlbumItem ? mVal : '');
           const spotifyUrl = (colSpotify !== -1) ? String(row[colSpotify] || '').trim() : '';
           const appleMusicUrl = (colApple !== -1) ? String(row[colApple] || '').trim() : '';
           const youtubeMusicUrl = (colYtMusic !== -1) ? String(row[colYtMusic] || '').trim() : '';
           const amazonMusicUrl = (colAmazon !== -1) ? String(row[colAmazon] || '').trim() : '';
           const jacketUrl = (colJacket !== -1) ? String(row[colJacket] || '').trim() : '';
 
-          const hasTrackAlbumField = Boolean(
-            albumName ||
-            jacketUrl ||
-            spotifyUrl ||
-            appleMusicUrl ||
-            youtubeMusicUrl ||
-            amazonMusicUrl
-          );
-
           if (!title) continue;
-          if (!videoId && !id && !isExplicitAlbumSheet && !hasTrackAlbumField) continue;
+          if (!videoId && !id && !isAlbumItem) continue;
 
           const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
           const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
@@ -5117,10 +5097,8 @@ const SHEET_CSV_URLS = [
 
           let subCategory = (colSubCat !== -1) ? String(row[colSubCat] || '').trim() : '';
           if (!subCategory) {
-            subCategory = (isExplicitAlbumSheet || hasTrackAlbumField) ? 'アルバム' : 'その他・未分類';
+            subCategory = isAlbumItem ? 'アルバム' : 'その他・未分類';
           }
-
-          const isAlbumItem = (subCategory === 'アルバム') || isExplicitAlbumSheet || hasTrackAlbumField;
 
           songs.push({
             id: id,
@@ -5132,6 +5110,7 @@ const SHEET_CSV_URLS = [
             v: videoId,
             c: subCategory,
             al: albumName,
+            mCol: mVal,
             j: jacketUrl,
             sp: spotifyUrl,
             am: appleMusicUrl,
