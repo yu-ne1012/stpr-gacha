@@ -4858,6 +4858,36 @@
       return await res.json();
     }
 
+    function getSongLogKey(song) {
+      if (!song) return '';
+      const id = String(song.id || '').trim();
+      if (id) return id;
+
+      const vid = String(song.videoId || song.v || '').trim();
+      if (vid) return vid;
+
+      const album = String(song.albumName || song.al || '').trim();
+      const title = String(song.title || song.n || '').trim();
+      const artist = String(song.artist || song.a || '').trim();
+      const group = String(song.group || song.g || '').trim();
+      return 'track:' + [album, group, artist, title].join('__');
+    }
+
+    function isOriginalStyleSong(song) {
+      if (!song) return false;
+      const cat = String(song.subCategory || song.c || '').trim();
+      const hasAlbum = Boolean(
+        cat === 'アルバム' ||
+        String(song.albumName || song.al || '').trim() ||
+        String(song.jacketUrl || song.j || '').trim() ||
+        String(song.spotifyUrl || song.sp || '').trim() ||
+        String(song.appleMusicUrl || song.am || '').trim() ||
+        String(song.youtubeMusicUrl || song.ym || '').trim() ||
+        String(song.amazonMusicUrl || song.az || '').trim()
+      );
+      return cat === 'オリ曲' || hasAlbum;
+    }
+
     function parseCsvRows(text) {
       const rows = [];
       let row = [];
@@ -5075,6 +5105,87 @@
       }
 
       return { songs: songs, colors: colors };
+    }
+
+    function getHistoryIdSet() {
+      return new Set(
+        historyList
+          .map(function(s) { return getSongLogKey(s); })
+          .filter(Boolean)
+      );
+    }
+
+    function getFilteredCandidates(state) {
+      if (!cachedBundle || !cachedBundle.songs) return [];
+      const seenSet = getHistoryIdSet();
+      const selectedGroups = Array.isArray(state.groups)
+        ? state.groups.filter(function(g) { return g && g !== 'ALL'; })
+        : (state.group && state.group !== 'ALL' ? [state.group] : []);
+
+      return cachedBundle.songs.filter(function(s) {
+        const matchG = (selectedGroups.length === 0) || selectedGroups.some(function(g) {
+          return matchHistoryGroup(s.g, g);
+        });
+        const matchC = (state.category === 'ALL') || (s.c === state.category);
+        const matchU = (!state.unexploredOnly) || (!seenSet.has(getSongLogKey(s)));
+        return matchG && matchC && matchU;
+      });
+    }
+
+    function getTotalUnexploredCount() {
+      if (!cachedBundle || !cachedBundle.songs) return null;
+      const seenSet = getHistoryIdSet();
+      let count = 0;
+      cachedBundle.songs.forEach(function(s) {
+        if (!seenSet.has(getSongLogKey(s))) count++;
+      });
+      return count;
+    }
+
+    function formatShortDate(dateObj) {
+      const yy = String(dateObj.getFullYear()).slice(-2);
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      return yy + '.' + mm + '.' + dd;
+    }
+
+    function recordSongVisit(song) {
+      const key = getSongLogKey(song);
+      if (!song || !key) return;
+      if (isCurrentSongDailyPick && currentSong && getSongLogKey(currentSong) === key) {
+        return;
+      }
+      const prev = visitMap[key] || { count: 0, lastDate: '' };
+      visitMap[key] = {
+        count: prev.count + 1,
+        lastDate: formatShortDate(new Date())
+      };
+      saveJson(VISITS_KEY, visitMap);
+      updateResultVisitStatus();
+      updateVipCrownVisibility();
+      if (activePage === 'history') renderHistoryPage();
+    }
+
+    function updateResultVisitStatus() {
+      const el = document.getElementById('resultVisitStatus');
+      if (!el || !currentSong) return;
+      if (isCurrentSongDailyPick) {
+        el.textContent = "TODAY'S PICK（半券・参戦スタンプ対象外）";
+        return;
+      }
+      const key = getSongLogKey(currentSong);
+      const info = visitMap[key];
+      if (!info || !info.count) {
+        el.textContent = '未参戦（リンクから聴くと半券にスタンプ）';
+      } else {
+        el.textContent = '参戦スタンプ済：' + info.count + '回（最終 ' + info.lastDate + '）';
+      }
+    }
+
+    function resolveSongColors(song) {
+      const gCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group && cachedBundle.colors.group[song.group]) || song.groupColor || '#64748b';
+      const aCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.artist && cachedBundle.colors.artist[song.artist]) || song.artistColor || gCol;
+      return { groupColor: gCol, artistColor: aCol };
     }
 
     function initState() {
