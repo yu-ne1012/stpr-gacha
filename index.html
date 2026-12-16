@@ -2412,7 +2412,6 @@
     .char-counter { text-align: right; font-size: 0.76rem; color: var(--text-sub); }
     .char-counter.over { color: #fca5a5; font-weight: 700; }
 
-    /* VIPルーム＆観音開き */
     .entrance-overlay {
       position: fixed;
       inset: 0;
@@ -2910,7 +2909,6 @@
       color: rgba(254, 240, 138, 0.55);
     }
 
-    /* ライブ開幕演出＆アルバムひび割れ演出 */
     .live-overlay {
       position: fixed;
       inset: 0;
@@ -3260,7 +3258,6 @@
       100% { transform: translate(-50%, -50%) scale(1); }
     }
 
-    /* アルバム曲専用演出 */
     .live-overlay.is-album-mode .stage-wide-monitor {
       background: radial-gradient(circle at 50% 50%, rgba(3, 5, 11, 0.98) 0%, rgba(0, 1, 3, 1) 100%);
       box-shadow:
@@ -3418,7 +3415,6 @@
       overflow: hidden;
     }
 
-    /* ライトモード */
     body.light-mode {
       background-color: #f5f3ef;
       background-image:
@@ -3663,7 +3659,6 @@
       animation: crownLightSwitchPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     }
 
-    /* アルバム曲用ジャケット枠＆縦4本サブスクボタン */
     .album-result-box {
       display: none;
       flex-direction: column;
@@ -3850,7 +3845,6 @@
     <div id="errorBanner" class="error-banner"></div>
   </header>
 
-  <!-- STAGE画面（ホーム） -->
   <div id="stageScreen" class="screen active" style="position:relative;">
     <div class="ticket-stage-wrap">
       <button id="ticketDrawBtn" class="ticket-btn" type="button" onclick="drawGacha()">
@@ -3909,7 +3903,6 @@
     </div>
   </div>
 
-  <!-- SPECIAL画面 -->
   <div id="specialScreen" class="screen">
     <div class="panel">
       <div class="section-title-row">
@@ -3978,7 +3971,6 @@
     </button>
   </div>
 
-  <!-- NEW画面 -->
   <div id="newScreen" class="screen">
     <div class="panel">
       <div class="section-title-row">
@@ -3992,7 +3984,6 @@
     </div>
   </div>
 
-  <!-- SETLIST画面 -->
   <div id="setlistScreen" class="screen">
     <div class="setlist-tabs-wrap" id="setlistTabsWrap"></div>
 
@@ -4046,7 +4037,6 @@
     </div>
   </div>
 
-  <!-- HISTORY画面 -->
   <div id="historyScreen" class="screen">
     <div class="history-subtabs">
       <button id="tabStubsBtn" class="history-subtab-btn active" type="button" onclick="switchHistorySubTab('stubs')">チケット半券</button>
@@ -4182,7 +4172,6 @@
     </div>
   </div>
 
-  <!-- RESULT画面 -->
   <div id="resultScreen" class="screen">
     <div id="resultCard" class="result-card">
       <div id="resultAfterglowLayer" class="result-afterglow-layer"></div>
@@ -4244,7 +4233,6 @@
     </div>
   </div>
 
-  <!-- 初回限定・観音開きウェルカム扉演出 -->
   <div id="entranceOverlay" class="entrance-overlay" aria-hidden="true">
     <div class="door-light-burst"></div>
     <div class="luxury-door door-left"></div>
@@ -4279,7 +4267,6 @@
     </div>
   </div>
 
-  <!-- VIP ROOM ショーケース -->
   <section id="vipRoomScreen" class="vip-room-screen" aria-hidden="true">
     <div class="vip-spotlight vip-spot-l"></div>
     <div class="vip-spotlight vip-spot-r"></div>
@@ -4302,7 +4289,6 @@
     </footer>
   </section>
 
-  <!-- 下部ナビゲーション -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button id="navStage" class="nav-item active" type="button" onclick="navigateTo('stage')">
@@ -4324,7 +4310,6 @@
     </div>
   </nav>
 
-  <!-- 絞り込みモーダル -->
   <div id="filterModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'filterModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -4376,7 +4361,6 @@
     </div>
   </div>
 
-  <!-- お気に入りデコレーションモーダル -->
   <div id="favDecoModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'favDecoModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -4420,7 +4404,6 @@
     </div>
   </div>
 
-  <!-- セトリ追加モーダル -->
   <div id="addToSetlistModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'addToSetlistModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -4435,7 +4418,6 @@
     </div>
   </div>
 
-  <!-- セトリ作成・編集モーダル -->
   <div id="setlistEditModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'setlistEditModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -4457,7 +4439,6 @@
     </div>
   </div>
 
-  <!-- シェアモーダル -->
   <div id="shareModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'shareModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -4486,7 +4467,6 @@
     </div>
   </div>
 
-  <!-- 動画報告モーダル -->
   <div id="reportModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'reportModal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -4526,7 +4506,6 @@
     </div>
   </div>
 
-  <!-- 収録確認＆リクエストモーダル -->
   <div id="catalogModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'catalogModal')">
     <div class="modal-card" style="max-width: 500px;">
       <div class="modal-header">
@@ -4634,7 +4613,6 @@
     </div>
   </div>
 
-  <!-- 新ライブ開幕・特効演出オーバーレイ -->
   <div id="liveOverlay" class="live-overlay">
     <div class="stage-flash-veil"></div>
     <div class="arena-camera" id="arenaCamera">
@@ -4710,10 +4688,10 @@
   </div>
 
 <script>
-    const SHEET_CSV_URLS = [
+
+const SHEET_CSV_URLS = [
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=1003&single=true&output=csv'
-      // 必要に応じて「アルバム曲マスタ」の公開CSV URLをここに追記
     ];
 
     const GAS_REPORT_API_URL = 'https://script.google.com/macros/s/AKfycbxE0rx_0D6CzItKQrvlcvcawDCkmiFAsY-prA_r463Ocde0zMbJK0s2fWabKfbPLSd78Q/exec';
@@ -4873,11 +4851,10 @@
       return 'track:' + [album, group, artist, title].join('__');
     }
 
-    function isOriginalStyleSong(song) {
+    function isAlbumTrackSong(song) {
       if (!song) return false;
       const cat = String(song.subCategory || song.c || '').trim();
-      const hasAlbum = Boolean(
-        cat === 'アルバム' ||
+      const hasAlbumMeta = Boolean(
         String(song.albumName || song.al || '').trim() ||
         String(song.jacketUrl || song.j || '').trim() ||
         String(song.spotifyUrl || song.sp || '').trim() ||
@@ -4885,7 +4862,13 @@
         String(song.youtubeMusicUrl || song.ym || '').trim() ||
         String(song.amazonMusicUrl || song.az || '').trim()
       );
-      return cat === 'オリ曲' || hasAlbum;
+      return cat === 'アルバム' || hasAlbumMeta;
+    }
+
+    function isOriginalStyleSong(song) {
+      if (!song) return false;
+      const cat = String(song.subCategory || song.c || '').trim();
+      return cat === 'オリ曲' || isAlbumTrackSong(song);
     }
 
     function parseCsvRows(text) {
@@ -5085,7 +5068,7 @@
         let colTitle = pickCol(h0, ['title', '曲名', 'タイトル'], hasAlbumCols ? 5 : 4);
         let colVideoId = pickCol(h0, ['video_id', 'videoid', 'youtube_id'], hasAlbumCols ? -1 : 5);
         let colSubCat = pickCol(h0, ['sub_category', 'subcategory', 'category', 'ジャンル'], hasAlbumCols ? -1 : 6);
-        let colAlbumName = pickCol(h0, ['album_name', 'album', 'アルバム名'], hasAlbumCols ? 6 : -1);
+        let colAlbumName = hasAlbumCols ? pickCol(h0, ['album_name', 'album', 'アルバム名'], 6) : -1;
         let colSpotify = pickCol(h0, ['spotify_url', 'spotify'], -1);
         let colApple = pickCol(h0, ['apple_music_url', 'apple_music', 'applemusic_url'], -1);
         let colYtMusic = pickCol(h0, ['youtube_music_url', 'youtube_music', 'youtubemusic_url'], -1);
@@ -5446,28 +5429,30 @@
        VIPルーム
     ========================================================= */
     function getVipSongs() {
-      const qualifiedIds = Object.keys(visitMap).filter(function(vid) {
-        return visitMap[vid] && Number(visitMap[vid].count) >= VIP_THRESHOLD;
+      const qualifiedKeys = Object.keys(visitMap).filter(function(k) {
+        return visitMap[k] && Number(visitMap[k].count) >= VIP_THRESHOLD;
       });
-      if (qualifiedIds.length === 0) return [];
+      if (qualifiedKeys.length === 0) return [];
 
-      const historyById = {};
+      const historyByKey = {};
       historyList.forEach(function(h) {
-        if (h && h.videoId) historyById[h.videoId] = h;
+        const k = getSongLogKey(h);
+        if (k) historyByKey[k] = h;
       });
 
-      const masterById = {};
+      const masterByKey = {};
       if (cachedBundle && Array.isArray(cachedBundle.songs)) {
         cachedBundle.songs.forEach(function(s) {
-          if (s && s.v) masterById[s.v] = s;
+          const k = getSongLogKey(s);
+          if (k) masterByKey[k] = s;
         });
       }
 
       const list = [];
-      qualifiedIds.forEach(function(vid) {
-        const vInfo = visitMap[vid];
-        const hItem = historyById[vid];
-        const mItem = masterById[vid];
+      qualifiedKeys.forEach(function(k) {
+        const vInfo = visitMap[k];
+        const hItem = historyByKey[k];
+        const mItem = masterByKey[k];
 
         if (hItem) {
           const cols = resolveSongColors(hItem);
@@ -5480,6 +5465,7 @@
           const gCol = (colorsObj.group && colorsObj.group[mItem.g]) || '#64748b';
           const aCol = (colorsObj.artist && colorsObj.artist[mItem.a]) || gCol;
           list.push({
+            id: mItem.id || '',
             postedAt: mItem.d,
             group: mItem.g,
             artist: mItem.a,
@@ -5487,6 +5473,12 @@
             title: mItem.n,
             videoId: mItem.v,
             subCategory: mItem.c,
+            albumName: mItem.al || '',
+            jacketUrl: mItem.j || '',
+            spotifyUrl: mItem.sp || '',
+            appleMusicUrl: mItem.am || '',
+            youtubeMusicUrl: mItem.ym || '',
+            amazonMusicUrl: mItem.az || '',
             groupColor: gCol,
             artistColor: aCol,
             playCount: Number(vInfo.count) || VIP_THRESHOLD,
@@ -5494,12 +5486,13 @@
           });
         } else {
           list.push({
+            id: k,
             postedAt: '',
             group: 'STPR',
             artist: 'STPR',
             type: 'グループ',
-            title: 'VIP TRACK (' + vid + ')',
-            videoId: vid,
+            title: 'VIP TRACK (' + k + ')',
+            videoId: k,
             subCategory: 'オリ曲',
             groupColor: '#fde047',
             artistColor: '#fde047',
@@ -5520,8 +5513,8 @@
         crownBtn.classList.remove('show');
         return;
       }
-      const hasVip = Object.keys(visitMap).some(function(vid) {
-        return visitMap[vid] && Number(visitMap[vid].count) >= VIP_THRESHOLD;
+      const hasVip = Object.keys(visitMap).some(function(k) {
+        return visitMap[k] && Number(visitMap[k].count) >= VIP_THRESHOLD;
       });
       crownBtn.classList.toggle('show', hasVip);
     }
@@ -5630,6 +5623,9 @@
         const modeTag = (song.type === 'グループ' ? 'GROUP' : 'SOLO') + ' · ' + (song.subCategory || 'TRACK');
         const subtitle = (song.type === 'グループ') ? song.group : (song.artist + ' · ' + song.group);
         const dateStr = song.unlockedAt ? ('ARCHIVED ' + song.unlockedAt) : 'VIP ARCHIVE';
+        const thumbSrc = song.videoId
+          ? ('https://i.ytimg.com/vi/' + escapeHtml(song.videoId) + '/hqdefault.jpg')
+          : (toDisplayableJacketUrl(song.jacketUrl || song.j) || '');
 
         const slot = document.createElement('div');
         slot.className = 'vip-card-slot';
@@ -5652,9 +5648,7 @@
               </div>
 
               <div class="vip-inner-color-layer">
-                <div class="vip-card-thumb-box">
-                  <img alt="${escapeHtml(song.title)}" src="https://i.ytimg.com/vi/${escapeHtml(song.videoId)}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${escapeHtml(song.videoId)}/mqdefault.jpg';">
-                </div>
+                ${thumbSrc ? `<div class="vip-card-thumb-box"><img alt="${escapeHtml(song.title)}" src="${escapeHtml(thumbSrc)}"></div>` : ''}
                 <span class="vip-card-mode-tag">${escapeHtml(modeTag)}</span>
                 <div class="vip-card-song-title">${escapeHtml(song.title)}</div>
                 <div class="vip-card-divider"></div>
@@ -5809,7 +5803,7 @@
         renderVipCarouselPositions();
       } else {
         const song = vipSongsList[idx];
-        if (song && song.videoId) {
+        if (song) {
           closeVipRoom();
           openSongResult(song, false, false, song.encoreCount || 1);
         }
@@ -6114,6 +6108,7 @@
           const memberColors = (colorsObj.groupMembers && colorsObj.groupMembers[picked.g]) || [groupColor];
 
           const songObj = {
+            id: picked.id || '',
             postedAt: picked.d,
             group: picked.g,
             artist: picked.a,
@@ -6242,8 +6237,13 @@
       const displaySong = Object.assign({}, topFavorite, resolved);
       const mainHex = getSongMainColor(displaySong);
       const isKX = isKnightXGroup(displaySong.group);
-      const isOriginal = displaySong.subCategory === 'オリ曲';
-      const ytUrl = 'https://www.youtube.com/watch?v=' + displaySong.videoId;
+      const isOriginal = isOriginalStyleSong(displaySong);
+      const ytUrl = displaySong.videoId
+        ? ('https://www.youtube.com/watch?v=' + displaySong.videoId)
+        : (displaySong.youtubeMusicUrl || displaySong.spotifyUrl || displaySong.appleMusicUrl || displaySong.amazonMusicUrl || '');
+      const thumbUrl = displaySong.videoId
+        ? ('https://i.ytimg.com/vi/' + displaySong.videoId + '/hqdefault.jpg')
+        : (toDisplayableJacketUrl(displaySong.jacketUrl || displaySong.j) || '');
 
       const frameCls = (topFavDeco.frame && topFavDeco.frame !== 'normal') ? (' deco-frame-' + topFavDeco.frame) : '';
       const card = document.createElement('div');
@@ -6299,7 +6299,7 @@
 
       const catBadge = document.createElement('span');
       catBadge.className = 'badge ' + (isOriginal ? 'badge-original' : 'badge-cover');
-      catBadge.textContent = isOriginal ? 'ORIGINAL MV' : displaySong.subCategory;
+      catBadge.textContent = displaySong.subCategory === 'オリ曲' ? 'ORIGINAL MV' : displaySong.subCategory;
       badges.appendChild(catBadge);
 
       const groupBadge = document.createElement('span');
@@ -6327,36 +6327,42 @@
       meta.className = 'top-fav-meta';
       meta.textContent = '投稿日：' + (displaySong.postedAt || '');
 
-      const thumbLink = document.createElement('a');
-      thumbLink.className = 'top-fav-thumb-wrap';
-      thumbLink.href = ytUrl;
-      thumbLink.target = '_blank';
-      thumbLink.rel = 'noopener';
-      thumbLink.onclick = function() { recordSongVisit(displaySong); };
-
-      const thumbImg = document.createElement('img');
-      thumbImg.alt = displaySong.title;
-      thumbImg.loading = 'lazy';
-      thumbImg.src = 'https://i.ytimg.com/vi/' + displaySong.videoId + '/hqdefault.jpg';
-      thumbImg.onerror = function() {
-        this.onerror = null;
-        this.src = 'https://i.ytimg.com/vi/' + displaySong.videoId + '/mqdefault.jpg';
-      };
-      thumbLink.appendChild(thumbImg);
-
-      const ytBtn = document.createElement('a');
-      ytBtn.className = 'top-fav-yt-btn';
-      ytBtn.href = ytUrl;
-      ytBtn.target = '_blank';
-      ytBtn.rel = 'noopener';
-      ytBtn.textContent = 'YouTubeで聴く';
-      ytBtn.onclick = function() { recordSongVisit(displaySong); };
-
       card.appendChild(badges);
       card.appendChild(title);
       card.appendChild(meta);
-      card.appendChild(thumbLink);
-      card.appendChild(ytBtn);
+
+      if (thumbUrl && ytUrl) {
+        const thumbLink = document.createElement('a');
+        thumbLink.className = 'top-fav-thumb-wrap';
+        thumbLink.href = ytUrl;
+        thumbLink.target = '_blank';
+        thumbLink.rel = 'noopener';
+        thumbLink.onclick = function() { recordSongVisit(displaySong); };
+
+        const thumbImg = document.createElement('img');
+        thumbImg.alt = displaySong.title;
+        thumbImg.loading = 'lazy';
+        thumbImg.src = thumbUrl;
+        if (displaySong.videoId) {
+          thumbImg.onerror = function() {
+            this.onerror = null;
+            this.src = 'https://i.ytimg.com/vi/' + displaySong.videoId + '/mqdefault.jpg';
+          };
+        }
+        thumbLink.appendChild(thumbImg);
+        card.appendChild(thumbLink);
+      }
+
+      if (ytUrl) {
+        const ytBtn = document.createElement('a');
+        ytBtn.className = 'top-fav-yt-btn';
+        ytBtn.href = ytUrl;
+        ytBtn.target = '_blank';
+        ytBtn.rel = 'noopener';
+        ytBtn.textContent = displaySong.videoId ? 'YouTubeで聴く' : '配信リンクで聴く';
+        ytBtn.onclick = function() { recordSongVisit(displaySong); };
+        card.appendChild(ytBtn);
+      }
 
       box.innerHTML = '';
       box.appendChild(card);
@@ -6498,6 +6504,7 @@
       const mainHex = (picked.t === 'グループ') ? gColor : aColor;
 
       const songObj = {
+        id: picked.id || '',
         postedAt: picked.d,
         group: picked.g,
         artist: picked.a,
@@ -6524,7 +6531,9 @@
       img.className = 'daily-pick-thumb';
       img.alt = picked.n;
       img.loading = 'lazy';
-      img.src = 'https://i.ytimg.com/vi/' + picked.v + '/mqdefault.jpg';
+      img.src = picked.v
+        ? ('https://i.ytimg.com/vi/' + picked.v + '/mqdefault.jpg')
+        : (toDisplayableJacketUrl(picked.j) || '');
 
       const info = document.createElement('div');
       info.className = 'daily-pick-info';
@@ -6583,7 +6592,7 @@
         });
 
       const seenSet = getHistoryIdSet();
-      const unlockedCount = monthlySongs.filter(function(s) { return seenSet.has(s.v); }).length;
+      const unlockedCount = monthlySongs.filter(function(s) { return seenSet.has(getSongLogKey(s)); }).length;
 
       if (countEl) {
         countEl.textContent = '解放 ' + unlockedCount + ' / ' + monthlySongs.length + '曲';
@@ -6598,7 +6607,8 @@
       listDiv.className = 'new-song-list';
 
       monthlySongs.forEach(function(s) {
-        const isDiscovered = seenSet.has(s.v);
+        const sKey = getSongLogKey(s);
+        const isDiscovered = seenSet.has(sKey);
         const gColor = (cachedBundle.colors && cachedBundle.colors.group[s.g]) || '#64748b';
         const aColor = (cachedBundle.colors && cachedBundle.colors.artist[s.a]) || gColor;
         const mainHex = (s.t === 'グループ') ? gColor : aColor;
@@ -6609,9 +6619,10 @@
 
         if (isDiscovered) {
           card.onclick = function() {
-            const histMatch = historyList.find(function(h) { return h.videoId === s.v; });
+            const histMatch = historyList.find(function(h) { return getSongLogKey(h) === sKey; });
             const enc = (histMatch && histMatch.encoreCount) || 1;
             openSongResult({
+              id: s.id || '',
               postedAt: s.d,
               group: s.g,
               artist: s.a,
@@ -6719,9 +6730,9 @@
       initRandom10MemberOptions();
     }
 
-    function getActiveSongIdSet() {
+    function getActiveSongKeySet() {
       if (!cachedBundle || !Array.isArray(cachedBundle.songs)) return null;
-      return new Set(cachedBundle.songs.map(function(s) { return s.v; }));
+      return new Set(cachedBundle.songs.map(function(s) { return getSongLogKey(s); }).filter(Boolean));
     }
 
     function applyRandom10ToCurrentSetlist(sourcePool, labelSuffix) {
@@ -6730,22 +6741,23 @@
         return;
       }
 
-      const activeIdSet = getActiveSongIdSet();
-      const uniqueById = [];
+      const activeKeySet = getActiveSongKeySet();
+      const uniqueByKey = [];
       const seen = new Set();
       sourcePool.forEach(function(s) {
-        if (!s || !s.videoId || seen.has(s.videoId)) return;
-        if (activeIdSet && !activeIdSet.has(s.videoId)) return;
-        seen.add(s.videoId);
-        uniqueById.push(Object.assign({}, s, resolveSongColors(s)));
+        const k = getSongLogKey(s);
+        if (!s || !k || seen.has(k)) return;
+        if (activeKeySet && !activeKeySet.has(k)) return;
+        seen.add(k);
+        uniqueByKey.push(Object.assign({}, s, resolveSongColors(s)));
       });
 
-      if (uniqueById.length === 0) {
+      if (uniqueByKey.length === 0) {
         showToast('対象の有効な履歴（半券）がありません');
         return;
       }
 
-      const shuffled = uniqueById.slice();
+      const shuffled = uniqueByKey.slice();
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const tmp = shuffled[i];
@@ -6797,22 +6809,23 @@
         return;
       }
 
-      const activeIdSet = getActiveSongIdSet();
-      const uniqueById = [];
+      const activeKeySet = getActiveSongKeySet();
+      const uniqueByKey = [];
       const seen = new Set();
       currentFilteredHistory.forEach(function(s) {
-        if (!s || !s.videoId || seen.has(s.videoId)) return;
-        if (activeIdSet && !activeIdSet.has(s.videoId)) return;
-        seen.add(s.videoId);
-        uniqueById.push(Object.assign({}, s, resolveSongColors(s)));
+        const k = getSongLogKey(s);
+        if (!s || !k || seen.has(k)) return;
+        if (activeKeySet && !activeKeySet.has(k)) return;
+        seen.add(k);
+        uniqueByKey.push(Object.assign({}, s, resolveSongColors(s)));
       });
 
-      if (uniqueById.length === 0) {
+      if (uniqueByKey.length === 0) {
         showToast('対象の有効な履歴（半券）がありません');
         return;
       }
 
-      const shuffled = uniqueById.slice();
+      const shuffled = uniqueByKey.slice();
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const tmp = shuffled[i];
@@ -6988,10 +7001,10 @@
       let stampedCount = 0;
 
       sl.songs.slice(0, 50).forEach(function(s) {
-        const vid = String((s && (s.videoId || s.v)) || '').trim();
-        if (!vid) return;
-        const prev = visitMap[vid] || { count: 0, lastDate: '' };
-        visitMap[vid] = {
+        const key = getSongLogKey(s);
+        if (!key) return;
+        const prev = visitMap[key] || { count: 0, lastDate: '' };
+        visitMap[key] = {
           count: prev.count + 1,
           lastDate: todayStr
         };
@@ -7115,7 +7128,7 @@
 
     function createSetlistFromUnvisited() {
       const unvisitedSongs = currentFilteredHistory.filter(function(song) {
-        const vInfo = visitMap[song.videoId];
+        const vInfo = visitMap[getSongLogKey(song)];
         return !(vInfo && vInfo.count > 0);
       });
 
@@ -7237,13 +7250,13 @@
       });
 
       const filtered = scopeHistory.filter(function(song) {
-        const vInfo = visitMap[song.videoId];
+        const vInfo = visitMap[getSongLogKey(song)];
         const hasVisit = Boolean(vInfo && vInfo.count > 0);
         if (visitVal === 'VISITED' && !hasVisit) return false;
         if (visitVal === 'UNVISITED' && hasVisit) return false;
 
         if (!q) return true;
-        const hay = [song.title, song.artist, song.group, song.subCategory].join(' ').toLowerCase();
+        const hay = [song.title, song.artist, song.group, song.subCategory, song.albumName].join(' ').toLowerCase();
         return hay.includes(q);
       });
 
@@ -7568,7 +7581,7 @@
         let topSong = null;
         let topPlays = 0;
         histG.forEach(function(s) {
-          const p = (visitMap[s.videoId] && visitMap[s.videoId].count) || 0;
+          const p = (visitMap[getSongLogKey(s)] && visitMap[getSongLogKey(s)].count) || 0;
           if (p > topPlays) {
             topPlays = p;
             topSong = s;
@@ -7591,7 +7604,7 @@
           creatorMap[s.a] = { name: s.a, group: s.g, totalMaster: 0, discovered: 0 };
         }
         creatorMap[s.a].totalMaster += 1;
-        if (seenSet.has(s.v)) creatorMap[s.a].discovered += 1;
+        if (seenSet.has(getSongLogKey(s))) creatorMap[s.a].discovered += 1;
       });
       const creatorList = Object.values(creatorMap);
 
@@ -8201,10 +8214,13 @@
       const ta = document.getElementById('shareTextArea');
       if (shareContext.mode === 'song' && currentSong) {
         const singer = (currentSong.type === 'グループ') ? currentSong.group : currentSong.artist;
+        const shareUrl = currentSong.videoId
+          ? ('https://www.youtube.com/watch?v=' + currentSong.videoId)
+          : (currentSong.youtubeMusicUrl || currentSong.spotifyUrl || currentSong.appleMusicUrl || currentSong.amazonMusicUrl || '');
         ta.value = [
           'STPR 楽曲ガチャで出会った1曲！',
           '「' + currentSong.title + '」 / ' + singer,
-          currentSong.videoId ? ('https://www.youtube.com/watch?v=' + currentSong.videoId) : '',
+          shareUrl,
           '#STPR楽曲ガチャ'
         ].filter(Boolean).join(NL);
       } else if (shareContext.mode === 'setlist') {
@@ -8474,14 +8490,7 @@
       const overlay = document.getElementById('liveOverlay');
       resetAlbumCrackState(overlay);
 
-      const isAlbumSong =
-        (song && song.subCategory === 'アルバム') ||
-        Boolean(String((song && (song.albumName || song.al)) || '').trim()) ||
-        Boolean(String((song && (song.jacketUrl || song.j)) || '').trim()) ||
-        Boolean(String((song && (song.spotifyUrl || song.sp)) || '').trim()) ||
-        Boolean(String((song && (song.appleMusicUrl || song.am)) || '').trim()) ||
-        Boolean(String((song && (song.youtubeMusicUrl || song.ym)) || '').trim()) ||
-        Boolean(String((song && (song.amazonMusicUrl || song.az)) || '').trim());
+      const isAlbumSong = isAlbumTrackSong(song);
       const isKX = isKnightXGroup(song.group);
       const groupHex = song.groupColor || '#FF6B95';
       const stageHex = isKX ? '#f1f5f9' : groupHex;
@@ -8619,7 +8628,7 @@
 
       card.style.setProperty('--theme-color', mainHex);
       card.style.setProperty('--theme-glow', hexToRgba(mainHex, 0.45));
-      card.classList.toggle('is-original', displaySong.subCategory === 'オリ曲');
+      card.classList.toggle('is-original', isOriginalStyleSong(displaySong));
 
       const badgesArea = document.getElementById('badgesArea');
       badgesArea.innerHTML = '';
@@ -8656,14 +8665,7 @@
 
       document.getElementById('songTitle').textContent = displaySong.title;
       document.getElementById('songMeta').textContent = '投稿日：' + displaySong.postedAt;
-      const isAlbumTrack =
-        displaySong.subCategory === 'アルバム' ||
-        Boolean(String((displaySong && (displaySong.albumName || displaySong.al)) || '').trim()) ||
-        Boolean(String((displaySong && (displaySong.jacketUrl || displaySong.j)) || '').trim()) ||
-        Boolean(String((displaySong && (displaySong.spotifyUrl || displaySong.sp)) || '').trim()) ||
-        Boolean(String((displaySong && (displaySong.appleMusicUrl || displaySong.am)) || '').trim()) ||
-        Boolean(String((displaySong && (displaySong.youtubeMusicUrl || displaySong.ym)) || '').trim()) ||
-        Boolean(String((displaySong && (displaySong.amazonMusicUrl || displaySong.az)) || '').trim());
+      const isAlbumTrack = isAlbumTrackSong(displaySong);
 
       card.classList.toggle('is-album-track', isAlbumTrack);
 
@@ -8766,18 +8768,20 @@
       });
     }
 
-    /* 報告＆収録確認（Git版：postToGasApi 経由） */
+    /* 報告＆収録確認 */
     function updateReportBtnState() {
       const btn = document.getElementById('reportVideoBtn');
       if (!btn || !currentSong) return;
-      const already = reportedVideoSet.has(currentSong.videoId);
+      const key = getSongLogKey(currentSong);
+      const already = reportedVideoSet.has(key);
       btn.disabled = already;
       btn.textContent = already ? '報告済み' : '動画を報告';
     }
 
     function openReportModal() {
       if (!currentSong) return;
-      if (reportedVideoSet.has(currentSong.videoId)) {
+      const key = getSongLogKey(currentSong);
+      if (reportedVideoSet.has(key)) {
         showToast('この動画はすでに報告済みです');
         return;
       }
@@ -8800,7 +8804,7 @@
 
       const payload = {
         action: 'report_video',
-        video_id: currentSong.videoId,
+        video_id: currentSong.videoId || getSongLogKey(currentSong),
         group: currentSong.group,
         artist: currentSong.artist,
         title: currentSong.title,
@@ -8811,7 +8815,7 @@
       try {
         const res = await postToGasApi(payload);
         if (res && res.ok) {
-          reportedVideoSet.add(currentSong.videoId);
+          reportedVideoSet.add(getSongLogKey(currentSong));
           saveJson(REPORTED_VIDEOS_KEY, Array.from(reportedVideoSet));
           updateReportBtnState();
           closeModal('reportModal');
@@ -8898,7 +8902,7 @@
       listEl.innerHTML = '';
 
       matched.slice(0, 30).forEach(function(s) {
-        const isDiscovered = seenSet.has(s.v);
+        const isDiscovered = seenSet.has(getSongLogKey(s));
         const gColor = (cachedBundle.colors && cachedBundle.colors.group[s.g]) || '#64748b';
         const aColor = (cachedBundle.colors && cachedBundle.colors.artist[s.a]) || gColor;
         const hitColor = (s.t === 'グループ') ? gColor : aColor;
@@ -8911,6 +8915,7 @@
           item.onclick = function() {
             closeModal('catalogModal');
             openSongResult({
+              id: s.id || '',
               postedAt: s.d,
               group: s.g,
               artist: s.a,
