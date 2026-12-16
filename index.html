@@ -4854,7 +4854,10 @@ const SHEET_CSV_URLS = [
     function isAlbumTrackSong(song) {
       if (!song) return false;
       const cat = String(song.subCategory || song.c || '').trim();
-      const hasAlbumMeta = Boolean(
+      if (cat === 'アルバム') return true;
+      if (song.isAlbum === true) return true;
+
+      return Boolean(
         String(song.albumName || song.al || '').trim() ||
         String(song.jacketUrl || song.j || '').trim() ||
         String(song.spotifyUrl || song.sp || '').trim() ||
@@ -4862,7 +4865,6 @@ const SHEET_CSV_URLS = [
         String(song.youtubeMusicUrl || song.ym || '').trim() ||
         String(song.amazonMusicUrl || song.az || '').trim()
       );
-      return cat === 'アルバム' || hasAlbumMeta;
     }
 
     function isOriginalStyleSong(song) {
@@ -5052,7 +5054,7 @@ const SHEET_CSV_URLS = [
 
       songSheetRowsList.forEach(function(songRows) {
         const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
-        const hasAlbumCols =
+        const isExplicitAlbumSheet =
           h0.indexOf('album_name') !== -1 ||
           h0.indexOf('jacket_url') !== -1 ||
           h0.indexOf('spotify_url') !== -1 ||
@@ -5060,15 +5062,15 @@ const SHEET_CSV_URLS = [
           h0.indexOf('youtube_music_url') !== -1 ||
           h0.indexOf('amazon_music_url') !== -1;
 
-        let colId = pickCol(h0, ['id', 'track_id', 'song_id'], hasAlbumCols ? 0 : -1);
-        let colPosted = pickCol(h0, ['posted_at', 'リリース日', '投稿日'], hasAlbumCols ? 1 : 0);
-        let colGroup = pickCol(h0, ['group', 'グループ', 'グループ名'], hasAlbumCols ? 2 : 1);
-        let colArtist = pickCol(h0, ['artist', 'アーティスト', 'メンバー'], hasAlbumCols ? 3 : 2);
-        let colType = pickCol(h0, ['type', '種別', '区分'], hasAlbumCols ? 4 : 3);
-        let colTitle = pickCol(h0, ['title', '曲名', 'タイトル'], hasAlbumCols ? 5 : 4);
-        let colVideoId = pickCol(h0, ['video_id', 'videoid', 'youtube_id'], hasAlbumCols ? -1 : 5);
-        let colSubCat = pickCol(h0, ['sub_category', 'subcategory', 'category', 'ジャンル'], hasAlbumCols ? -1 : 6);
-        let colAlbumName = hasAlbumCols ? pickCol(h0, ['album_name', 'album', 'アルバム名'], 6) : -1;
+        let colId = pickCol(h0, ['id', 'track_id', 'song_id'], isExplicitAlbumSheet ? 0 : -1);
+        let colPosted = pickCol(h0, ['posted_at', 'リリース日', '投稿日'], isExplicitAlbumSheet ? 1 : 0);
+        let colGroup = pickCol(h0, ['group', 'グループ', 'グループ名'], isExplicitAlbumSheet ? 2 : 1);
+        let colArtist = pickCol(h0, ['artist', 'アーティスト', 'メンバー'], isExplicitAlbumSheet ? 3 : 2);
+        let colType = pickCol(h0, ['type', '種別', '区分'], isExplicitAlbumSheet ? 4 : 3);
+        let colTitle = pickCol(h0, ['title', '曲名', 'タイトル'], isExplicitAlbumSheet ? 5 : 4);
+        let colVideoId = pickCol(h0, ['video_id', 'videoid', 'youtube_id'], isExplicitAlbumSheet ? -1 : 5);
+        let colSubCat = pickCol(h0, ['sub_category', 'subcategory', 'category', 'ジャンル'], isExplicitAlbumSheet ? -1 : 6);
+        let colAlbumName = isExplicitAlbumSheet ? pickCol(h0, ['album_name', 'album', 'アルバム名'], 6) : -1;
         let colSpotify = pickCol(h0, ['spotify_url', 'spotify'], -1);
         let colApple = pickCol(h0, ['apple_music_url', 'apple_music', 'applemusic_url'], -1);
         let colYtMusic = pickCol(h0, ['youtube_music_url', 'youtube_music', 'youtubemusic_url'], -1);
@@ -5095,8 +5097,7 @@ const SHEET_CSV_URLS = [
           const amazonMusicUrl = (colAmazon !== -1) ? String(row[colAmazon] || '').trim() : '';
           const jacketUrl = (colJacket !== -1) ? String(row[colJacket] || '').trim() : '';
 
-          const isAlbumRow = Boolean(
-            hasAlbumCols ||
+          const hasTrackAlbumField = Boolean(
             albumName ||
             jacketUrl ||
             spotifyUrl ||
@@ -5106,7 +5107,7 @@ const SHEET_CSV_URLS = [
           );
 
           if (!title) continue;
-          if (!videoId && !id && !isAlbumRow) continue;
+          if (!videoId && !id && !isExplicitAlbumSheet && !hasTrackAlbumField) continue;
 
           const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
           const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
@@ -5116,8 +5117,10 @@ const SHEET_CSV_URLS = [
 
           let subCategory = (colSubCat !== -1) ? String(row[colSubCat] || '').trim() : '';
           if (!subCategory) {
-            subCategory = isAlbumRow ? 'アルバム' : 'その他・未分類';
+            subCategory = (isExplicitAlbumSheet || hasTrackAlbumField) ? 'アルバム' : 'その他・未分類';
           }
+
+          const isAlbumItem = (subCategory === 'アルバム') || isExplicitAlbumSheet || hasTrackAlbumField;
 
           songs.push({
             id: id,
@@ -5133,7 +5136,8 @@ const SHEET_CSV_URLS = [
             sp: spotifyUrl,
             am: appleMusicUrl,
             ym: youtubeMusicUrl,
-            az: amazonMusicUrl
+            az: amazonMusicUrl,
+            isAlbum: isAlbumItem
           });
         }
       });
