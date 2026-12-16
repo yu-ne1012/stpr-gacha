@@ -5008,7 +5008,7 @@
         })
       );
 
-      let songRows = null;
+      const songSheetRowsList = [];
       let colorRows = null;
 
       texts.forEach(function(csvText) {
@@ -5018,11 +5018,11 @@
         if (header.indexOf('対象名') !== -1 || header.indexOf('カラーコード') !== -1) {
           colorRows = parsed;
         } else {
-          songRows = parsed;
+          songSheetRowsList.push(parsed);
         }
       });
 
-      if (!songRows || songRows.length < 2) {
+      if (songSheetRowsList.length === 0) {
         throw new Error('楽曲CSVデータが空です');
       }
 
@@ -5057,135 +5057,105 @@
         });
       }
 
-      const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
-      let colPosted = h0.indexOf('posted_at');
-      let colGroup = h0.indexOf('group');
-      let colArtist = h0.indexOf('artist');
-      let colType = h0.indexOf('type');
-      let colTitle = h0.indexOf('title');
-      let colVideoId = h0.indexOf('video_id');
-      let colSubCat = h0.indexOf('sub_category');
-      let colActive = h0.indexOf('is_active');
-
-      if (colTitle === -1) {
-        colPosted = 0; colGroup = 1; colArtist = 2; colType = 3;
-        colTitle = 4; colVideoId = 5; colSubCat = 6;
+      function pickCol(headers, names, fallback) {
+        for (let i = 0; i < names.length; i++) {
+          const idx = headers.indexOf(names[i]);
+          if (idx !== -1) return idx;
+        }
+        return typeof fallback === 'number' ? fallback : -1;
       }
 
       const songs = [];
-      for (let i = 1; i < songRows.length; i++) {
-        const row = songRows[i];
-        if (!row || row.length < 5) continue;
 
-        if (colActive !== -1 && colActive < row.length) {
-          const act = String(row[colActive] || '').trim().toUpperCase();
-          if (act === 'FALSE' || act === '0' || act === '無効') continue;
+      songSheetRowsList.forEach(function(songRows) {
+        const h0 = songRows[0].map(function(h) { return String(h || '').trim().toLowerCase(); });
+        const hasAlbumCols =
+          h0.indexOf('album_name') !== -1 ||
+          h0.indexOf('jacket_url') !== -1 ||
+          h0.indexOf('spotify_url') !== -1 ||
+          h0.indexOf('apple_music_url') !== -1 ||
+          h0.indexOf('youtube_music_url') !== -1 ||
+          h0.indexOf('amazon_music_url') !== -1;
+
+        let colId = pickCol(h0, ['id', 'track_id', 'song_id'], hasAlbumCols ? 0 : -1);
+        let colPosted = pickCol(h0, ['posted_at', 'リリース日', '投稿日'], hasAlbumCols ? 1 : 0);
+        let colGroup = pickCol(h0, ['group', 'グループ', 'グループ名'], hasAlbumCols ? 2 : 1);
+        let colArtist = pickCol(h0, ['artist', 'アーティスト', 'メンバー'], hasAlbumCols ? 3 : 2);
+        let colType = pickCol(h0, ['type', '種別', '区分'], hasAlbumCols ? 4 : 3);
+        let colTitle = pickCol(h0, ['title', '曲名', 'タイトル'], hasAlbumCols ? 5 : 4);
+        let colVideoId = pickCol(h0, ['video_id', 'videoid', 'youtube_id'], hasAlbumCols ? -1 : 5);
+        let colSubCat = pickCol(h0, ['sub_category', 'subcategory', 'category', 'ジャンル'], hasAlbumCols ? -1 : 6);
+        let colAlbumName = pickCol(h0, ['album_name', 'album', 'アルバム名'], hasAlbumCols ? 6 : -1);
+        let colSpotify = pickCol(h0, ['spotify_url', 'spotify'], -1);
+        let colApple = pickCol(h0, ['apple_music_url', 'apple_music', 'applemusic_url'], -1);
+        let colYtMusic = pickCol(h0, ['youtube_music_url', 'youtube_music', 'youtubemusic_url'], -1);
+        let colAmazon = pickCol(h0, ['amazon_music_url', 'amazon_music', 'amazonmusic_url'], -1);
+        let colJacket = pickCol(h0, ['jacket_url', 'jacket', 'ジャケットurl'], -1);
+        let colActive = pickCol(h0, ['is_active', 'active', '有効'], -1);
+
+        for (let i = 1; i < songRows.length; i++) {
+          const row = songRows[i];
+          if (!row || row.length < 4) continue;
+
+          if (colActive !== -1 && colActive < row.length) {
+            const act = String(row[colActive] || '').trim().toUpperCase();
+            if (act === 'FALSE' || act === '0' || act === '無効') continue;
+          }
+
+          const id = (colId !== -1) ? String(row[colId] || '').trim() : '';
+          const videoId = (colVideoId !== -1) ? String(row[colVideoId] || '').trim() : '';
+          const title = (colTitle !== -1) ? String(row[colTitle] || '').trim() : '';
+          const albumName = (colAlbumName !== -1) ? String(row[colAlbumName] || '').trim() : '';
+          const spotifyUrl = (colSpotify !== -1) ? String(row[colSpotify] || '').trim() : '';
+          const appleMusicUrl = (colApple !== -1) ? String(row[colApple] || '').trim() : '';
+          const youtubeMusicUrl = (colYtMusic !== -1) ? String(row[colYtMusic] || '').trim() : '';
+          const amazonMusicUrl = (colAmazon !== -1) ? String(row[colAmazon] || '').trim() : '';
+          const jacketUrl = (colJacket !== -1) ? String(row[colJacket] || '').trim() : '';
+
+          const isAlbumRow = Boolean(
+            hasAlbumCols ||
+            albumName ||
+            jacketUrl ||
+            spotifyUrl ||
+            appleMusicUrl ||
+            youtubeMusicUrl ||
+            amazonMusicUrl
+          );
+
+          if (!title) continue;
+          if (!videoId && !id && !isAlbumRow) continue;
+
+          const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
+          const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
+          const artist = (colArtist !== -1) ? (String(row[colArtist] || group).trim() || group) : group;
+          let type = (colType !== -1) ? String(row[colType] || '').trim() : '';
+          if (!type) type = (artist === group) ? 'グループ' : '個人';
+
+          let subCategory = (colSubCat !== -1) ? String(row[colSubCat] || '').trim() : '';
+          if (!subCategory) {
+            subCategory = isAlbumRow ? 'アルバム' : 'その他・未分類';
+          }
+
+          songs.push({
+            id: id,
+            d: postedAt,
+            g: group,
+            a: artist,
+            t: type,
+            n: title,
+            v: videoId,
+            c: subCategory,
+            al: albumName,
+            j: jacketUrl,
+            sp: spotifyUrl,
+            am: appleMusicUrl,
+            ym: youtubeMusicUrl,
+            az: amazonMusicUrl
+          });
         }
-
-        const videoId = String(row[colVideoId] || '').trim();
-        const title = String(row[colTitle] || '').trim();
-        if (!videoId || !title) continue;
-
-        const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
-        const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
-        const artist = (colArtist !== -1) ? (String(row[colArtist] || group).trim() || group) : group;
-        let type = (colType !== -1) ? String(row[colType] || '').trim() : '';
-        if (!type) type = (artist === group) ? 'グループ' : '個人';
-        const subCategory = (colSubCat !== -1) ? (String(row[colSubCat] || 'その他・未分類').trim() || 'その他・未分類') : 'その他・未分類';
-
-        songs.push({
-          d: postedAt,
-          g: group,
-          a: artist,
-          t: type,
-          n: title,
-          v: videoId,
-          c: subCategory
-        });
-      }
+      });
 
       return { songs: songs, colors: colors };
-    }
-
-    function getHistoryIdSet() {
-      return new Set(
-        historyList
-          .map(function(s) { return getSongLogKey(s); })
-          .filter(Boolean)
-      );
-    }
-
-    function getFilteredCandidates(state) {
-      if (!cachedBundle || !cachedBundle.songs) return [];
-      const seenSet = getHistoryIdSet();
-      const selectedGroups = Array.isArray(state.groups)
-        ? state.groups.filter(function(g) { return g && g !== 'ALL'; })
-        : (state.group && state.group !== 'ALL' ? [state.group] : []);
-
-      return cachedBundle.songs.filter(function(s) {
-        const matchG = (selectedGroups.length === 0) || selectedGroups.some(function(g) {
-          return matchHistoryGroup(s.g, g);
-        });
-        const matchC = (state.category === 'ALL') || (s.c === state.category);
-        const matchU = (!state.unexploredOnly) || (!seenSet.has(getSongLogKey(s)));
-        return matchG && matchC && matchU;
-      });
-    }
-
-    function getTotalUnexploredCount() {
-      if (!cachedBundle || !cachedBundle.songs) return null;
-      const seenSet = getHistoryIdSet();
-      let count = 0;
-      cachedBundle.songs.forEach(function(s) {
-        if (!seenSet.has(getSongLogKey(s))) count++;
-      });
-      return count;
-    }
-
-    function formatShortDate(dateObj) {
-      const yy = String(dateObj.getFullYear()).slice(-2);
-      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const dd = String(dateObj.getDate()).padStart(2, '0');
-      return yy + '.' + mm + '.' + dd;
-    }
-
-    function recordSongVisit(song) {
-      const key = getSongLogKey(song);
-      if (!song || !key) return;
-      if (isCurrentSongDailyPick && currentSong && getSongLogKey(currentSong) === key) {
-        return;
-      }
-      const prev = visitMap[key] || { count: 0, lastDate: '' };
-      visitMap[key] = {
-        count: prev.count + 1,
-        lastDate: formatShortDate(new Date())
-      };
-      saveJson(VISITS_KEY, visitMap);
-      updateResultVisitStatus();
-      updateVipCrownVisibility();
-      if (activePage === 'history') renderHistoryPage();
-    }
-
-    function updateResultVisitStatus() {
-      const el = document.getElementById('resultVisitStatus');
-      if (!el || !currentSong) return;
-      if (isCurrentSongDailyPick) {
-        el.textContent = "TODAY'S PICK（半券・参戦スタンプ対象外）";
-        return;
-      }
-      const key = getSongLogKey(currentSong);
-      const info = visitMap[key];
-      if (!info || !info.count) {
-        el.textContent = '未参戦（リンクから聴くと半券にスタンプ）';
-      } else {
-        el.textContent = '参戦スタンプ済：' + info.count + '回（最終 ' + info.lastDate + '）';
-      }
-    }
-
-    function resolveSongColors(song) {
-      const gCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.group && cachedBundle.colors.group[song.group]) || song.groupColor || '#64748b';
-      const aCol = (cachedBundle && cachedBundle.colors && cachedBundle.colors.artist && cachedBundle.colors.artist[song.artist]) || song.artistColor || gCol;
-      return { groupColor: gCol, artistColor: aCol };
     }
 
     function initState() {
