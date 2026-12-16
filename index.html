@@ -141,6 +141,119 @@
         crownFloatingGlow 3.2s ease-in-out 0.65s infinite;
     }
 
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 40px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 20;
+      border-radius: 10px;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.16s ease;
+    }
+    .theme-toggle-btn:active {
+      transform: scale(0.92);
+    }
+    body:not(.stage-active) .theme-toggle-btn {
+      display: none;
+    }
+
+    .theme-toggle-svg {
+      width: 34px;
+      height: 34px;
+      overflow: visible;
+      display: block;
+    }
+
+    .theme-sun-group,
+    .theme-moon-group {
+      transform-origin: 50px 56px;
+      will-change: transform, opacity;
+      transition:
+        transform 0.52s cubic-bezier(0.34, 1.36, 0.64, 1),
+        opacity 0.34s ease;
+    }
+    .theme-sun-ray-wrap {
+      transform-origin: 50px 56px;
+      will-change: transform, opacity;
+      transition:
+        transform 0.44s cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity 0.3s ease;
+    }
+    .theme-moon-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform, opacity;
+      transition:
+        transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.3s ease;
+    }
+
+    body:not(.light-mode) .theme-sun-group {
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition-delay: 0.08s, 0.06s;
+    }
+    body:not(.light-mode) .theme-sun-ray-wrap {
+      transform: scale(1);
+      opacity: 1;
+    }
+    body:not(.light-mode) .theme-sun-ray-wrap.r1 { transition-delay: 0.12s; }
+    body:not(.light-mode) .theme-sun-ray-wrap.r2 { transition-delay: 0.16s; }
+    body:not(.light-mode) .theme-sun-ray-wrap.r3 { transition-delay: 0.2s; }
+    body:not(.light-mode) .theme-sun-ray-wrap.r4 { transition-delay: 0.16s; }
+    body:not(.light-mode) .theme-sun-ray-wrap.r5 { transition-delay: 0.12s; }
+
+    body:not(.light-mode) .theme-moon-group {
+      transform: translateY(28px) scale(0.78);
+      opacity: 0;
+      transition-delay: 0s, 0s;
+    }
+    body:not(.light-mode) .theme-moon-star {
+      transform: scale(0) rotate(-30deg);
+      opacity: 0;
+      transition-delay: 0s, 0s;
+    }
+
+    body.light-mode .theme-sun-group {
+      transform: translateY(28px) scale(0.78);
+      opacity: 0;
+      transition-delay: 0s, 0s;
+    }
+    body.light-mode .theme-sun-ray-wrap {
+      transform: scale(0.4);
+      opacity: 0;
+      transition-delay: 0s, 0s;
+    }
+    body.light-mode .theme-moon-group {
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+      transition-delay: 0.08s, 0.06s;
+    }
+    body.light-mode .theme-moon-star {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    body.light-mode .theme-moon-star.s1 { transition-delay: 0.14s, 0.14s; }
+    body.light-mode .theme-moon-star.s2 { transition-delay: 0.21s, 0.21s; }
+    body.light-mode .theme-moon-star.s3 { transition-delay: 0.28s, 0.28s; }
+
+    .theme-water-bar {
+      fill: url(#themeSunWaterGrad);
+      transition: fill 0.28s ease;
+    }
+    body.light-mode .theme-water-bar {
+      fill: #1e293b;
+    }
+
     .error-banner {
       display: none;
       margin-top: 10px;
@@ -1644,7 +1757,6 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
     }
 
-    /* シルバー・ゴールドは太さを変えず色と光彩だけで表現（二重線・切り込みズレ防止） */
     .stub-ticket.rank-silver {
       border-color: rgba(241, 245, 249, 0.88);
       border-right-color: rgba(248, 250, 252, 0.92);
@@ -1719,7 +1831,6 @@
       );
     }
 
-    /* 形・太さはそのまま、色だけを縁と合わせる */
     .stub-ticket::after {
       content: "";
       position: absolute;
@@ -1755,8 +1866,6 @@
       opacity: 1;
     }
 
-    
-
     .stub-main-col {
       flex: 1;
       min-width: 0;
@@ -1768,7 +1877,6 @@
       z-index: 1;
     }
 
-    /* シルバー／ゴールドバッジ（メタリックグラデーションで銀らしさを強調） */
     .stub-rank-badge {
       padding: 1px 6px;
       border-radius: 4px;
@@ -1792,7 +1900,6 @@
       box-shadow: 0 1px 6px rgba(250, 204, 21, 0.55);
     }
 
-    /* 軽量なキラッと光沢レイヤー（transform のみ動かして負荷を抑制） */
     .stub-shine-sweep {
       position: absolute;
       top: -35%;
@@ -1843,17 +1950,6 @@
         animation: none;
         display: none;
       }
-    }
-
-    .stub-main-col {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-right: 10px;
-      position: relative;
-      z-index: 1;
     }
 
     .stub-header-line {
@@ -1880,81 +1976,6 @@
 
     .stub-cat-tag.is-orig {
       border: 1px solid var(--stub-border, rgba(255, 255, 255, 0.45));
-    }
-
-    .stub-rank-badge {
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.58rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.2;
-    }
-
-    .stub-rank-badge.silver {
-      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 45%, #94a3b8 85%, #f1f5f9 100%);
-      color: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 1px 4px rgba(148, 163, 184, 0.45);
-    }
-
-    .stub-rank-badge.gold {
-      background: linear-gradient(135deg, #fef9c3 0%, #facc15 45%, #b45309 85%, #fef08a 100%);
-      color: #1c1304;
-      border: 1px solid rgba(254, 249, 195, 0.95);
-      box-shadow: 0 1px 6px rgba(250, 204, 21, 0.55);
-    }
-
-    .stub-shine-sweep {
-      position: absolute;
-      top: -35%;
-      bottom: -35%;
-      left: 0;
-      width: 34%;
-      pointer-events: none;
-      z-index: 2;
-      transform: translate3d(-160%, 0, 0) skewX(-22deg);
-      will-change: transform;
-      animation: stubShinePass 3.8s ease-in-out infinite;
-    }
-
-    .stub-ticket.rank-silver .stub-shine-sweep {
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.14) 35%,
-        rgba(248, 250, 252, 0.42) 50%,
-        rgba(255, 255, 255, 0.14) 65%,
-        transparent 100%
-      );
-    }
-
-    .stub-ticket.rank-gold .stub-shine-sweep {
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(254, 240, 138, 0.18) 35%,
-        rgba(255, 255, 255, 0.5) 50%,
-        rgba(254, 240, 138, 0.18) 65%,
-        transparent 100%
-      );
-      animation-duration: 3.2s;
-    }
-
-    @keyframes stubShinePass {
-      0%, 68% {
-        transform: translate3d(-170%, 0, 0) skewX(-22deg);
-      }
-      100% {
-        transform: translate3d(420%, 0, 0) skewX(-22deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .stub-shine-sweep {
-        animation: none;
-        display: none;
-      }
     }
 
     .stub-dates-row {
@@ -3448,6 +3469,242 @@
       border-color: rgba(255, 77, 141, 0.8);
       color: #ffffff;
     }
+
+    /* ライトモード（オフホワイト方眼 × 高コントラスト文字） */
+    body.light-mode {
+      background-color: #f5f3ef;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px;
+      color: #1e293b;
+    }
+    body.light-mode .ambient-orb { opacity: 0.08; }
+    body.light-mode .header-sub { color: #64748b; }
+    body.light-mode h1 { color: #0f172a; text-shadow: none; }
+    body.light-mode .panel,
+    body.light-mode .album-page-card,
+    body.light-mode .result-card {
+      background: rgba(255, 255, 255, 0.94);
+      color: #1e293b;
+      border-color: rgba(30, 41, 59, 0.14);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    body.light-mode .result-card.is-original {
+      background: linear-gradient(165deg, #fffdf7 0%, #ffffff 55%, #f8fafc 100%);
+    }
+    body.light-mode .top-fav-showcase {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #1e293b;
+      box-shadow: 0 0 24px var(--fav-glow, rgba(15, 23, 42, 0.12)), 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+    body.light-mode .top-fav-showcase.is-original {
+      background: linear-gradient(155deg, #fffdf5 0%, #fdf2f8 55%, #ffffff 100%);
+    }
+    body.light-mode .top-fav-title,
+    body.light-mode .song-title,
+    body.light-mode .section-title,
+    body.light-mode .setlist-name-display,
+    body.light-mode .daily-pick-title,
+    body.light-mode .new-song-title,
+    body.light-mode .creator-name-txt,
+    body.light-mode .stamp-name { color: #0f172a; }
+    body.light-mode .section-sub,
+    body.light-mode .unexplored-pill,
+    body.light-mode .song-meta,
+    body.light-mode .top-fav-meta,
+    body.light-mode .visit-status-note,
+    body.light-mode .daily-pick-meta,
+    body.light-mode .new-song-top,
+    body.light-mode .setlist-comment-display,
+    body.light-mode .empty-note,
+    body.light-mode .album-stat-lbl,
+    body.light-mode .stamp-desc,
+    body.light-mode .field-label,
+    body.light-mode .switch-row-desc,
+    body.light-mode .history-page-indicator,
+    body.light-mode .batch-setlist-info { color: #475569; }
+    body.light-mode .unexplored-pill strong,
+    body.light-mode .discovery-numbers strong,
+    body.light-mode .album-stat-val,
+    body.light-mode .switch-row-title,
+    body.light-mode .modal-title { color: #0f172a; }
+    body.light-mode .top-fav-empty,
+    body.light-mode .daily-pick-card,
+    body.light-mode .new-song-card,
+    body.light-mode .track-item,
+    body.light-mode .comp-row,
+    body.light-mode .creator-card,
+    body.light-mode .album-stat-box,
+    body.light-mode .setlist-comment-display {
+      background: #f8f7f4;
+      border-color: rgba(30, 41, 59, 0.12);
+      color: #1e293b;
+    }
+    body.light-mode .daily-pick-card:hover,
+    body.light-mode .new-song-card.is-discovered:hover,
+    body.light-mode .track-item:hover { background: #f1f5f9; }
+    body.light-mode .ghost-btn,
+    body.light-mode .clear-filter-btn,
+    body.light-mode .tool-chip-btn,
+    body.light-mode .setlist-pill,
+    body.light-mode .setlist-add-pill,
+    body.light-mode .creator-chip,
+    body.light-mode .secondary-btn {
+      background: #f1f0ec;
+      color: #1e293b;
+      border-color: rgba(30, 41, 59, 0.16);
+    }
+    body.light-mode .ghost-btn:hover,
+    body.light-mode .tool-chip-btn:hover,
+    body.light-mode .secondary-btn:hover { background: #e7e5df; color: #0f172a; }
+    body.light-mode .setlist-pill.active {
+      background: linear-gradient(135deg, #ff4d8d 0%, #8b3dff 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    body.light-mode .pity-ticket-entry-btn {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: rgba(202, 138, 4, 0.45);
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.16);
+    }
+    body.light-mode .pity-dot { background: #e2e8f0; border-color: #cbd5e1; }
+    body.light-mode .pity-dot.lit {
+      background: radial-gradient(circle at 35% 35%, #fef9c3 0%, #facc15 55%, #eab308 100%);
+      border-color: #ca8a04;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.72), 0 1px 2px rgba(161, 98, 7, 0.35);
+    }
+    body.light-mode .search-input,
+    body.light-mode .hist-filter-select,
+    body.light-mode .album-page-select,
+    body.light-mode select,
+    body.light-mode .text-input,
+    body.light-mode .text-area {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(30, 41, 59, 0.2);
+    }
+    body.light-mode .badge-cover { background: #e2e8f0; color: #1e293b; }
+    body.light-mode .youtube-link { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+    body.light-mode .youtube-link:hover { background: #0f172a; color: #ffffff; }
+    body.light-mode .report-link-btn { background: #ffe4e6; border-color: rgba(244, 63, 94, 0.45); color: #be123c; }
+    body.light-mode .progress-track { background: rgba(15, 23, 42, 0.1); }
+    body.light-mode .history-subtabs { background: #efede8; border-color: rgba(30, 41, 59, 0.12); }
+    body.light-mode .history-subtab-btn { color: #475569; }
+    body.light-mode .history-subtab-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+    body.light-mode .album-stamp-counter,
+    body.light-mode .creator-group-tag { background: rgba(15, 23, 42, 0.07); color: #334155; }
+    body.light-mode .stamp-badge-card { background: rgba(255, 255, 255, 0.72); border-color: rgba(30, 41, 59, 0.2); }
+    body.light-mode .stamp-badge-card.unlocked { background: #ffffff; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    body.light-mode .modal-card { background: #ffffff; color: #1e293b; border-color: rgba(30, 41, 59, 0.16); box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18); }
+    body.light-mode .modal-close { color: #475569; }
+    body.light-mode .modal-close:hover { color: #0f172a; }
+    body.light-mode .switch-row,
+    body.light-mode .picker-item,
+    body.light-mode .deco-choice-btn,
+    body.light-mode .filter-group-chip,
+    body.light-mode .report-reason-opt { background: #f8f7f4; color: #1e293b; border-color: rgba(30, 41, 59, 0.16); }
+    body.light-mode .bottom-nav { background: rgba(255, 255, 255, 0.94); border-top-color: rgba(30, 41, 59, 0.12); }
+    body.light-mode .nav-item { background: transparent; color: #64748b; }
+    body.light-mode .nav-item.active { background: #fce7f3; border-color: rgba(244, 114, 182, 0.45); color: #0f172a; }
+    body.light-mode #ticketDrawBtn { --ticket-border: rgba(131, 24, 67, 0.42); }
+    body.light-mode .ticket-main { border-color: var(--ticket-border, rgba(30, 41, 59, 0.35)); }
+    body.light-mode .ticket-stub,
+    body.light-mode .stub-card { border-color: var(--ticket-border, rgba(30, 41, 59, 0.35)); }
+    body.light-mode .ticket-stub { border-left-color: rgba(255, 255, 255, 0.65); }
+    body.light-mode .discovery-numbers,
+    body.light-mode .comp-row-top,
+    body.light-mode .album-page-heading,
+    body.light-mode .creator-card-sub span { color: #1e293b !important; }
+    body.light-mode .hist-filter-select.is-active,
+    body.light-mode .ghost-btn.is-filtered { background: #ffe4e6; border-color: rgba(244, 63, 94, 0.55); color: #be123c; }
+    body.light-mode .batch-setlist-bar { background: #f0f9ff; border-color: rgba(14, 165, 233, 0.35); }
+    body.light-mode .batch-setlist-btn { background: #e0f2fe; border-color: rgba(2, 132, 199, 0.45); color: #0369a1; }
+    body.light-mode #liveOverlay,
+    body.light-mode #specialScreen,
+    body.light-mode #vipRoomScreen,
+    body.light-mode #entranceOverlay { color: #f8fafc; }
+    body.light-mode #historyRandom10Bar { background: #fdf2f8 !important; border-color: rgba(219, 39, 119, 0.35) !important; }
+    body.light-mode #historyRandom10Text { color: #831843 !important; }
+    body.light-mode #historyRandom10Bar .batch-setlist-btn { background: #fbcfe8 !important; border-color: rgba(190, 24, 93, 0.5) !important; color: #831843 !important; }
+    body.light-mode .top-fav-showcase .badge { border: 1px solid rgba(15, 23, 42, 0.14); }
+    body.light-mode .setlist-action-bar { display: grid !important; }
+    body.light-mode .share-outline-btn {
+      display: flex !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1.5px solid rgba(15, 23, 42, 0.28) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    body.light-mode .share-outline-btn:hover:not(:disabled) { background: #f1f5f9 !important; }
+    body.light-mode .share-outline-btn:disabled { opacity: 0.45 !important; }
+
+    @keyframes crownFloatingLightSharp {
+      0%, 100% { transform: translateY(0px); filter: brightness(1.04) saturate(1.15); }
+      50% { transform: translateY(-2px); filter: brightness(1.08) saturate(1.2); }
+    }
+    body.light-mode .vip-crown-btn.show .vip-crown-inner {
+      animation: crownFloatingLightSharp 3.2s ease-in-out infinite !important;
+    }
+
+    /* STAGE画面の背景レイヤー円形ワイプ消去（4秒かけて左上から広がる） */
+    .stage-theme-wipe-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      --wipe-x: 24px;
+      --wipe-y: 24px;
+      --wipe-radius: 0px;
+      --wipe-feather: 44px;
+      -webkit-mask-image: radial-gradient(
+        circle var(--wipe-radius) at var(--wipe-x) var(--wipe-y),
+        transparent 0%,
+        transparent calc(100% - var(--wipe-feather)),
+        rgba(0, 0, 0, 0.5) calc(100% - var(--wipe-feather) * 0.5),
+        #000 100%
+      );
+      mask-image: radial-gradient(
+        circle var(--wipe-radius) at var(--wipe-x) var(--wipe-y),
+        transparent 0%,
+        transparent calc(100% - var(--wipe-feather)),
+        rgba(0, 0, 0, 0.5) calc(100% - var(--wipe-feather) * 0.5),
+        #000 100%
+      );
+    }
+    .stage-theme-wipe-layer.is-active {
+      opacity: 1;
+    }
+    .stage-theme-wipe-layer.from-dark {
+      background-color: #090b12;
+      background-image:
+        radial-gradient(ellipse 90% 50% at 50% -10%, rgba(139, 61, 255, 0.22) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 45% at 50% 105%, rgba(255, 77, 141, 0.14) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .stage-theme-wipe-layer.from-light {
+      background-color: #f5f3ef;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px;
+    }
+
+    /* テーマ切替時：UIや他タブの描写は即座に反映（アイコンと円形ワイプは除外） */
+    body.is-theme-switching,
+    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.stage-theme-wipe-layer),
+    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.stage-theme-wipe-layer)::before,
+    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.stage-theme-wipe-layer)::after {
+      transition-property: transform, opacity !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
   </style>
 </head>
 
@@ -3461,6 +3718,74 @@
   <header>
     <div class="header-sub">STPR MUSIC LIVE GACHA</div>
     <h1 onclick="navigateTo('stage')">STPR 楽曲ガチャ</h1>
+    <button id="themeToggleBtn" class="theme-toggle-btn" type="button" onclick="toggleThemeMode()" aria-label="テーマ切り替え">
+      <svg class="theme-toggle-svg" viewBox="0 0 100 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="themeSunGrad" x1="20" y1="16" x2="80" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FDE047"/>
+            <stop offset="50%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#EA580C"/>
+          </linearGradient>
+          <linearGradient id="themeSunWaterGrad" x1="12" y1="56" x2="88" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FACC15"/>
+            <stop offset="55%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#EA580C"/>
+          </linearGradient>
+          <linearGradient id="themeMoonGrad" x1="34" y1="16" x2="66" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FEF9C3"/>
+            <stop offset="55%" stop-color="#FACC15"/>
+            <stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+          <clipPath id="themeHorizonClip">
+            <rect x="0" y="0" width="100" height="56"/>
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#themeHorizonClip)">
+          <g class="theme-sun-group">
+            <path d="M 31 56 A 19 19 0 0 1 69 56" stroke="url(#themeSunGrad)" stroke-width="5.2" stroke-linecap="butt" fill="none"/>
+            <g class="theme-sun-ray-wrap r1">
+              <g transform="translate(50,56) rotate(-64)">
+                <rect x="-2.4" y="-35.5" width="4.8" height="10.5" rx="1.6" fill="url(#themeSunGrad)"/>
+              </g>
+            </g>
+            <g class="theme-sun-ray-wrap r2">
+              <g transform="translate(50,56) rotate(-32)">
+                <rect x="-2.4" y="-35.5" width="4.8" height="10.5" rx="1.6" fill="url(#themeSunGrad)"/>
+              </g>
+            </g>
+            <g class="theme-sun-ray-wrap r3">
+              <g transform="translate(50,56) rotate(0)">
+                <rect x="-2.4" y="-35.5" width="4.8" height="10.5" rx="1.6" fill="url(#themeSunGrad)"/>
+              </g>
+            </g>
+            <g class="theme-sun-ray-wrap r4">
+              <g transform="translate(50,56) rotate(32)">
+                <rect x="-2.4" y="-35.5" width="4.8" height="10.5" rx="1.6" fill="url(#themeSunGrad)"/>
+              </g>
+            </g>
+            <g class="theme-sun-ray-wrap r5">
+              <g transform="translate(50,56) rotate(64)">
+                <rect x="-2.4" y="-35.5" width="4.8" height="10.5" rx="1.6" fill="url(#themeSunGrad)"/>
+              </g>
+            </g>
+          </g>
+
+          <g class="theme-moon-group">
+            <path d="M 52 17 C 40.5 18 33 27.5 34.5 39 C 36 50.5 46.5 57.5 58 55.5 C 63.5 54.5 68 51 70.5 46 C 63.5 49 55 46.5 50.5 40 C 46 33.5 47 24 52 17 Z"
+                  fill="url(#themeMoonGrad)" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
+            <path class="theme-moon-star s1" d="M 24 31 L 25.6 35.4 L 30 37 L 25.6 38.6 L 24 43 L 22.4 38.6 L 18 37 L 22.4 35.4 Z" fill="#1e293b"/>
+            <path class="theme-moon-star s2" d="M 73 16 L 75.3 22.7 L 82 25 L 75.3 27.3 L 73 34 L 70.7 27.3 L 64 25 L 70.7 22.7 Z" fill="#1e293b"/>
+            <path class="theme-moon-star s3" d="M 63 32 L 64.2 35.3 L 67.5 36.5 L 64.2 37.7 L 63 41 L 61.8 37.7 L 58.5 36.5 L 61.8 35.3 Z" fill="#1e293b"/>
+          </g>
+        </g>
+
+        <rect class="theme-water-bar" x="10" y="55" width="80" height="4.8" rx="2.4"/>
+        <rect class="theme-water-bar" x="21" y="63.5" width="58" height="4.6" rx="2.3"/>
+        <rect class="theme-water-bar" x="30" y="72" width="40" height="4.6" rx="2.3"/>
+        <rect class="theme-water-bar" x="39" y="80.5" width="22" height="4.6" rx="2.3"/>
+      </svg>
+    </button>
     <button id="vipCrownBtn" class="vip-crown-btn" type="button" onclick="enterVipRoomFlow()" aria-label="VIP ROOM">
       <span class="vip-crown-inner">
         <svg width="40" height="32" viewBox="0 0 88 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -3502,8 +3827,7 @@
     <div id="errorBanner" class="error-banner"></div>
   </header>
 
-  <!-- STAGE画面（ホーム） -->
-  <div id="stageScreen" class="screen active">
+  <div id="stageScreen" class="screen active" style="position:relative;">
     <div class="ticket-stage-wrap">
       <button id="ticketDrawBtn" class="ticket-btn" type="button" onclick="drawGacha()">
         <div class="ticket-shell">
@@ -3561,7 +3885,6 @@
     </div>
   </div>
 
-  <!-- SPECIAL画面 -->
   <div id="specialScreen" class="screen">
     <div class="panel">
       <div class="section-title-row">
@@ -3630,7 +3953,6 @@
     </button>
   </div>
 
-  <!-- NEW画面 -->
   <div id="newScreen" class="screen">
     <div class="panel">
       <div class="section-title-row">
@@ -3644,7 +3966,6 @@
     </div>
   </div>
 
-  <!-- SETLIST画面 -->
   <div id="setlistScreen" class="screen">
     <div class="setlist-tabs-wrap" id="setlistTabsWrap"></div>
 
@@ -3698,7 +4019,7 @@
     </div>
   </div>
 
-  <!-- HISTORY画面 -->
+<!-- HISTORY画面 -->
   <div id="historyScreen" class="screen">
     <div class="history-subtabs">
       <button id="tabStubsBtn" class="history-subtab-btn active" type="button" onclick="switchHistorySubTab('stubs')">チケット半券</button>
@@ -4310,13 +4631,11 @@
   </div>
 
 <script>
-    /* Googleスプレッドシート公開CSV URL */
     const SHEET_CSV_URLS = [
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=1003&single=true&output=csv'
     ];
 
-    /* 報告・リクエスト受信用のGASウェブアプリURL */
     const GAS_REPORT_API_URL = 'https://script.google.com/macros/s/AKfycbxE0rx_0D6CzItKQrvlcvcawDCkmiFAsY-prA_r463Ocde0zMbJK0s2fWabKfbPLSd78Q/exec';
 
     const OLD_FAV_KEY = 'stpr_gacha_favorites_v1';
@@ -4330,12 +4649,14 @@
     const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
     const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v2';
 
-    /* 確定チケット（10連天井）設定 */
+    const THEME_STORAGE_KEY = 'stpr_gacha_theme_mode';
+    const THEME_WIPE_DURATION_MS = 4000;
+    let themeWipeRafId = null;
+
     const PITY_STATE_KEY = 'stpr_gacha_pity_v1';
     const PITY_GOAL = 10;
     const SPECIAL_TICKET_NAME = '確定チケット';
 
-    /* VIPルーム（5回再生解放・初回観音開きフラグ）設定 */
     const VIP_THRESHOLD = 5;
     const VIP_WELCOMED_KEY = 'stpr_gacha_vip_welcomed_v1';
 
@@ -4415,6 +4736,7 @@
     ];
 
     initState();
+    initThemeMode();
     initRandom10MemberOptions();
     initVipCarouselInteractions();
     renderAll();
@@ -4749,7 +5071,135 @@
       }
     }
 
+    function getThemeToggleOrigin() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) {
+        return { x: 24, y: 24 };
+      }
+      const rect = btn.getBoundingClientRect();
+      return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2
+      };
+    }
+
+    function getMaxWipeRadius(x, y) {
+      const vw = window.innerWidth || document.documentElement.clientWidth || 390;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 844;
+      const dx = Math.max(x, vw - x);
+      const dy = Math.max(y, vh - y);
+      return Math.hypot(dx, dy) + 100;
+    }
+
+    function ensureStageWipeLayer() {
+      let layer = document.getElementById('stageThemeWipeLayer');
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.id = 'stageThemeWipeLayer';
+        layer.className = 'stage-theme-wipe-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(layer);
+      }
+      return layer;
+    }
+
+    function stopStageThemeWipe() {
+      if (themeWipeRafId !== null) {
+        cancelAnimationFrame(themeWipeRafId);
+        themeWipeRafId = null;
+      }
+      const layer = document.getElementById('stageThemeWipeLayer');
+      if (layer) {
+        layer.classList.remove('is-active', 'from-dark', 'from-light');
+        layer.style.removeProperty('--wipe-radius');
+      }
+    }
+
+    function startStageThemeWipe(previousMode) {
+      const stageEl = document.getElementById('stageScreen');
+      const isStageActive =
+        (typeof activePage === 'string' && activePage === 'stage') ||
+        Boolean(stageEl && stageEl.classList.contains('active'));
+
+      if (!isStageActive) {
+        stopStageThemeWipe();
+        return;
+      }
+
+      stopStageThemeWipe();
+
+      const layer = ensureStageWipeLayer();
+      const { x, y } = getThemeToggleOrigin();
+      const maxRadius = getMaxWipeRadius(x, y);
+
+      layer.style.setProperty('--wipe-x', Math.round(x) + 'px');
+      layer.style.setProperty('--wipe-y', Math.round(y) + 'px');
+      layer.style.setProperty('--wipe-radius', '1px');
+      layer.classList.add('is-active', previousMode === 'light' ? 'from-light' : 'from-dark');
+
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const rawT = Math.min(1, Math.max(0, elapsed / THEME_WIPE_DURATION_MS));
+        const eased = 1 - Math.pow(1 - rawT, 2.2);
+        const currentRadius = Math.max(1, eased * maxRadius);
+
+        layer.style.setProperty('--wipe-radius', currentRadius.toFixed(1) + 'px');
+
+        if (rawT < 1) {
+          themeWipeRafId = requestAnimationFrame(step);
+        } else {
+          stopStageThemeWipe();
+        }
+      }
+
+      themeWipeRafId = requestAnimationFrame(step);
+    }
+
+    function applyThemeMode(mode) {
+      const isLight = mode === 'light';
+      const body = document.body;
+      const previousMode = body.classList.contains('light-mode') ? 'light' : 'dark';
+
+      body.classList.add('is-theme-switching');
+      body.classList.toggle('light-mode', isLight);
+
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.setAttribute('aria-label', isLight ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
+      }
+
+      if (previousMode !== mode) {
+        startStageThemeWipe(previousMode);
+      }
+
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          body.classList.remove('is-theme-switching');
+        });
+      });
+    }
+
+    function toggleThemeMode() {
+      const nextMode = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+      applyThemeMode(nextMode);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextMode);
+      } catch (e) {}
+    }
+
+    function initThemeMode() {
+      let saved = 'dark';
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+      } catch (e) {}
+      applyThemeMode(saved);
+      document.body.classList.toggle('stage-active', activePage === 'stage');
+    }
+
     function navigateTo(page) {
+      stopStageThemeWipe();
       showError('');
       if (activePage === 'result' && page !== 'result') {
         document.getElementById('ytPlayer').src = '';
@@ -4769,6 +5219,7 @@
       document.getElementById('navSetlist').classList.toggle('active', page === 'setlist');
       document.getElementById('navHistory').classList.toggle('active', page === 'history');
 
+      document.body.classList.toggle('stage-active', page === 'stage');
       updateVipCrownVisibility();
 
       if (page === 'stage') renderStage();
