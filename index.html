@@ -3647,60 +3647,16 @@
       50% { transform: translateY(-2px); filter: brightness(1.08) saturate(1.2); }
     }
     body.light-mode .vip-crown-btn.show .vip-crown-inner {
-      animation: crownFloatingLightSharp 3.2s ease-in-out infinite !important;
-    }
-
-    /* STAGE画面の背景レイヤー円形ワイプ消去（4秒かけて左上から広がる） */
-    .stage-theme-wipe-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      --wipe-x: 24px;
-      --wipe-y: 24px;
-      --wipe-radius: 0px;
-      --wipe-feather: 44px;
-      -webkit-mask-image: radial-gradient(
-        circle var(--wipe-radius) at var(--wipe-x) var(--wipe-y),
-        transparent 0%,
-        transparent calc(100% - var(--wipe-feather)),
-        rgba(0, 0, 0, 0.5) calc(100% - var(--wipe-feather) * 0.5),
-        #000 100%
-      );
-      mask-image: radial-gradient(
-        circle var(--wipe-radius) at var(--wipe-x) var(--wipe-y),
-        transparent 0%,
-        transparent calc(100% - var(--wipe-feather)),
-        rgba(0, 0, 0, 0.5) calc(100% - var(--wipe-feather) * 0.5),
-        #000 100%
-      );
-    }
-    .stage-theme-wipe-layer.is-active {
-      opacity: 1;
-    }
-    .stage-theme-wipe-layer.from-dark {
-      background-color: #090b12;
-      background-image:
-        radial-gradient(ellipse 90% 50% at 50% -10%, rgba(139, 61, 255, 0.22) 0%, transparent 70%),
-        radial-gradient(ellipse 80% 45% at 50% 105%, rgba(255, 77, 141, 0.14) 0%, transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    }
-    .stage-theme-wipe-layer.from-light {
-      background-color: #f5f3ef;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-      background-size: 24px 24px, 24px 24px;
+      animation:
+        crownPopReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        crownFloatingLightSharp 3.2s ease-in-out 0.65s infinite !important;
     }
 
     /* テーマ切替時：UIや他タブの描写は即座に反映（アイコンと円形ワイプは除外） */
     body.is-theme-switching,
-    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.stage-theme-wipe-layer),
-    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.stage-theme-wipe-layer)::before,
-    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.stage-theme-wipe-layer)::after {
+    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.vip-crown-inner),
+    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.vip-crown-inner)::before,
+    body.is-theme-switching *:not(.theme-toggle-btn):not(.theme-toggle-btn *):not(.vip-crown-inner)::after {
       transition-property: transform, opacity !important;
       transition-duration: 0s !important;
       transition-delay: 0s !important;
@@ -5157,6 +5113,16 @@
       themeWipeRafId = requestAnimationFrame(step);
     }
 
+  　function replayCrownSwitchMotion() {
+      const crownBtn = document.getElementById('vipCrownBtn');
+      const crownInner = crownBtn ? crownBtn.querySelector('.vip-crown-inner') : null;
+      if (!crownBtn || !crownInner || !crownBtn.classList.contains('show')) return;
+
+      crownInner.style.animation = 'none';
+      void crownInner.offsetWidth;
+      crownInner.style.animation = '';
+    }
+
     function applyThemeMode(mode) {
       const isLight = mode === 'light';
       const body = document.body;
@@ -5171,7 +5137,7 @@
       }
 
       if (previousMode !== mode) {
-        startStageThemeWipe(previousMode);
+        replayCrownSwitchMotion();
       }
 
       requestAnimationFrame(function() {
@@ -5222,7 +5188,10 @@
       document.body.classList.toggle('stage-active', page === 'stage');
       updateVipCrownVisibility();
 
-      if (page === 'stage') renderStage();
+      if (page === 'stage') {
+        renderStage();
+        replayCrownSwitchMotion();
+      }
       if (page === 'special') renderSpecialPage();
       if (page === 'new') renderNewPage();
       if (page === 'setlist') {
