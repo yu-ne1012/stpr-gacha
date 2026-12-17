@@ -2996,7 +2996,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 7;
+      z-index: 10;
       mix-blend-mode: screen;
       opacity: 0;
       transition: opacity 0.35s ease;
@@ -4799,33 +4799,33 @@
         <div class="album-jacket-reveal" id="albumJacketReveal"></div>
 
 
-      <!-- 割れたスクリーンオーバーレイ（ガラスのツヤ＋立体影＋穴が開いたら中の線は消える） -->
+      <!-- 割れたスクリーンオーバーレイ（完全不透明の黒＋穴の隙間だけジャケットが見える） -->
         <svg class="mirror-shatter-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <!-- 左上・右上の破片用（斜めにうっすら白いツヤが入る黒ガラス） -->
+            <!-- 左上・右上の破片用（完全不透明の黒ガラス） -->
             <linearGradient id="mirrorGlassTop" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="rgba(22, 28, 48, 0.96)" />
-              <stop offset="38%" stop-color="rgba(255, 255, 255, 0.14)" />
-              <stop offset="52%" stop-color="rgba(7, 10, 20, 0.98)" />
-              <stop offset="100%" stop-color="rgba(2, 4, 10, 0.99)" />
+              <stop offset="0%" stop-color="#14192b" />
+              <stop offset="38%" stop-color="#222a40" />
+              <stop offset="52%" stop-color="#070a14" />
+              <stop offset="100%" stop-color="#020308" />
             </linearGradient>
-            <!-- 左下・右下の破片用（少し暗めで反射の角度を変えた黒ガラス） -->
+            <!-- 左下・右下の破片用（完全不透明の黒ガラス） -->
             <linearGradient id="mirrorGlassBottom" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="rgba(18, 24, 42, 0.97)" />
-              <stop offset="34%" stop-color="rgba(255, 255, 255, 0.11)" />
-              <stop offset="48%" stop-color="rgba(5, 7, 15, 0.98)" />
-              <stop offset="100%" stop-color="rgba(2, 3, 8, 0.99)" />
+              <stop offset="0%" stop-color="#101524" />
+              <stop offset="34%" stop-color="#1c2336" />
+              <stop offset="48%" stop-color="#05070f" />
+              <stop offset="100%" stop-color="#010205" />
             </linearGradient>
           </defs>
 
-          <!-- 周りに残るスクリーンの破片 -->
-          <polygon class="mirror-shard s1" points="0,0 48,0 45,16 33,22 24,40 0,28" fill="url(#mirrorGlassTop)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
-          <polygon class="mirror-shard s2" points="48,0 100,0 100,26 76,36 68,20 55,12 45,16" fill="url(#mirrorGlassTop)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
-          <polygon class="mirror-shard s3" points="0,28 24,40 28,56 38,70 46,74 34,100 0,100" fill="url(#mirrorGlassBottom)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
-          <polygon class="mirror-shard s4" points="100,26 100,100 34,100 46,74 62,68 72,52 76,36" fill="url(#mirrorGlassBottom)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
+          <!-- 周りに残るスクリーンの破片（完全不透明なので下のジャケットは透けない） -->
+          <polygon class="mirror-shard s1" points="0,0 48,0 45,16 33,22 24,40 0,28" fill="url(#mirrorGlassTop)" stroke="rgba(255,255,255,0.85)" stroke-width="0.65" />
+          <polygon class="mirror-shard s2" points="48,0 100,0 100,26 76,36 68,20 55,12 45,16" fill="url(#mirrorGlassTop)" stroke="rgba(255,255,255,0.85)" stroke-width="0.65" />
+          <polygon class="mirror-shard s3" points="0,28 24,40 28,56 38,70 46,74 34,100 0,100" fill="url(#mirrorGlassBottom)" stroke="rgba(255,255,255,0.85)" stroke-width="0.65" />
+          <polygon class="mirror-shard s4" points="100,26 100,100 34,100 46,74 62,68 72,52 76,36" fill="url(#mirrorGlassBottom)" stroke="rgba(255,255,255,0.85)" stroke-width="0.65" />
 
-          <!-- ステップ3で抜け落ちる中央のパーツ -->
-          <polygon class="mirror-center-hole" points="45,16 55,12 68,20 76,36 72,52 62,68 46,74 38,70 28,56 24,40 33,22" fill="rgba(5, 7, 15, 0.98)" stroke="rgba(255,255,255,0.45)" stroke-width="0.4" />
+          <!-- ステップ3で抜け落ちる中央のパーツ（完全不透明） -->
+          <polygon class="mirror-center-hole" points="45,16 55,12 68,20 76,36 72,52 62,68 46,74 38,70 28,56 24,40 33,22" fill="#05070f" stroke="rgba(255,255,255,0.45)" stroke-width="0.4" />
 
           <!-- 1発目のインパクトのあるヒビ（ステップ3では自動で消える） -->
           <polyline class="crack-line-1" stroke-width="1.4" points="48,0 45,16 50,44 46,74" />
