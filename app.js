@@ -2217,7 +2217,6 @@ const SHEET_CSV_URLS = [
 
       const container = document.getElementById('setlistTracksContainer');
 
-           renderAlbumCollectionPanel();
       if (!hasSongs) {
         container.innerHTML = '<div class="empty-note">このセトリにはまだ曲がありません。<br>結果画面や履歴から曲を追加して、YouTubeで連続再生できます！</div>';
         return;
@@ -2293,133 +2292,6 @@ const SHEET_CSV_URLS = [
         container.appendChild(note);
       }
      
-    }
-
-　　function renderAlbumCollectionPanel() {
-      const sel = document.getElementById('albumColSelect');
-      const progressEl = document.getElementById('albumColProgress');
-      const container = document.getElementById('albumColTracksContainer');
-      if (!sel || !container) return;
-
-      if (!cachedBundle || !Array.isArray(cachedBundle.songs)) {
-        if (progressEl) progressEl.textContent = '読み込み中...';
-        container.innerHTML = '<div class="empty-note">楽曲データを読み込み中です...</div>';
-        return;
-      }
-
-      // アルバム曲だけをシートの並び順のまま抽出
-      const albumMap = {};
-      const albumOrder = [];
-      cachedBundle.songs.forEach(function(s) {
-        if (!isAlbumTrackSong(s)) return;
-        const alName = String(s.al || s.mCol || '').trim();
-        if (!alName) return;
-        if (!albumMap[alName]) {
-          albumMap[alName] = [];
-          albumOrder.push(alName);
-        }
-        albumMap[alName].push(s);
-      });
-
-      if (albumOrder.length === 0) {
-        if (progressEl) progressEl.textContent = '0アルバム';
-        container.innerHTML = '<div class="empty-note">アルバム収録曲が見つかりませんでした。</div>';
-        return;
-      }
-
-      const prevVal = sel.value;
-      sel.innerHTML = '';
-      albumOrder.forEach(function(name) {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name + '（全' + albumMap[name].length + '曲）';
-        if (name === prevVal) opt.selected = true;
-        sel.appendChild(opt);
-      });
-
-      const currentAlbum = (prevVal && albumMap[prevVal]) ? prevVal : albumOrder[0];
-      sel.value = currentAlbum;
-
-      const tracks = albumMap[currentAlbum] || [];
-      const seenSet = getHistoryIdSet();
-      const gotCount = tracks.filter(function(s) { return seenSet.has(getSongLogKey(s)); }).length;
-
-      if (progressEl) {
-        progressEl.textContent = '入手 ' + gotCount + ' / ' + tracks.length + '曲';
-      }
-
-      const listDiv = document.createElement('div');
-      listDiv.className = 'track-list';
-
-      tracks.forEach(function(s, idx) {
-        const sKey = getSongLogKey(s);
-        const isDiscovered = seenSet.has(sKey);
-        const gColor = (cachedBundle.colors && cachedBundle.colors.group[s.g]) || '#64748b';
-        const aColor = (cachedBundle.colors && cachedBundle.colors.artist[s.a]) || gColor;
-        const mainHex = (s.t === 'グループ') ? gColor : aColor;
-
-        const item = document.createElement('div');
-        item.className = 'track-item album-col-item' + (isDiscovered ? '' : ' is-locked');
-        item.style.setProperty('--item-color', isDiscovered ? mainHex : '#475569');
-
-        const num = document.createElement('div');
-        num.className = 'track-num';
-        num.textContent = 'M' + String(idx + 1).padStart(2, '0');
-
-        const info = document.createElement('div');
-        info.className = 'track-info';
-
-        const meta = document.createElement('div');
-        meta.className = 'track-meta';
-        const singer = (s.t === 'グループ') ? s.g : (s.a + '（' + s.g + '）');
-        meta.textContent = isDiscovered ? singer : 'LOCKED（ガチャで解放）';
-
-        const title = document.createElement('div');
-        title.className = 'track-title';
-        title.textContent = isDiscovered ? s.n : '？？？';
-
-        info.appendChild(meta);
-        info.appendChild(title);
-
-        if (isDiscovered) {
-          item.onclick = function() {
-            const histMatch = historyList.find(function(h) { return getSongLogKey(h) === sKey; });
-            const enc = (histMatch && histMatch.encoreCount) || 1;
-            openSongResult({
-              id: s.id || '',
-              postedAt: s.d,
-              group: s.g,
-              artist: s.a,
-              type: s.t,
-              title: s.n,
-              videoId: s.v,
-              subCategory: s.c,
-              spotifyUrl: s.sp || '',
-              appleMusicUrl: s.am || '',
-              youtubeMusicUrl: s.ym || '',
-              amazonMusicUrl: s.az || '',
-              jacketUrl: s.j || '',
-              albumName: s.al || '',
-              mCol: s.mCol || '',
-              isAlbum: true,
-              groupColor: gColor,
-              artistColor: aColor
-            }, false, false, enc);
-          };
-        }
-
-        const badge = document.createElement('div');
-        badge.className = 'album-col-status ' + (isDiscovered ? 'got' : 'lock');
-        badge.textContent = isDiscovered ? '所持' : '未入手';
-
-        item.appendChild(num);
-        item.appendChild(info);
-        item.appendChild(badge);
-        listDiv.appendChild(item);
-      });
-
-      container.innerHTML = '';
-      container.appendChild(listDiv);
     }
 
     function moveSetlistSong(index, delta) {
@@ -3308,6 +3180,7 @@ const SHEET_CSV_URLS = [
         pages.push({ id: 'group:' + g, title: 'P.' + String(idx + 3).padStart(2, '0') + ' ' + g });
       });
       pages.push({ id: 'creators', title: 'P.10 個人クリエイターログ' });
+      pages.push({ id: 'albums', title: 'P.11 アルバム収録順' });
       return pages;
     }
 
@@ -3469,6 +3342,8 @@ const SHEET_CSV_URLS = [
           'BOYS': 'BOYS'
         };
 
+      
+
         let chipsHtml = `<button type="button" class="creator-chip ${creatorAlbumFilter === 'ALL' ? 'active' : ''}" onclick="setCreatorAlbumFilter('ALL')">すべて (${st.creatorList.length})</button>`;
         chipsHtml += `<button type="button" class="creator-chip ${creatorAlbumFilter === 'PINNED' ? 'active' : ''}" style="--chip-col:#ffd000;" onclick="setCreatorAlbumFilter('PINNED')">★ ピン留め (${pinnedCreators.length})</button>`;
         ALBUM_GROUPS.forEach(function(g) {
@@ -3536,6 +3411,135 @@ const SHEET_CSV_URLS = [
             <div class="creator-cards-grid">${cardsHtml || '<div class="empty-note" style="grid-column:1/-1;">該当するクリエイターがいません</div>'}</div>
           </div>
         `;
+      }
+
+      } else if (page.id === 'albums') {
+        const allSongs = (cachedBundle && Array.isArray(cachedBundle.songs)) ? cachedBundle.songs : [];
+        const albumMap = {};
+        const albumOrder = [];
+        allSongs.forEach(function(s) {
+          if (!isAlbumTrackSong(s)) return;
+          const alName = String(s.al || s.mCol || '').trim();
+          if (!alName) return;
+          if (!albumMap[alName]) {
+            albumMap[alName] = [];
+            albumOrder.push(alName);
+          }
+          albumMap[alName].push(s);
+        });
+
+        const currentAlbum = (window._selectedAlbumColName && albumMap[window._selectedAlbumColName])
+          ? window._selectedAlbumColName
+          : (albumOrder[0] || '');
+        window._selectedAlbumColName = currentAlbum;
+
+        const tracks = currentAlbum ? (albumMap[currentAlbum] || []) : [];
+        const seenSet = getHistoryIdSet();
+        const gotCount = tracks.filter(function(s) { return seenSet.has(getSongLogKey(s)); }).length;
+
+        let optionsHtml = '';
+        albumOrder.forEach(function(name) {
+          const isSel = name === currentAlbum ? ' selected' : '';
+          optionsHtml += '<option value="' + escapeHtml(name) + '"' + isSel + '>'
+            + escapeHtml(name) + '（全' + albumMap[name].length + '曲）</option>';
+        });
+
+        body.innerHTML = `
+          <div class="album-page-card" style="--album-accent:#fde047;">
+            <div class="album-page-header">
+              <div>
+                <div class="album-page-no">PAGE 11 // ALBUM TRACKLIST</div>
+                <div class="album-page-heading">アルバム収録順コレクション</div>
+              </div>
+              <div class="album-stamp-counter">入手 ${gotCount} / ${tracks.length}曲</div>
+            </div>
+            <select id="albumColSelect" class="hist-filter-select" onchange="window._selectedAlbumColName=this.value; renderAlbumPage();">
+              ${optionsHtml || '<option value="">アルバムデータがありません</option>'}
+            </select>
+            <div id="albumColTracksContainer"></div>
+          </div>
+        `;
+
+        const container = document.getElementById('albumColTracksContainer');
+        if (!container) return;
+
+        if (albumOrder.length === 0) {
+          container.innerHTML = '<div class="empty-note">アルバム収録曲が見つかりませんでした。</div>';
+          return;
+        }
+
+        const listDiv = document.createElement('div');
+        listDiv.className = 'track-list';
+
+        tracks.forEach(function(s, idx) {
+          const sKey = getSongLogKey(s);
+          const isDiscovered = seenSet.has(sKey);
+          const gColor = (cachedBundle.colors && cachedBundle.colors.group[s.g]) || '#64748b';
+          const aColor = (cachedBundle.colors && cachedBundle.colors.artist[s.a]) || gColor;
+          const mainHex = (s.t === 'グループ') ? gColor : aColor;
+
+          const item = document.createElement('div');
+          item.className = 'track-item album-col-item' + (isDiscovered ? '' : ' is-locked');
+          item.style.setProperty('--item-color', isDiscovered ? mainHex : '#475569');
+
+          const num = document.createElement('div');
+          num.className = 'track-num';
+          num.textContent = 'M' + String(idx + 1).padStart(2, '0');
+
+          const info = document.createElement('div');
+          info.className = 'track-info';
+
+          const meta = document.createElement('div');
+          meta.className = 'track-meta';
+          const singer = (s.t === 'グループ') ? s.g : (s.a + '（' + s.g + '）');
+          meta.textContent = isDiscovered ? singer : 'LOCKED（ガチャで解放）';
+
+          const title = document.createElement('div');
+          title.className = 'track-title';
+          title.textContent = isDiscovered ? s.n : '？？？';
+
+          info.appendChild(meta);
+          info.appendChild(title);
+
+          if (isDiscovered) {
+            item.onclick = function() {
+              const histMatch = historyList.find(function(h) { return getSongLogKey(h) === sKey; });
+              const enc = (histMatch && histMatch.encoreCount) || 1;
+              openSongResult({
+                id: s.id || '',
+                postedAt: s.d,
+                group: s.g,
+                artist: s.a,
+                type: s.t,
+                title: s.n,
+                videoId: s.v,
+                subCategory: s.c,
+                spotifyUrl: s.sp || '',
+                appleMusicUrl: s.am || '',
+                youtubeMusicUrl: s.ym || '',
+                amazonMusicUrl: s.az || '',
+                jacketUrl: s.j || '',
+                albumName: s.al || '',
+                mCol: s.mCol || '',
+                isAlbum: true,
+                groupColor: gColor,
+                artistColor: aColor
+              }, false, false, enc);
+            };
+          }
+
+          const badge = document.createElement('div');
+          badge.className = 'album-col-status ' + (isDiscovered ? 'got' : 'lock');
+          badge.textContent = isDiscovered ? '所持' : '未入手';
+
+          item.appendChild(num);
+          item.appendChild(info);
+          item.appendChild(badge);
+          listDiv.appendChild(item);
+        });
+
+        container.innerHTML = '';
+        container.appendChild(listDiv);
       }
     }
 
