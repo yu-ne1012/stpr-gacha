@@ -524,7 +524,7 @@ const SHEET_CSV_URLS = [
       }
     }
 
-    function navigateTo(page) {
+    function navigateTo(page, keepHistoryTab) {
       showError('');
       if (activePage === 'result' && page !== 'result') {
         document.getElementById('ytPlayer').src = '';
@@ -555,19 +555,26 @@ const SHEET_CSV_URLS = [
         renderSetlistPage();
       }
       if (page === 'history') {
-        historyCurrentPage = 1;
-        if (typeof switchHistorySubTab === 'function') {
-          switchHistorySubTab('stubs');
-        } else {
-          renderHistoryPage();
-        }
-      }
+     if (keepHistoryTab) {
+       if (typeof switchHistorySubTab === 'function') {
+         switchHistorySubTab(historySubTab || 'stubs');
+       }
+       if (historySubTab !== 'album') renderHistoryPage();
+     } else {
+       historyCurrentPage = 1;
+       if (typeof switchHistorySubTab === 'function') {
+         switchHistorySubTab('stubs');
+       } else {
+         renderHistoryPage();
+       }
+     }
+   }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function backFromResult() {
-      navigateTo(previousPage || 'stage');
-    }
+   navigateTo(previousPage || 'stage', true);
+ }
 
     function renderAll() {
       renderStage();
