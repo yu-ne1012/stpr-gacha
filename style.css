@@ -1,4 +1,4 @@
-<style>
+
     :root {
       --bg-dark: #090b12;
       --card-bg: rgba(20, 24, 38, 0.88);
@@ -3840,4 +3840,4 @@
     .live-overlay.is-album-mode.crack-step-3 .stage-wide-monitor {
       animation: mirrorBangShake 0.28s ease-out;
     }
-  </style>
+
