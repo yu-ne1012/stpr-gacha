@@ -6024,7 +6024,7 @@ const SHEET_CSV_URLS = [
         soloGrid.innerHTML = '';
         const soloSet = new Set();
         allSongs.forEach(function(s) {
-          if (s.t === '個人' && s.a) soloSet.add(s.a);
+          if (s.t === '個人' && s.a && !/[&＆、,×]/.test(s.a)) soloSet.add(s.a);
         });
         const soloList = Array.from(soloSet).sort(function(a, b) {
           const ia = CREATOR_DISPLAY_ORDER.indexOf(a);
@@ -6746,7 +6746,7 @@ const SHEET_CSV_URLS = [
 
       const creatorSet = new Set();
       historyList.forEach(function(h) {
-        if (h.type === '個人' && h.artist) {
+        if (h.type === '個人' && h.artist && !/[&＆、,×]/.test(h.artist)) {
           if (selectedGroup === 'ALL' || matchHistoryGroup(h.group, selectedGroup)) {
             creatorSet.add(h.artist);
           }
@@ -6754,7 +6754,7 @@ const SHEET_CSV_URLS = [
       });
       if (cachedBundle && Array.isArray(cachedBundle.songs)) {
         cachedBundle.songs.forEach(function(s) {
-          if (s.t === '個人' && s.a) {
+          if (s.t === '個人' && s.a && !/[&＆、,×]/.test(s.a)) {
             if (selectedGroup === 'ALL' || matchHistoryGroup(s.g, selectedGroup)) {
               creatorSet.add(s.a);
             }
@@ -7769,7 +7769,7 @@ const SHEET_CSV_URLS = [
 
       const creatorMap = {};
       allSongs.forEach(function(s) {
-        if (s.t !== '個人' || !s.a) return;
+        if (s.t !== '個人' || !s.a || /[&＆、,×]/.test(s.a)) return;
         if (!creatorMap[s.a]) {
           creatorMap[s.a] = { name: s.a, group: s.g, totalMaster: 0, discovered: 0 };
         }
