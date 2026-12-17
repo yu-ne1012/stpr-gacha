@@ -3790,3 +3790,39 @@
       animation: mirrorBangShake 0.28s ease-out;
     }
 
+/* アルバム収録順コレクション */
+    .track-item.album-col-item.is-locked {
+      opacity: 0.62;
+      cursor: default;
+    }
+    .track-item.album-col-item.is-locked:hover {
+      background: var(--card-sub);
+    }
+    .album-col-status {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .album-col-status.got {
+      background: rgba(255, 77, 141, 0.18);
+      border: 1px solid rgba(255, 77, 141, 0.5);
+      color: #fda4af;
+    }
+    .album-col-status.lock {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+    }
+    body.light-mode .album-col-status.got {
+      background: #ffe4e6;
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #be123c;
+    }
+    body.light-mode .album-col-status.lock {
+      background: #e2e8f0;
+      border-color: rgba(30, 41, 59, 0.15);
+      color: #475569;
+    }
