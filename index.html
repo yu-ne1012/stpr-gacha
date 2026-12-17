@@ -1862,6 +1862,48 @@
       color: var(--stub-subtext, rgba(255, 255, 255, 0.85));
     }
 
+    .stub-swipe-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px 3px 3px 14px;
+    }
+
+    .stub-delete-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      border: none;
+      cursor: pointer;
+      z-index: 0;
+    }
+
+    .stub-swipe-wrap .stub-ticket {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .stub-swipe-wrap.is-swiping .stub-ticket {
+      transition: none;
+    }
+
+    .stub-swipe-wrap.is-open .stub-ticket {
+      transform: translateX(-76px);
+    }
+
     .stub-no { font-weight: 900; color: var(--stub-text, #ffffff); }
 
     .stub-cat-tag {
@@ -6237,9 +6279,25 @@ const SHEET_CSV_URLS = [
       const mainHex = getSongMainColor(displaySong);
       const isKX = isKnightXGroup(displaySong.group);
       const isOriginal = displaySong.subCategory === 'オリ曲';
-      const ytUrl = displaySong.videoId
-        ? ('https://www.youtube.com/watch?v=' + displaySong.videoId)
-        : (displaySong.youtubeMusicUrl || displaySong.spotifyUrl || displaySong.appleMusicUrl || displaySong.amazonMusicUrl || '');
+      const ytUrl = isAlbumTrackSong(displaySong)
+          ? (
+              String(displaySong.youtubeMusicUrl || displaySong.ym || '').trim() ||
+              String(displaySong.spotifyUrl || displaySong.sp || '').trim() ||
+              String(displaySong.appleMusicUrl || displaySong.am || '').trim() ||
+              String(displaySong.amazonMusicUrl || displaySong.az || '').trim() ||
+              (displaySong.videoId ? ('https://www.youtube.com/watch?v=' + displaySong.videoId) : '')
+            )
+          : (
+              displaySong.videoId
+                ? ('https://www.youtube.com/watch?v=' + displaySong.videoId)
+                : (
+                    String(displaySong.youtubeMusicUrl || displaySong.ym || '').trim() ||
+                    String(displaySong.spotifyUrl || displaySong.sp || '').trim() ||
+                    String(displaySong.appleMusicUrl || displaySong.am || '').trim() ||
+                    String(displaySong.amazonMusicUrl || displaySong.az || '').trim() ||
+                    ''
+                  )
+            );
 
       const frameCls = (topFavDeco.frame && topFavDeco.frame !== 'normal') ? (' deco-frame-' + topFavDeco.frame) : '';
       const card = document.createElement('div');
@@ -7040,7 +7098,27 @@ const SHEET_CSV_URLS = [
     /* =========================================================
        HISTORY & ログアルバム
     ========================================================= */
-    function switchHistorySubTab(tab) {
+    function deleteHistoryStubByKey(songKey) {
+    if (!songKey) return;
+    historyList = historyList.filter(function(item) {
+      return getSongLogKey(item) !== songKey;
+    });
+    saveJson(HISTORY_KEY, historyList);
+
+    if (topFavorite && getSongLogKey(topFavorite) === songKey) {
+      topFavorite = null;
+      saveJson(TOP_FAV_KEY, null);
+      renderTopFavoriteCard();
+    }
+
+    updateVipCrownVisibility();
+    renderHistoryPage();
+    initRandom10MemberOptions();
+    showToast('半券を1枚削除しました');
+  }
+  
+  
+  　function switchHistorySubTab(tab) {
       historySubTab = tab;
       document.getElementById('tabStubsBtn').classList.toggle('active', tab === 'stubs');
       document.getElementById('tabAlbumBtn').classList.toggle('active', tab === 'album');
@@ -7369,6 +7447,18 @@ const SHEET_CSV_URLS = [
         const textCol = getContrastTextColor(stubColor);
         const isLightBg = (textCol === '#111827');
 
+        const swipeWrap = document.createElement('div');
+        swipeWrap.className = 'stub-swipe-wrap';
+
+        const delDrawer = document.createElement('button');
+        delDrawer.type = 'button';
+        delDrawer.className = 'stub-delete-drawer';
+        delDrawer.textContent = '削除';
+        delDrawer.onclick = function(e) {
+          e.stopPropagation();
+          deleteHistoryStubByKey(songKey);
+        };
+
         const stub = document.createElement('div');
         stub.className = 'stub-ticket '
           + (isOrig ? 'type-original ' : 'type-cover ')
@@ -7382,7 +7472,64 @@ const SHEET_CSV_URLS = [
         stub.style.setProperty('--stub-chip-bg', isLightBg ? 'rgba(17, 24, 39, 0.12)' : 'rgba(0, 0, 0, 0.25)');
         stub.style.setProperty('--stub-band', isLightBg ? 'rgba(17, 24, 39, 0.24)' : 'rgba(0, 0, 0, 0.28)');
         stub.style.setProperty('--stub-pattern', isLightBg ? 'rgba(17, 24, 39, 0.08)' : 'rgba(255, 255, 255, 0.14)');
-        stub.onclick = function() { openSongResult(displaySong, false, false, encoreCount); };
+
+        let startX = 0;
+        let startY = 0;
+        let currentDx = 0;
+        let wasOpenOnStart = false;
+        let movedHorizontally = false;
+
+        stub.addEventListener('touchstart', function(e) {
+          if (!e.touches || e.touches.length === 0) return;
+          const t = e.touches[0];
+          startX = t.clientX;
+          startY = t.clientY;
+          currentDx = 0;
+          movedHorizontally = false;
+          wasOpenOnStart = swipeWrap.classList.contains('is-open');
+
+          listDiv.querySelectorAll('.stub-swipe-wrap.is-open').forEach(function(other) {
+            if (other !== swipeWrap) other.classList.remove('is-open');
+          });
+          swipeWrap.classList.add('is-swiping');
+        }, { passive: true });
+
+        stub.addEventListener('touchmove', function(e) {
+          if (!e.touches || e.touches.length === 0) return;
+          const t = e.touches[0];
+          const dx = t.clientX - startX;
+          const dy = t.clientY - startY;
+
+          if (!movedHorizontally && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            movedHorizontally = true;
+          }
+          if (!movedHorizontally) return;
+
+          const base = wasOpenOnStart ? -76 : 0;
+          currentDx = Math.max(-88, Math.min(0, base + dx));
+          stub.style.transform = 'translateX(' + currentDx + 'px)';
+        }, { passive: true });
+
+        stub.addEventListener('touchend', function() {
+          swipeWrap.classList.remove('is-swiping');
+          stub.style.transform = '';
+          if (movedHorizontally) {
+            const shouldOpen = currentDx <= -36;
+            swipeWrap.classList.toggle('is-open', shouldOpen);
+          }
+        });
+
+        stub.onclick = function() {
+          if (movedHorizontally) {
+            movedHorizontally = false;
+            return;
+          }
+          if (swipeWrap.classList.contains('is-open')) {
+            swipeWrap.classList.remove('is-open');
+            return;
+          }
+          openSongResult(displaySong, false, false, encoreCount);
+        };
 
         const mainCol = document.createElement('div');
         mainCol.className = 'stub-main-col';
@@ -7474,9 +7621,25 @@ const SHEET_CSV_URLS = [
         const rightCol = document.createElement('div');
         rightCol.className = 'stub-right-col';
 
-        const ytUrl = displaySong.videoId
-          ? ('https://www.youtube.com/watch?v=' + displaySong.videoId)
-          : (displaySong.youtubeMusicUrl || displaySong.spotifyUrl || displaySong.appleMusicUrl || displaySong.amazonMusicUrl || '');
+        const ytUrl = isAlbumTrackSong(displaySong)
+          ? (
+              String(displaySong.youtubeMusicUrl || displaySong.ym || '').trim() ||
+              String(displaySong.spotifyUrl || displaySong.sp || '').trim() ||
+              String(displaySong.appleMusicUrl || displaySong.am || '').trim() ||
+              String(displaySong.amazonMusicUrl || displaySong.az || '').trim() ||
+              (displaySong.videoId ? ('https://www.youtube.com/watch?v=' + displaySong.videoId) : '')
+            )
+          : (
+              displaySong.videoId
+                ? ('https://www.youtube.com/watch?v=' + displaySong.videoId)
+                : (
+                    String(displaySong.youtubeMusicUrl || displaySong.ym || '').trim() ||
+                    String(displaySong.spotifyUrl || displaySong.sp || '').trim() ||
+                    String(displaySong.appleMusicUrl || displaySong.am || '').trim() ||
+                    String(displaySong.amazonMusicUrl || displaySong.az || '').trim() ||
+                    ''
+                  )
+            );
 
         if (ytUrl) {
           const ytBtn = document.createElement('a');
@@ -7528,7 +7691,9 @@ const SHEET_CSV_URLS = [
           stub.appendChild(shineEl);
         }
 
-        listDiv.appendChild(stub);
+        swipeWrap.appendChild(delDrawer);
+        swipeWrap.appendChild(stub);
+        listDiv.appendChild(swipeWrap);
       });
 
       container.innerHTML = '';
