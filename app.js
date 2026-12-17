@@ -3413,7 +3413,7 @@ const SHEET_CSV_URLS = [
         `;
       }
 
-      } else if (page.id === 'albums') {
+      else if (page.id === 'albums') {
         const allSongs = (cachedBundle && Array.isArray(cachedBundle.songs)) ? cachedBundle.songs : [];
         const albumMap = {};
         const albumOrder = [];
