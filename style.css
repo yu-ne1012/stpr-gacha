@@ -3323,59 +3323,6 @@
     .live-overlay.crack-step-2 .album-light-leak { opacity: 0.58; transform: scale(0.98); }
     .live-overlay.crack-step-3 .album-light-leak { opacity: 0.92; transform: scale(1.14); }
 
-    .album-crack-layer {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      overflow: hidden;
-    }
-   .live-overlay.is-album-mode .album-crack-layer { display: none !important; }
-
-    .album-crack-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
-    .crack-path {
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      opacity: 0;
-      transition: stroke-dashoffset 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease;
-    }
-    .crack-path.core {
-      stroke: #ffffff;
-      stroke-width: var(--cr-w, 1.8);
-      filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 11px var(--crack-glow, #fde047));
-    }
-    .crack-path.shard-edge {
-      stroke: var(--crack-glow, #fde047);
-      stroke-width: calc(var(--cr-w, 1.8) * 1.9);
-      opacity: 0;
-      filter: blur(1.4px);
-    }
-
-    .live-overlay.crack-step-1 .crack-tier-1 .crack-path.core { stroke-dashoffset: 0; opacity: 0.96; }
-    .live-overlay.crack-step-1 .crack-tier-1 .crack-path.shard-edge { stroke-dashoffset: 0; opacity: 0.52; }
-
-    .live-overlay.crack-step-2 .crack-tier-1 .crack-path.core,
-    .live-overlay.crack-step-2 .crack-tier-2 .crack-path.core { stroke-dashoffset: 0; opacity: 1; }
-    .live-overlay.crack-step-2 .crack-tier-1 .crack-path.shard-edge,
-    .live-overlay.crack-step-2 .crack-tier-2 .crack-path.shard-edge { stroke-dashoffset: 0; opacity: 0.68; }
-
-    .live-overlay.crack-step-3 .crack-tier-1 .crack-path.core,
-    .live-overlay.crack-step-3 .crack-tier-2 .crack-path.core,
-    .live-overlay.crack-step-3 .crack-tier-3 .crack-path.core { stroke-dashoffset: 0; opacity: 1; }
-    .live-overlay.crack-step-3 .crack-tier-1 .crack-path.shard-edge,
-    .live-overlay.crack-step-3 .crack-tier-2 .crack-path.shard-edge,
-    .live-overlay.crack-step-3 .crack-tier-3 .crack-path.shard-edge { stroke-dashoffset: 0; opacity: 0.85; }
-
     .album-jacket-reveal {
       display: none;
       position: absolute;
