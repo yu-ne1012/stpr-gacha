@@ -4792,7 +4792,7 @@
         <div class="album-jacket-reveal" id="albumJacketReveal"></div>
 
 
-      <!-- 割れたスクリーンオーバーレイ（放射状の鋭い割れ口＋中心からジャケットが覗く） -->
+      <!-- 割れたスクリーンオーバーレイ（全体を少し上に引き上げて中央バランスを調整） -->
         <svg class="mirror-shatter-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="mirrorGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -4802,30 +4802,30 @@
             </linearGradient>
           </defs>
 
-          <!-- 周りに残るスクリーンの破片（ど真ん中 50,50 を囲む鋭角の放射状シルエット） -->
-          <polygon class="mirror-shard s1" points="0,0 48,0 45,22 33,28 24,46 0,34" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
-          <polygon class="mirror-shard s2" points="48,0 100,0 100,32 76,42 68,26 55,18 45,22" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
-          <polygon class="mirror-shard s3" points="0,34 24,46 28,62 38,76 46,80 34,100 0,100" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
-          <polygon class="mirror-shard s4" points="100,32 100,100 34,100 46,80 62,74 72,58 76,42" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
+          <!-- 周りに残るスクリーンの破片（全体を約6%上へ引き上げ） -->
+          <polygon class="mirror-shard s1" points="0,0 48,0 45,16 33,22 24,40 0,28" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
+          <polygon class="mirror-shard s2" points="48,0 100,0 100,26 76,36 68,20 55,12 45,16" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
+          <polygon class="mirror-shard s3" points="0,28 24,40 28,56 38,70 46,74 34,100 0,100" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
+          <polygon class="mirror-shard s4" points="100,26 100,100 34,100 46,74 62,68 72,52 76,36" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
 
-          <!-- ステップ3で抜け落ちる中央のパーツ（上下左右バランスの取れた鋭角ポリゴン） -->
-          <polygon class="mirror-center-hole" points="45,22 55,18 68,26 76,42 72,58 62,74 46,80 38,76 28,62 24,46 33,28" fill="rgba(5, 7, 15, 0.98)" stroke="rgba(255,255,255,0.45)" stroke-width="0.4" />
+          <!-- ステップ3で抜け落ちる中央のパーツ -->
+          <polygon class="mirror-center-hole" points="45,16 55,12 68,20 76,36 72,52 62,68 46,74 38,70 28,56 24,40 33,22" fill="rgba(5, 7, 15, 0.98)" stroke="rgba(255,255,255,0.45)" stroke-width="0.4" />
 
-          <!-- 1発目のインパクトのあるヒビ（ペンライト点灯と同時に中央へ鋭く直撃！） -->
-          <polyline class="crack-line-1" stroke-width="1.35" points="48,0 45,22 50,50 46,80" />
-          <polyline class="crack-line-1" stroke-width="0.95" points="50,50 24,46 0,34" />
-          <polyline class="crack-line-1" stroke-width="0.9" points="50,50 76,42 100,32" />
-          <polyline class="crack-line-1" stroke-width="0.7" points="50,50 68,26" />
-          <polyline class="crack-line-1" stroke-width="0.65" points="50,50 28,62" />
+          <!-- 1発目のインパクトのあるヒビ（中心も 50,44 へ引き上げ） -->
+          <polyline class="crack-line-1" stroke-width="1.35" points="48,0 45,16 50,44 46,74" />
+          <polyline class="crack-line-1" stroke-width="0.95" points="50,44 24,40 0,28" />
+          <polyline class="crack-line-1" stroke-width="0.9" points="50,44 76,36 100,26" />
+          <polyline class="crack-line-1" stroke-width="0.7" points="50,44 68,20" />
+          <polyline class="crack-line-1" stroke-width="0.65" points="50,44 28,56" />
 
-          <!-- 2発目で一気に広がる周囲のひび割れ（割れる直前の限界感） -->
-          <polyline class="crack-line-2" stroke-width="0.85" points="45,22 33,28 24,46" />
-          <polyline class="crack-line-2" stroke-width="0.85" points="45,22 55,18 68,26 76,42" />
-          <polyline class="crack-line-2" stroke-width="0.8" points="24,46 28,62 38,76 46,80 34,100" />
-          <polyline class="crack-line-2" stroke-width="0.8" points="76,42 72,58 62,74 46,80" />
-          <line class="crack-line-2" stroke-width="0.65" x1="62" y1="74" x2="100" y2="86" />
-          <line class="crack-line-2" stroke-width="0.55" x1="38" y1="76" x2="0" y2="82" />
-          <line class="crack-line-2" stroke-width="0.5" x1="55" y1="18" x2="74" y2="0" />
+          <!-- 2発目で一気に広がる周囲のひび割れ -->
+          <polyline class="crack-line-2" stroke-width="0.85" points="45,16 33,22 24,40" />
+          <polyline class="crack-line-2" stroke-width="0.85" points="45,16 55,12 68,20 76,36" />
+          <polyline class="crack-line-2" stroke-width="0.8" points="24,40 28,56 38,70 46,74 34,100" />
+          <polyline class="crack-line-2" stroke-width="0.8" points="76,36 72,52 62,68 46,74" />
+          <line class="crack-line-2" stroke-width="0.65" x1="62" y1="68" x2="100" y2="80" />
+          <line class="crack-line-2" stroke-width="0.55" x1="38" y1="70" x2="0" y2="76" />
+          <line class="crack-line-2" stroke-width="0.5" x1="55" y1="12" x2="74" y2="0" />
         </svg>
   </div>
 
