@@ -6725,8 +6725,9 @@ const SHEET_CSV_URLS = [
       const uniqueByKey = [];
       const seen = new Set();
       sourcePool.forEach(function(s) {
+        if (!s || isAlbumTrackSong(s)) return;
         const k = getSongLogKey(s);
-        if (!s || !k || seen.has(k)) return;
+        if (!k || seen.has(k)) return;
         if (activeKeySet && !activeKeySet.has(k)) return;
         seen.add(k);
         uniqueByKey.push(Object.assign({}, s, resolveSongColors(s)));
@@ -6793,8 +6794,9 @@ const SHEET_CSV_URLS = [
       const uniqueByKey = [];
       const seen = new Set();
       currentFilteredHistory.forEach(function(s) {
+        if (!s || isAlbumTrackSong(s)) return;
         const k = getSongLogKey(s);
-        if (!s || !k || seen.has(k)) return;
+        if (!k || seen.has(k)) return;
         if (activeKeySet && !activeKeySet.has(k)) return;
         seen.add(k);
         uniqueByKey.push(Object.assign({}, s, resolveSongColors(s)));
@@ -7108,9 +7110,10 @@ const SHEET_CSV_URLS = [
 
     function createSetlistFromUnvisited() {
       const unvisitedSongs = currentFilteredHistory.filter(function(song) {
-        const vInfo = visitMap[getSongLogKey(song)];
-        return !(vInfo && vInfo.count > 0);
-      });
+      if (isAlbumTrackSong(song)) return false;
+      const vInfo = visitMap[getSongLogKey(song)];
+      return !(vInfo && vInfo.count > 0);
+    });
 
       if (unvisitedSongs.length === 0) {
         showToast('未参戦の曲はありません');
@@ -7230,15 +7233,18 @@ const SHEET_CSV_URLS = [
       });
 
       const filtered = scopeHistory.filter(function(song) {
-        const vInfo = visitMap[getSongLogKey(song)];
-        const hasVisit = Boolean(vInfo && vInfo.count > 0);
-        if (visitVal === 'VISITED' && !hasVisit) return false;
-        if (visitVal === 'UNVISITED' && hasVisit) return false;
+      const vInfo = visitMap[getSongLogKey(song)];
+      const hasVisit = Boolean(vInfo && vInfo.count > 0);
+      if (visitVal === 'VISITED' && !hasVisit) return false;
+      if (visitVal === 'UNVISITED') {
+        if (isAlbumTrackSong(song)) return false;
+        if (hasVisit) return false;
+      }
 
-        if (!q) return true;
-        const hay = [song.title, song.artist, song.group, song.subCategory, song.albumName].join(' ').toLowerCase();
-        return hay.includes(q);
-      });
+      if (!q) return true;
+      const hay = [song.title, song.artist, song.group, song.subCategory, song.albumName].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
 
       currentFilteredHistory = filtered;
 
