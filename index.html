@@ -987,21 +987,18 @@
           <!-- ステップ3で抜け落ちる中央のパーツ（完全不透明） -->
           <polygon class="mirror-center-hole" points="45,16 55,12 68,20 76,36 72,52 62,68 46,74 38,70 28,56 24,40 33,22" fill="#05070f" stroke="rgba(255,255,255,0.45)" stroke-width="0.4" />
 
-          <!-- 1発目のインパクトのあるヒビ（ステップ3では自動で消える） -->
-          <polyline class="crack-line-1" stroke-width="1.4" points="48,0 45,16 50,44 46,74" />
-          <polyline class="crack-line-1" stroke-width="1.0" points="50,44 24,40 0,28" />
-          <polyline class="crack-line-1" stroke-width="0.95" points="50,44 76,36 100,26" />
-          <polyline class="crack-line-1" stroke-width="0.7" points="50,44 68,20" />
-          <polyline class="crack-line-1" stroke-width="0.65" points="50,44 28,56" />
+         <!-- 1発目：中央に直撃した鋭い3本だけ -->
+          <polyline class="crack-line-1" stroke-width="1.35" points="48,0 45,16 50,44" />
+          <polyline class="crack-line-1" stroke-width="0.95" points="50,44 24,40 0,28" />
+          <polyline class="crack-line-1" stroke-width="0.9" points="50,44 76,36 100,26" />
 
-          <!-- 2発目で一気に広がる周囲のひび割れ（ステップ3では自動で消える） -->
-          <polyline class="crack-line-2" stroke-width="0.85" points="45,16 33,22 24,40" />
-          <polyline class="crack-line-2" stroke-width="0.85" points="45,16 55,12 68,20 76,36" />
-          <polyline class="crack-line-2" stroke-width="0.8" points="24,40 28,56 38,70 46,74 34,100" />
-          <polyline class="crack-line-2" stroke-width="0.8" points="76,36 72,52 62,68 46,74" />
-          <line class="crack-line-2" stroke-width="0.65" x1="62" y1="68" x2="100" y2="80" />
-          <line class="crack-line-2" stroke-width="0.55" x1="38" y1="70" x2="0" y2="76" />
-          <line class="crack-line-2" stroke-width="0.5" x1="55" y1="12" x2="74" y2="0" />
+          <!-- 2発目：下方向＋周囲を囲むクモの巣状のヒビが一気に走る！ -->
+          <polyline class="crack-line-2" stroke-width="1.3" points="50,44 46,74 34,100" />
+          <polyline class="crack-line-2" stroke-width="0.85" points="50,44 68,20 74,0" />
+          <polyline class="crack-line-2" stroke-width="0.85" points="50,44 28,56 0,76" />
+          <polyline class="crack-line-2" stroke-width="0.8" points="50,44 62,68 100,80" />
+          <polyline class="crack-line-2" stroke-width="0.8" points="45,16 33,22 24,40 28,56 38,70 46,74" />
+          <polyline class="crack-line-2" stroke-width="0.8" points="45,16 55,12 68,20 76,36 72,52 62,68 46,74" />
         </svg>
   </div>
 
