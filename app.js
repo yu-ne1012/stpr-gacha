@@ -1,4 +1,3 @@
-<script>
 
 const SHEET_CSV_URLS = [
       'https://docs.google.com/spreadsheets/d/e/2PACX-1vQxRZ9N3VSgkOw5Intyd3_hc10DpJTFWrOCFO5OkOFFNY-mZ4xHs98W-6ILSH4c_Ajt4zu9T3lWz-SM/pub?gid=513152155&single=true&output=csv',
@@ -4534,4 +4533,4 @@ const SHEET_CSV_URLS = [
         }[m];
       });
     }
-  </script>
+ 
