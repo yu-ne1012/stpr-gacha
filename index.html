@@ -3765,6 +3765,82 @@
       color: #0f172a;
       border-color: rgba(30, 41, 59, 0.18);
     }
+    /* 割れた鏡の隙間からジャケットを見せるオーバーレイ */
+    .mirror-shatter-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.25s ease;
+    }
+
+    .live-overlay.is-album-mode.crack-step-1 .mirror-shatter-layer,
+    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer,
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer {
+      opacity: 1;
+    }
+
+    /* 鏡の破片そのもの（ステップ1〜2はほぼ閉じていて、ステップ3で中央が抜け落ちる） */
+    .mirror-shatter-layer .mirror-shard {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform-origin: 50% 50%;
+    }
+
+    .mirror-shatter-layer .mirror-center-hole {
+      opacity: 1;
+      transition: opacity 0.12s ease, transform 0.22s ease;
+      transform-origin: 50% 50%;
+    }
+
+    /* ステップ3（「バン！」）：中央の破片が抜けて穴が開き、周りの破片がわずかにズレて立体感が出る */
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-center-hole {
+      opacity: 0;
+      transform: scale(1.35);
+    }
+
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s1 { transform: translate(-2%, -2%) rotate(-1.5deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s2 { transform: translate(2%, -2%) rotate(1.2deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s3 { transform: translate(-2.5%, 1.5%) rotate(-1.2deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s4 { transform: translate(2.5%, 2%) rotate(1.5deg); }
+
+    /* ひび割れ線（ステップ1で一部、ステップ2で全放射状） */
+    .mirror-shatter-layer .crack-line-1,
+    .mirror-shatter-layer .crack-line-2 {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.92);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px var(--crack-glow, #ffffff));
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .live-overlay.is-album-mode.crack-step-1 .mirror-shatter-layer .crack-line-1,
+    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-1,
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .crack-line-1 {
+      opacity: 1;
+    }
+
+    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-2,
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .crack-line-2 {
+      opacity: 1;
+    }
+
+    /* 割れた瞬間のスクリーンシェイク */
+    @keyframes mirrorBangShake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -4px); }
+      60% { transform: translate(-3px, -2px); }
+      80% { transform: translate(3px, 2px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .live-overlay.is-album-mode.crack-step-3 .stage-monitor {
+      animation: mirrorBangShake 0.28s ease-out;
+    }
   </style>
 </head>
 
@@ -4715,6 +4791,38 @@
         </div>
         <div class="album-jacket-reveal" id="albumJacketReveal"></div>
       </div>
+
+      <!-- 割れた鏡オーバーレイ（中央が抜けて隙間からジャケットが見える） -->
+        <svg class="mirror-shatter-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mirrorGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(226, 232, 240, 0.88)" />
+              <stop offset="32%" stop-color="rgba(148, 163, 184, 0.72)" />
+              <stop offset="55%" stop-color="rgba(248, 250, 252, 0.92)" />
+              <stop offset="100%" stop-color="rgba(30, 41, 59, 0.85)" />
+            </linearGradient>
+          </defs>
+
+          <!-- 周りに残る鏡の破片（真ん中をギザギザに開ける） -->
+          <polygon class="mirror-shard s1" points="0,0 52,0 44,34 31,42 0,36" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="0.6" />
+          <polygon class="mirror-shard s2" points="52,0 100,0 100,40 69,36 58,28 44,34" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="0.6" />
+          <polygon class="mirror-shard s3" points="0,36 31,42 36,61 42,70 30,100 0,100" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="0.6" />
+          <polygon class="mirror-shard s4" points="100,40 100,100 30,100 42,70 57,66 71,52 69,36" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="0.6" />
+
+          <!-- ステップ3で抜け落ちる中央の鏡パーツ -->
+          <polygon class="mirror-center-hole" points="44,34 58,28 69,36 71,52 57,66 42,70 36,61 31,42" fill="rgba(15,23,42,0.92)" stroke="rgba(255,255,255,0.5)" stroke-width="0.5" />
+
+          <!-- 1発目の鋭いヒビ -->
+          <polyline class="crack-line-1" stroke-width="0.9" points="52,0 44,34 31,42 0,36" />
+          <polyline class="crack-line-1" stroke-width="0.7" points="44,34 58,28 69,36" />
+
+          <!-- 2発目で広がる放射状のヒビ -->
+          <polyline class="crack-line-2" stroke-width="0.8" points="69,36 100,40" />
+          <polyline class="crack-line-2" stroke-width="0.8" points="31,42 36,61 42,70 30,100" />
+          <polyline class="crack-line-2" stroke-width="0.7" points="42,70 57,66 71,52 69,36" />
+          <line class="crack-line-2" stroke-width="0.6" x1="57" y1="66" x2="100" y2="88" />
+          <line class="crack-line-2" stroke-width="0.5" x1="36" y1="61" x2="0" y2="74" />
+        </svg>
 
       <div class="stage-spotlights">
         <div class="spot-beam spot-1"></div>
