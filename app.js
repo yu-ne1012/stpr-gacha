@@ -2216,6 +2216,8 @@ const SHEET_CSV_URLS = [
       document.getElementById('deleteSetlistBtn').style.display = (setlists.length > 1) ? 'inline-block' : 'none';
 
       const container = document.getElementById('setlistTracksContainer');
+
+           renderAlbumCollectionPanel();
       if (!hasSongs) {
         container.innerHTML = '<div class="empty-note">このセトリにはまだ曲がありません。<br>結果画面や履歴から曲を追加して、YouTubeで連続再生できます！</div>';
         return;
@@ -2290,7 +2292,7 @@ const SHEET_CSV_URLS = [
         note.textContent = '※ YouTubeの仕様上、連続再生は先頭50曲までが対象になります。';
         container.appendChild(note);
       }
-      renderAlbumCollectionPanel();
+     
     }
 
 　　function renderAlbumCollectionPanel() {
