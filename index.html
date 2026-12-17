@@ -4822,6 +4822,22 @@ const SHEET_CSV_URLS = [
         });
     });
 
+  function refreshHistoryOnReturn() {
+      if (activePage === 'history' && historySubTab === 'stubs' && typeof renderHistoryPage === 'function') {
+        renderHistoryPage();
+      }
+    }
+
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) {
+        refreshHistoryOnReturn();
+      }
+    });
+
+    window.addEventListener('pageshow', function() {
+      refreshHistoryOnReturn();
+    });
+
     async function postToGasApi(payload) {
       const res = await fetch(GAS_REPORT_API_URL, {
         method: 'POST',
@@ -6995,6 +7011,9 @@ const SHEET_CSV_URLS = [
 
       saveJson(VISITS_KEY, visitMap);
       updateVipCrownVisibility();
+      if (typeof renderHistoryPage === 'function') {
+        renderHistoryPage();
+      }
 
       if (stampedCount > 0) {
         showToast(stampedCount + '曲に参戦スタンプを押しました！');
