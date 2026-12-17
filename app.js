@@ -120,7 +120,9 @@ const SHEET_CSV_URLS = [
       loadBundleFromGoogleSheetsCsv()
         .then(function(bundle) {
           cachedBundle = bundle;
-          saveJson(BUNDLE_CACHE_KEY, bundle);
+          try {
+            localStorage.setItem(BUNDLE_CACHE_KEY, JSON.stringify(bundle));
+          } catch (e) {}
           initRandom10MemberOptions();
           renderAll();
           updateFilterPreviewCount();
@@ -1677,7 +1679,7 @@ const SHEET_CSV_URLS = [
       ytBtn.href = ytUrl || '#';
       ytBtn.target = '_blank';
       ytBtn.rel = 'noopener';
-      ytBtn.textContent = 'YouTubeで聴く';
+      ytBtn.textContent = isAlbumTrackSong(displaySong) ? '配信サービスで聴く' : 'YouTubeで聴く';
       ytBtn.onclick = function() { recordSongVisit(displaySong); };
 
       card.appendChild(badges);
@@ -2385,8 +2387,8 @@ const SHEET_CSV_URLS = [
     showToast('半券を1枚削除しました');
   }
   
-  
-  　function switchHistorySubTab(tab) {
+
+　　function switchHistorySubTab(tab) {
       historySubTab = tab;
       document.getElementById('tabStubsBtn').classList.toggle('active', tab === 'stubs');
       document.getElementById('tabAlbumBtn').classList.toggle('active', tab === 'album');
