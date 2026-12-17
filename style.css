@@ -3773,25 +3773,28 @@
       opacity: 1;
     }
 
-    /* 鏡の破片そのもの（ステップ3でフチに立体的な影を落としつつわずかに開く） */
+    /* 鏡の破片そのもの（1〜2発目はフチ線を隠して、crack-line だけを見せる） */
     .mirror-shatter-layer .mirror-shard {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease;
+      stroke-opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease, stroke-opacity 0.12s ease;
       transform-origin: 50% 44%;
     }
 
     .mirror-shatter-layer .mirror-center-hole {
       opacity: 1;
-      transition: opacity 0.1s ease, transform 0.22s ease;
+      stroke-opacity: 0;
+      transition: opacity 0.1s ease, transform 0.22s ease, stroke-opacity 0.12s ease;
       transform-origin: 50% 44%;
     }
 
-    /* ステップ3（「バン！」）：中央の破片が抜けて穴が開き、周りの破片が影つきでわずかにズレて立体感が出る */
+    /* ステップ3（「バン！」）：中央の破片が抜けて穴が開き、周りの破片の切断面（白フチ）と影が浮かび上がる */
     .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-center-hole {
       opacity: 0;
       transform: scale(1.38);
     }
 
     .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard {
+      stroke-opacity: 1;
       filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
     }
     .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s1 { transform: translate(-2.6%, -2.6%) rotate(-1.8deg); }
