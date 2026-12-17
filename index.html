@@ -3782,53 +3782,60 @@
       opacity: 1;
     }
 
-    /* 鏡の破片そのもの（ステップ1〜2はほぼ閉じていて、ステップ3で中央が抜け落ちる） */
+    /* 鏡の破片そのもの（ステップ3でフチに立体的な影を落としつつわずかに開く） */
     .mirror-shatter-layer .mirror-shard {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-      transform-origin: 50% 50%;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease;
+      transform-origin: 50% 44%;
     }
 
     .mirror-shatter-layer .mirror-center-hole {
       opacity: 1;
-      transition: opacity 0.12s ease, transform 0.22s ease;
-      transform-origin: 50% 50%;
+      transition: opacity 0.1s ease, transform 0.22s ease;
+      transform-origin: 50% 44%;
     }
 
-    /* ステップ3（「バン！」）：中央の破片が抜けて穴が開き、周りの破片がわずかにズレて立体感が出る */
+    /* ステップ3（「バン！」）：中央の破片が抜けて穴が開き、周りの破片が影つきでわずかにズレて立体感が出る */
     .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-center-hole {
       opacity: 0;
-      transform: scale(1.35);
+      transform: scale(1.38);
     }
 
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s1 { transform: translate(-2%, -2%) rotate(-1.5deg); }
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s2 { transform: translate(2%, -2%) rotate(1.2deg); }
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s3 { transform: translate(-2.5%, 1.5%) rotate(-1.2deg); }
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s4 { transform: translate(2.5%, 2%) rotate(1.5deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard {
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+    }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s1 { transform: translate(-2.6%, -2.6%) rotate(-1.8deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s2 { transform: translate(2.6%, -2.2%) rotate(1.6deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s3 { transform: translate(-2.8%, 2.0%) rotate(-1.5deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s4 { transform: translate(2.8%, 2.4%) rotate(1.8deg); }
 
-    /* ひび割れ線（ステップ1で一部、ステップ2で全放射状） */
+    /* ひび割れ線（ステップ1で一部、ステップ2で全放射状、ステップ3では穴の中を横切らないようスッと消す） */
     .mirror-shatter-layer .crack-line-1,
     .mirror-shatter-layer .crack-line-2 {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.92);
+      stroke: rgba(255, 255, 255, 0.94);
       stroke-linecap: round;
       stroke-linejoin: round;
       filter: drop-shadow(0 0 6px var(--crack-glow, #ffffff));
       opacity: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.1s ease;
     }
 
     .live-overlay.is-album-mode.crack-step-1 .mirror-shatter-layer .crack-line-1,
-    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-1,
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .crack-line-1 {
+    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-1 {
       opacity: 1;
     }
 
-    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-2,
+    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-2 {
+      opacity: 1;
+    }
+
+    /* 割れた瞬間（crack-step-3）は中央の線を消して「本当に穴が開いた」感を出す */
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .crack-line-1,
     .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .crack-line-2 {
-      opacity: 1;
+      opacity: 0;
     }
 
-   /* 割れた瞬間のスクリーンシェイク（中央配置 translate(-50%, -50%) を維持したまま揺らす） */
+    /* 割れた瞬間のスクリーンシェイク（中央配置 translate(-50%, -50%) を維持したまま揺らす） */
     @keyframes mirrorBangShake {
       0%   { transform: translate(-50%, -50%) translate(0, 0); }
       20%  { transform: translate(-50%, -50%) translate(-5px, 3px); }
@@ -4792,33 +4799,42 @@
         <div class="album-jacket-reveal" id="albumJacketReveal"></div>
 
 
-      <!-- 割れたスクリーンオーバーレイ（全体を少し上に引き上げて中央バランスを調整） -->
+      <!-- 割れたスクリーンオーバーレイ（ガラスのツヤ＋立体影＋穴が開いたら中の線は消える） -->
         <svg class="mirror-shatter-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="mirrorGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="rgba(16, 20, 38, 0.96)" />
-              <stop offset="45%" stop-color="rgba(5, 7, 15, 0.98)" />
+            <!-- 左上・右上の破片用（斜めにうっすら白いツヤが入る黒ガラス） -->
+            <linearGradient id="mirrorGlassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(22, 28, 48, 0.96)" />
+              <stop offset="38%" stop-color="rgba(255, 255, 255, 0.14)" />
+              <stop offset="52%" stop-color="rgba(7, 10, 20, 0.98)" />
+              <stop offset="100%" stop-color="rgba(2, 4, 10, 0.99)" />
+            </linearGradient>
+            <!-- 左下・右下の破片用（少し暗めで反射の角度を変えた黒ガラス） -->
+            <linearGradient id="mirrorGlassBottom" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(18, 24, 42, 0.97)" />
+              <stop offset="34%" stop-color="rgba(255, 255, 255, 0.11)" />
+              <stop offset="48%" stop-color="rgba(5, 7, 15, 0.98)" />
               <stop offset="100%" stop-color="rgba(2, 3, 8, 0.99)" />
             </linearGradient>
           </defs>
 
-          <!-- 周りに残るスクリーンの破片（全体を約6%上へ引き上げ） -->
-          <polygon class="mirror-shard s1" points="0,0 48,0 45,16 33,22 24,40 0,28" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
-          <polygon class="mirror-shard s2" points="48,0 100,0 100,26 76,36 68,20 55,12 45,16" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
-          <polygon class="mirror-shard s3" points="0,28 24,40 28,56 38,70 46,74 34,100 0,100" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
-          <polygon class="mirror-shard s4" points="100,26 100,100 34,100 46,74 62,68 72,52 76,36" fill="url(#mirrorGlassGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="0.55" />
+          <!-- 周りに残るスクリーンの破片 -->
+          <polygon class="mirror-shard s1" points="0,0 48,0 45,16 33,22 24,40 0,28" fill="url(#mirrorGlassTop)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
+          <polygon class="mirror-shard s2" points="48,0 100,0 100,26 76,36 68,20 55,12 45,16" fill="url(#mirrorGlassTop)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
+          <polygon class="mirror-shard s3" points="0,28 24,40 28,56 38,70 46,74 34,100 0,100" fill="url(#mirrorGlassBottom)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
+          <polygon class="mirror-shard s4" points="100,26 100,100 34,100 46,74 62,68 72,52 76,36" fill="url(#mirrorGlassBottom)" stroke="rgba(255,255,255,0.82)" stroke-width="0.65" />
 
           <!-- ステップ3で抜け落ちる中央のパーツ -->
           <polygon class="mirror-center-hole" points="45,16 55,12 68,20 76,36 72,52 62,68 46,74 38,70 28,56 24,40 33,22" fill="rgba(5, 7, 15, 0.98)" stroke="rgba(255,255,255,0.45)" stroke-width="0.4" />
 
-          <!-- 1発目のインパクトのあるヒビ（中心も 50,44 へ引き上げ） -->
-          <polyline class="crack-line-1" stroke-width="1.35" points="48,0 45,16 50,44 46,74" />
-          <polyline class="crack-line-1" stroke-width="0.95" points="50,44 24,40 0,28" />
-          <polyline class="crack-line-1" stroke-width="0.9" points="50,44 76,36 100,26" />
+          <!-- 1発目のインパクトのあるヒビ（ステップ3では自動で消える） -->
+          <polyline class="crack-line-1" stroke-width="1.4" points="48,0 45,16 50,44 46,74" />
+          <polyline class="crack-line-1" stroke-width="1.0" points="50,44 24,40 0,28" />
+          <polyline class="crack-line-1" stroke-width="0.95" points="50,44 76,36 100,26" />
           <polyline class="crack-line-1" stroke-width="0.7" points="50,44 68,20" />
           <polyline class="crack-line-1" stroke-width="0.65" points="50,44 28,56" />
 
-          <!-- 2発目で一気に広がる周囲のひび割れ -->
+          <!-- 2発目で一気に広がる周囲のひび割れ（ステップ3では自動で消える） -->
           <polyline class="crack-line-2" stroke-width="0.85" points="45,16 33,22 24,40" />
           <polyline class="crack-line-2" stroke-width="0.85" points="45,16 55,12 68,20 76,36" />
           <polyline class="crack-line-2" stroke-width="0.8" points="24,40 28,56 38,70 46,74 34,100" />
