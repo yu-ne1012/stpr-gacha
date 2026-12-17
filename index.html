@@ -8717,34 +8717,72 @@ const SHEET_CSV_URLS = [
       if (isAlbumSong) {
         overlay.classList.add('is-album-mode');
         renderAlbumJacketIntoReveal(song, penlightHex);
-        overlay.classList.add('show', 'lit', 'crack-step-1');
-        triggerCountdownPulse();
-      } else {
-        overlay.classList.add('show', 'lit');
-        triggerHeartbeatCount('3', 0.98);
-      }
 
-      setTimeout(function() {
-        if (isAlbumSong) {
+        // 0.00s: 真っ暗・ペンライト消灯のままスタート（タメ）
+        overlay.classList.add('show');
+
+        // 1.50s: ペンライト一斉点灯 ＋ 1発目のヒビ
+        setTimeout(function() {
+          overlay.classList.add('lit', 'crack-step-1');
+          triggerCountdownPulse();
+        }, 1500);
+
+        // 2.60s: タメのあと、2発目のヒビ
+        setTimeout(function() {
           overlay.classList.add('crack-step-2');
           triggerCountdownPulse();
-        } else {
-          triggerHeartbeatCount('2', 1.03);
-        }
+        }, 2600);
+
+        // 3.80s: 「バン！」で破砕 ＋ ジャケット出現
+        setTimeout(function() {
+          overlay.classList.add('crack-step-3', 'jacket-revealed');
+          triggerCountdownPulse();
+        }, 3800);
+
+        // 4.75s: スクリーンとジャケットが一体でズームイン
+        setTimeout(function() {
+          overlay.classList.add('zoom-in');
+        }, 4750);
+
+        // 5.30s: ホワイトフラッシュ
+        setTimeout(function() {
+          overlay.classList.add('phase-flash');
+        }, 5300);
+
+        // 5.60s: 結果画面へ切り替え
+        setTimeout(function() {
+          const finalEncore = encoreCount || 1;
+          overlay.className = 'live-overlay';
+          resetAlbumCrackState(overlay);
+          openSongResult(song, true, false, finalEncore);
+
+          if (earnedTicket) {
+            setTimeout(function() {
+              showToast('★ ' + SPECIAL_TICKET_NAME + 'を手に入れました！（ホームから使用可能）', true);
+            }, 320);
+          } else if (newlyUnlockedStamps && newlyUnlockedStamps.length > 0) {
+            const firstSt = newlyUnlockedStamps[0];
+            const extra = newlyUnlockedStamps.length > 1 ? (' ほか' + (newlyUnlockedStamps.length - 1) + '件') : '';
+            setTimeout(function() {
+              showToast('スタンプ獲得：「' + firstSt.title + '」' + extra, true);
+            }, 350);
+          }
+        }, 5600);
+
+        return;
+      }
+
+      // 通常曲（今までと同じテンポ）
+      overlay.classList.add('show', 'lit');
+      triggerHeartbeatCount('3', 0.98);
+
+      setTimeout(function() {
+        triggerHeartbeatCount('2', 1.03);
       }, 950);
 
       setTimeout(function() {
-        if (isAlbumSong) {
-          overlay.classList.add('crack-step-3');
-          triggerCountdownPulse();
-          setTimeout(function() {
-            overlay.classList.add('jacket-revealed');
-            overlay.classList.add('zoom-in');
-          }, 320);
-        } else {
-          triggerHeartbeatCount('1', 1.08);
-          overlay.classList.add('zoom-in');
-        }
+        triggerHeartbeatCount('1', 1.08);
+        overlay.classList.add('zoom-in');
       }, 1900);
 
       setTimeout(function() {
@@ -8769,7 +8807,6 @@ const SHEET_CSV_URLS = [
           }, 350);
         }
       }, 2850);
-    }
 
     function playResultAfterglow(hex) {
       const layer = document.getElementById('resultAfterglowLayer');
