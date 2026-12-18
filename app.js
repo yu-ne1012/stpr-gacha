@@ -625,6 +625,7 @@ const SHEET_CSV_URLS = [
 
       body.classList.add('is-theme-switching');
       body.classList.toggle('light-mode', isLight);
+          updateStatusBarColor();
 
       const btn = document.getElementById('themeToggleBtn');
       if (btn) {
@@ -644,6 +645,17 @@ const SHEET_CSV_URLS = [
           body.classList.remove('is-theme-switching');
         });
       });
+    }
+
+    function updateStatusBarColor(overrideHex) {
+      const meta = document.getElementById('themeColorMeta');
+      if (!meta) return;
+      if (overrideHex) {
+        meta.setAttribute('content', overrideHex);
+        return;
+      }
+      const isLight = document.body.classList.contains('light-mode');
+      meta.setAttribute('content', isLight ? '#f5f3ef' : '#090b12');
     }
 
     function toggleThemeMode() {
@@ -888,6 +900,7 @@ const SHEET_CSV_URLS = [
     }
 
     function enterVipRoomFlow() {
+          updateStatusBarColor('#010205');
       const list = getVipSongs();
       if (list.length === 0) return;
       vipSongsList = list;
@@ -931,6 +944,7 @@ const SHEET_CSV_URLS = [
       screen.classList.remove('active');
       screen.setAttribute('aria-hidden', 'true');
       resetVipCardTilt();
+          updateStatusBarColor();
     }
 
     function buildAndRenderVipCarousel() {
@@ -4088,6 +4102,7 @@ const SHEET_CSV_URLS = [
     }
 
     function playLiveOpeningReveal(song, newlyUnlockedStamps, earnedTicket, encoreCount) {
+          updateStatusBarColor('#010205');
       const overlay = document.getElementById('liveOverlay');
       resetAlbumCrackState(overlay);
 
@@ -4186,6 +4201,7 @@ const SHEET_CSV_URLS = [
           overlay.className = 'live-overlay';
           resetAlbumCrackState(overlay);
           openSongResult(song, true, false, finalEncore);
+              updateStatusBarColor();
 
           if (earnedTicket) {
             setTimeout(function() {
@@ -4225,6 +4241,7 @@ const SHEET_CSV_URLS = [
         overlay.className = 'live-overlay';
         resetAlbumCrackState(overlay);
         openSongResult(song, true, false, finalEncore);
+            updateStatusBarColor();
 
         if (earnedTicket) {
           setTimeout(function() {
