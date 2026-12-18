@@ -16,6 +16,7 @@ const SHEET_CSV_URLS = [
     const PINNED_CREATORS_KEY = 'stpr_gacha_pinned_creators_v1';
     const REPORTED_VIDEOS_KEY = 'stpr_gacha_reported_v1';
     const BUNDLE_CACHE_KEY = 'stpr_gacha_csv_bundle_v3';
+    const DAILY_PICK_KEY = 'stpr_gacha_daily_pick_v1';
 
     /* 確定チケット（10連天井）設定 */
     const PITY_STATE_KEY = 'stpr_gacha_pity_v1';
@@ -718,8 +719,14 @@ const SHEET_CSV_URLS = [
       saveJson(VISITS_KEY, visitMap);
       updateResultVisitStatus();
       updateVipCrownVisibility();
-      if (activePage === 'history') renderHistoryPage();
+      if (typeof renderHistoryPage === 'function') {
+        renderHistoryPage();
+      }
+      if (activePage === 'history' && historySubTab === 'album' && typeof renderAlbumPage === 'function') {
+        renderAlbumPage();
+      }
     }
+
 
     function updateResultVisitStatus() {
       const el = document.getElementById('resultVisitStatus');
@@ -1821,14 +1828,27 @@ const SHEET_CSV_URLS = [
         return;
       }
 
-      const seedStr = yyyy + '-' + mm + '-' + dd + '-STPR-DAILY';
-      let hash = 2166136261;
-      for (let i = 0; i < seedStr.length; i++) {
-        hash ^= seedStr.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
+      const todayKey = yyyy + '-' + mm + '-' + dd;
+      const savedDaily = loadJson(DAILY_PICK_KEY, null);
+      let picked = null;
+
+      if (savedDaily && savedDaily.date === todayKey && savedDaily.key) {
+        picked = cachedBundle.songs.find(function(s) {
+          return getSongLogKey(s) === savedDaily.key;
+        }) || null;
       }
-      const idx = Math.abs(hash) % cachedBundle.songs.length;
-      const picked = cachedBundle.songs[idx];
+
+      if (!picked) {
+        const seedStr = todayKey + '-STPR-DAILY';
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash ^= seedStr.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const idx = Math.abs(hash) % cachedBundle.songs.length;
+        picked = cachedBundle.songs[idx];
+        saveJson(DAILY_PICK_KEY, { date: todayKey, key: getSongLogKey(picked) });
+      }
 
       const gColor = (cachedBundle.colors && cachedBundle.colors.group[picked.g]) || '#ff4d8d';
       const aColor = (cachedBundle.colors && cachedBundle.colors.artist[picked.a]) || gColor;
