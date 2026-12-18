@@ -3533,10 +3533,13 @@
     body.light-mode .bottom-nav { background: rgba(255, 255, 255, 0.94); border-top-color: rgba(30, 41, 59, 0.12); }
     body.light-mode .nav-item { background: transparent; color: #64748b; }
     body.light-mode .nav-item.active { background: #fce7f3; border-color: rgba(244, 114, 182, 0.45); color: #0f172a; }
-    body.light-mode #ticketDrawBtn { --ticket-border: rgba(131, 24, 67, 0.42); }
-    body.light-mode .ticket-main { border-color: var(--ticket-border, rgba(30, 41, 59, 0.35)); }
+    body.light-mode #ticketDrawBtn,
+    body.light-mode .mini-ticket-btn {
+      --ticket-border: rgba(131, 24, 67, 0.48);
+    }
+    body.light-mode .ticket-main { border-color: var(--ticket-border, rgba(30, 41, 59, 0.42)); }
     body.light-mode .ticket-stub,
-    body.light-mode .stub-card { border-color: var(--ticket-border, rgba(30, 41, 59, 0.35)); }
+    body.light-mode .stub-card { border-color: var(--ticket-border, rgba(30, 41, 59, 0.42)); }
     body.light-mode .ticket-stub { border-left-color: rgba(255, 255, 255, 0.65); }
     body.light-mode .discovery-numbers,
     body.light-mode .comp-row-top,
@@ -3568,8 +3571,14 @@
     body.light-mode .share-outline-btn:disabled { opacity: 0.45 !important; }
 
     @keyframes crownFloatingLightSharp {
-      0%, 100% { transform: translateY(0px); filter: brightness(1.04) saturate(1.15); }
-      50% { transform: translateY(-2px); filter: brightness(1.08) saturate(1.2); }
+      0%, 100% {
+        transform: translateY(0px);
+        filter: brightness(0.68) contrast(1.25) saturate(1.5) drop-shadow(0 2px 3px rgba(15, 23, 42, 0.25));
+      }
+      50% {
+        transform: translateY(-2px);
+        filter: brightness(0.74) contrast(1.3) saturate(1.6) drop-shadow(0 3px 5px rgba(15, 23, 42, 0.3));
+      }
     }
     body.light-mode .vip-crown-btn.show .vip-crown-inner {
       animation:
@@ -3579,7 +3588,7 @@
     body.light-mode .vip-crown-btn.show .vip-crown-inner.is-light-entering {
       animation:
         crownPopReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-        crownFloatingGlow 3.2s ease-in-out 0.65s infinite !important;
+        crownFloatingLightSharp 3.2s ease-in-out 0.65s infinite !important;
     }
 
     body.is-theme-switching,
