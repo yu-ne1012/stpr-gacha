@@ -3535,7 +3535,7 @@
     body.light-mode .nav-item.active { background: #fce7f3; border-color: rgba(244, 114, 182, 0.45); color: #0f172a; }
     body.light-mode #ticketDrawBtn,
     body.light-mode .mini-ticket-btn {
-      --ticket-border: rgba(131, 24, 67, 0.48);
+      --ticket-border: #b82d65;
     }
     body.light-mode .ticket-main { border-color: var(--ticket-border, rgba(30, 41, 59, 0.42)); }
     body.light-mode .ticket-stub,
