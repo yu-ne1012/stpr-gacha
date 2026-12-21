@@ -4072,6 +4072,155 @@ const SHEET_CSV_URLS = [
       monitor.classList.add('beat-pulse');
     }
 
+    let shatterSvgBuilt = false;
+
+    function buildShatterSvg() {
+      const shatterSvg = document.getElementById('shatterSvg');
+      if (!shatterSvg || shatterSvgBuilt) return;
+      shatterSvgBuilt = true;
+
+      const P = {
+        C:  [50, 48],
+        I0: [48, 34], I1: [60, 39], I2: [61, 53],
+        I3: [52, 61], I4: [40, 56], I5: [39, 41],
+        O0: [46, 16], O1: [69, 22], O2: [79, 46],
+        O3: [74, 71], O4: [45, 83], O5: [23, 70],
+        O6: [20, 44], O7: [29, 23],
+        E_T: [44, 0],   E_TR: [100, 26], E_R: [100, 74],
+        E_B: [38, 100], E_BL: [0, 74],   E_L: [0, 28],
+        TL: [0, 0], TR: [100, 0], BR: [100, 100], BL: [0, 100]
+      };
+      const pt = function(k) { return P[k].join(','); };
+      const pts = function(arr) { return arr.map(pt).join(' '); };
+      const lineD = function(arr) { return 'M' + arr.map(pt).join(' L'); };
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const el = function(tag, attrs) {
+        const node = document.createElementNS(ns, tag);
+        Object.keys(attrs).forEach(function(k) { node.setAttribute(k, attrs[k]); });
+        return node;
+      };
+
+      const outerShards = [
+        { cls: 's-tl', fill: 'url(#gDark1)', p: ['TL', 'E_T', 'O0', 'O7', 'E_L'] },
+        { cls: 's-tr', fill: 'url(#gDark2)', p: ['E_T', 'TR', 'E_TR', 'O1', 'O0'] },
+        { cls: 's-mr', fill: 'url(#gDark1)', p: ['E_TR', 'E_R', 'O3', 'O2', 'O1'] },
+        { cls: 's-br', fill: 'url(#gDark2)', p: ['E_R', 'BR', 'E_B', 'O4', 'O3'] },
+        { cls: 's-bl', fill: 'url(#gDark1)', p: ['E_B', 'BL', 'E_BL', 'O5', 'O4'] },
+        { cls: 's-ml', fill: 'url(#gDark2)', p: ['E_L', 'O7', 'O6', 'O5', 'E_BL'] }
+      ];
+      outerShards.forEach(function(s) {
+        shatterSvg.appendChild(el('polygon', {
+          class: 'shard shard-outer ' + s.cls,
+          points: pts(s.p),
+          fill: s.fill,
+          stroke: 'rgba(255,255,255,0.8)',
+          'stroke-width': '0.4'
+        }));
+      });
+
+      const flyShards = [
+        { fill: '#182038', p: ['C', 'I0', 'I1'], tx: '6%',   ty: '-18%', rot: '48deg',  sc: '1.65' },
+        { fill: '#0d1222', p: ['C', 'I1', 'I2'], tx: '22%',  ty: '-4%',  rot: '62deg',  sc: '1.7'  },
+        { fill: '#141b30', p: ['C', 'I2', 'I3'], tx: '12%',  ty: '20%',  rot: '50deg',  sc: '1.65' },
+        { fill: '#10172b', p: ['C', 'I3', 'I4'], tx: '-14%', ty: '22%',  rot: '-54deg', sc: '1.65' },
+        { fill: '#182038', p: ['C', 'I4', 'I5'], tx: '-24%', ty: '2%',   rot: '-60deg', sc: '1.7'  },
+        { fill: '#0d1222', p: ['C', 'I5', 'I0'], tx: '-10%', ty: '-20%', rot: '-46deg', sc: '1.65' },
+        { fill: 'url(#gMid)',   p: ['I0', 'O0', 'O1', 'I1'], tx: '14%',  ty: '-34%', rot: '30deg',  sc: '1.35' },
+        { fill: 'url(#gDark2)', p: ['I1', 'O1', 'O2', 'I2'], tx: '34%',  ty: '-8%',  rot: '36deg',  sc: '1.35' },
+        { fill: 'url(#gMid)',   p: ['I2', 'O2', 'O3', 'O4', 'I3'], tx: '26%', ty: '34%', rot: '32deg', sc: '1.3' },
+        { fill: 'url(#gDark1)', p: ['I3', 'O4', 'O5', 'I4'], tx: '-22%', ty: '36%',  rot: '-28deg', sc: '1.35' },
+        { fill: 'url(#gDark2)', p: ['I4', 'O5', 'O6', 'I5'], tx: '-36%', ty: '6%',   rot: '-34deg', sc: '1.35' },
+        { fill: 'url(#gMid)',   p: ['I5', 'O6', 'O7', 'O0', 'I0'], tx: '-26%', ty: '-30%', rot: '-32deg', sc: '1.3' }
+      ];
+      flyShards.forEach(function(s) {
+        const poly = el('polygon', {
+          class: 'shard shard-fly',
+          points: pts(s.p),
+          fill: s.fill,
+          stroke: 'rgba(255,255,255,0.88)',
+          'stroke-width': '0.35'
+        });
+        poly.style.setProperty('--tx', s.tx);
+        poly.style.setProperty('--ty', s.ty);
+        poly.style.setProperty('--rot', s.rot);
+        poly.style.setProperty('--sc', s.sc);
+        shatterSvg.appendChild(poly);
+      });
+
+      const crackGroup = el('g', { class: 'crack-layer-group' });
+      shatterSvg.appendChild(crackGroup);
+
+      const addCrack = function(arr, w, stepCls, glintIdx, dur, delay) {
+        const path = el('path', {
+          d: lineD(arr),
+          class: 'crack-path crack-base ' + stepCls + '-line',
+          'stroke-width': w
+        });
+        crackGroup.appendChild(path);
+        const len = Math.ceil(path.getTotalLength());
+        path.style.setProperty('--len', len);
+        path.style.setProperty('--draw-dur', dur);
+        path.style.setProperty('--draw-delay', delay);
+
+        if (glintIdx !== null && arr[glintIdx + 1]) {
+          const gPath = el('path', {
+            d: lineD([arr[glintIdx], arr[glintIdx + 1]]),
+            class: 'crack-glint ' + stepCls + '-glint',
+            'stroke-width': (parseFloat(w) * 1.15).toFixed(2),
+            'stroke-linecap': 'round'
+          });
+          gPath.style.setProperty('--draw-delay', delay);
+          crackGroup.appendChild(gPath);
+        }
+      };
+
+      addCrack(['C', 'I0'], '0.55', 'step1', 0, '0.11s', '0s');
+      addCrack(['C', 'I1'], '0.48', 'step1', null, '0.12s', '0.02s');
+      addCrack(['C', 'I3'], '0.52', 'step1', 0, '0.13s', '0.01s');
+      addCrack(['C', 'I4'], '0.46', 'step1', null, '0.12s', '0.03s');
+      addCrack(['C', 'I5'], '0.42', 'step1', 0, '0.11s', '0.02s');
+
+      addCrack(['I0', 'O0', 'E_T'], '0.52', 'step2', 0, '0.16s', '0s');
+      addCrack(['I1', 'O1', 'E_TR'], '0.46', 'step2', 1, '0.17s', '0.02s');
+      addCrack(['C', 'I2', 'O2'], '0.5', 'step2', 0, '0.14s', '0s');
+      addCrack(['I2', 'O3', 'E_R'], '0.44', 'step2', null, '0.16s', '0.04s');
+      addCrack(['I3', 'O4', 'E_B'], '0.52', 'step2', 0, '0.16s', '0.01s');
+      addCrack(['I4', 'O5', 'E_BL'], '0.45', 'step2', null, '0.16s', '0.03s');
+      addCrack(['I5', 'O6'], '0.42', 'step2', null, '0.12s', '0.02s');
+      addCrack(['I5', 'O7', 'E_L'], '0.44', 'step2', 0, '0.17s', '0.03s');
+
+      addCrack(['I0', 'I1', 'I2'], '0.34', 'step2', 0, '0.12s', '0.05s');
+      addCrack(['I2', 'I3', 'I4'], '0.34', 'step2', null, '0.12s', '0.07s');
+      addCrack(['I4', 'I5', 'I0'], '0.34', 'step2', 1, '0.12s', '0.06s');
+      addCrack(['O0', 'O1', 'O2', 'O3'], '0.28', 'step2', 1, '0.16s', '0.09s');
+      addCrack(['O3', 'O4', 'O5'], '0.28', 'step2', null, '0.14s', '0.1s');
+      addCrack(['O5', 'O6', 'O7', 'O0'], '0.28', 'step2', 0, '0.16s', '0.08s');
+    }
+
+    function spawnGlassDust() {
+      const dustLayer = document.getElementById('dustLayer');
+      if (!dustLayer) return;
+      dustLayer.innerHTML = '';
+      for (let i = 0; i < 28; i++) {
+        const chip = document.createElement('div');
+        chip.className = 'glass-chip';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 45 + Math.random() * 145;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        const size = 3 + Math.random() * 8;
+        chip.style.width = size + 'px';
+        chip.style.height = (size * (0.6 + Math.random() * 0.7)) + 'px';
+        chip.style.setProperty('--dx', dx.toFixed(0) + 'px');
+        chip.style.setProperty('--dy', dy.toFixed(0) + 'px');
+        chip.style.setProperty('--dr', (Math.random() * 540 - 270).toFixed(0) + 'deg');
+        chip.style.setProperty('--dur', (0.35 + Math.random() * 0.35).toFixed(2) + 's');
+        dustLayer.appendChild(chip);
+        requestAnimationFrame(function() { chip.classList.add('burst'); });
+      }
+    }
+
     function resetAlbumCrackState(overlay) {
       if (!overlay) return;
       overlay.classList.remove(
@@ -4084,6 +4233,10 @@ const SHEET_CSV_URLS = [
       const jacketEl = document.getElementById('albumJacketReveal');
       if (jacketEl) {
         jacketEl.innerHTML = '';
+      }
+      const dustLayer = document.getElementById('dustLayer');
+      if (dustLayer) {
+        dustLayer.innerHTML = '';
       }
     }
 
@@ -4175,6 +4328,7 @@ const SHEET_CSV_URLS = [
 
       if (isAlbumSong) {
         overlay.classList.add('is-album-mode');
+        buildShatterSvg();
         renderAlbumJacketIntoReveal(song, penlightHex);
 
         // 0.00s: 真っ暗・ペンライト消灯のままスタート（タメ）
@@ -4192,9 +4346,10 @@ const SHEET_CSV_URLS = [
           triggerCountdownPulse();
         }, 2600);
 
-        // 3.80s: 「バン！」で破砕 ＋ ジャケット出現
+        // 3.80s: 「バン！」で破砕 ＋ ジャケット出現 ＋ ガラス粉飛散
         setTimeout(function() {
           overlay.classList.add('crack-step-3', 'jacket-revealed');
+          spawnGlassDust();
           triggerCountdownPulse();
         }, 3800);
 
