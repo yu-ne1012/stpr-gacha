@@ -391,6 +391,7 @@ const SHEET_CSV_URLS = [
         let colJacket = pickCol(h0, ['jacket_url', 'jacket', 'ジャケットurl'], -1);
         let colActive = pickCol(h0, ['is_active', 'active', '有効'], -1);
         // M列（インデックス 12）
+        let colAddedAt = pickCol(h0, ['added_at', '追加日'], 13);
         const colM = 12;
 
         for (let i = 1; i < songRows.length; i++) {
@@ -419,6 +420,7 @@ const SHEET_CSV_URLS = [
           if (!videoId && !id && !isAlbumItem) continue;
 
           const postedAt = (colPosted !== -1) ? String(row[colPosted] || '').trim() : '';
+          const addedAt = (colAddedAt !== -1 && colAddedAt < row.length) ? String(row[colAddedAt] || '').trim() : '';
           const group = (colGroup !== -1) ? (String(row[colGroup] || 'other').trim() || 'other') : 'other';
           const artist = (colArtist !== -1) ? (String(row[colArtist] || group).trim() || group) : group;
           let type = (colType !== -1) ? String(row[colType] || '').trim() : '';
@@ -432,6 +434,7 @@ const SHEET_CSV_URLS = [
           songs.push({
             id: id,
             d: postedAt,
+            ad: addedAt,
             g: group,
             a: artist,
             t: type,
@@ -1925,9 +1928,15 @@ const SHEET_CSV_URLS = [
        NEW（今月の新曲ページ）
     ========================================================= */
     function parseYearMonthFromPostedAt(str) {
-      const m = String(str || '').trim().match(/^(\d{4})[\/\-](\d{1,2})/);
-      if (!m) return null;
-      return { y: Number(m[1]), m: Number(m[2]) };
+       const m = String(str || '').trim().match(/^(\d{4})[\/\-](\d{1,2})/);
+       if (!m) return null;
+       return { y: Number(m[1]), m: Number(m[2]) };
+    }
+
+    function parseDateToNumber_(str) {
+     const m = String(str || '').trim().match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+     if (!m) return 0;
+     return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
     }
 
     function renderNewPage() {
@@ -1948,13 +1957,17 @@ const SHEET_CSV_URLS = [
       }
 
       const monthlySongs = cachedBundle.songs
-        .filter(function(s) {
-          const ym = parseYearMonthFromPostedAt(s.d);
-          return ym && ym.y === curY && ym.m === curM;
-        })
-        .sort(function(a, b) {
-          return String(b.d || '').localeCompare(String(a.d || ''));
-        });
+       .filter(function(s) {
+        const ym = parseYearMonthFromPostedAt(s.d);
+        return ym && ym.y === curY && ym.m === curM;
+      })
+      .sort(function(a, b) {
+        // 1. 追加日(added_at) の新しい順
+        const adDiff = parseDateToNumber_(b.ad) - parseDateToNumber_(a.ad);
+             if (adDiff !== 0) return adDiff;
+        // 2. 同じ追加日なら投稿日(posted_at) の新しい順
+        return parseDateToNumber_(b.d) - parseDateToNumber_(a.d);
+      });
 
       const seenSet = getHistoryIdSet();
       const unlockedCount = monthlySongs.filter(function(s) { return seenSet.has(getSongLogKey(s)); }).length;
