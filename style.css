@@ -3716,77 +3716,113 @@
       color: #0f172a;
       border-color: rgba(30, 41, 59, 0.18);
     }
-    /* 割れた鏡の隙間からジャケットを見せるオーバーレイ */
+    /* 割れた鏡の隙間からジャケットを見せるオーバーレイ（亀裂伸長＋白ハイライト版） */
     .mirror-shatter-layer {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 8;
       pointer-events: none;
-      opacity: 0;
-      transform: scale(1);
-      transition: opacity 0.25s ease;
     }
 
-    .live-overlay.is-album-mode.crack-step-1 .mirror-shatter-layer,
-    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer,
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer {
-      opacity: 1;
-    }
-
-    /* 鏡の破片そのもの（1〜2発目はフチ線を隠して、crack-line だけを見せる） */
-    .mirror-shatter-layer .mirror-shard {
+    .mirror-shatter-layer .shard {
+      transition:
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.28s ease,
+        stroke-opacity 0.12s ease,
+        filter 0.2s ease;
       stroke-opacity: 0;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease, stroke-opacity 0.12s ease;
-      transform-origin: 50% 44%;
+      transform-origin: center;
     }
 
-    .mirror-shatter-layer .mirror-center-hole {
-      opacity: 1;
-      stroke-opacity: 0;
-      transition: opacity 0.1s ease, transform 0.22s ease, stroke-opacity 0.12s ease;
-      transform-origin: 50% 44%;
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .shard-outer {
+      stroke-opacity: 0.85;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.9));
     }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .s-tl { transform: translate(-2.4%, -2.8%) rotate(-1.8deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .s-tr { transform: translate(2.8%, -2.2%) rotate(1.7deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .s-ml { transform: translate(-3.4%, 0.6%) rotate(-2.2deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .s-mr { transform: translate(3.4%, 0.6%) rotate(2.1deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .s-bl { transform: translate(-2.2%, 3.2%) rotate(-1.5deg); }
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .s-br { transform: translate(2.6%, 3.0%) rotate(1.8deg); }
 
-    /* ステップ3（「バン！」）：中央の破片が抜けて穴が開き、周りの破片の切断面（白フチ）と影が浮かび上がる */
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-center-hole {
-      opacity: 0;
-      transform: scale(1.38);
-    }
-
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard {
+    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .shard-fly {
       stroke-opacity: 1;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+      opacity: 0;
+      transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 25deg)) scale(var(--sc, 1.35));
     }
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s1 { transform: translate(-2.6%, -2.6%) rotate(-1.8deg); }
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s2 { transform: translate(2.6%, -2.2%) rotate(1.6deg); }
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s3 { transform: translate(-2.8%, 2.0%) rotate(-1.5deg); }
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .mirror-shard.s4 { transform: translate(2.8%, 2.4%) rotate(1.8deg); }
 
-    /* ひび割れ線（ステップ1で一部、ステップ2で全放射状、ステップ3では穴の中を横切らないようスッと消す） */
-    .mirror-shatter-layer .crack-line-1,
-    .mirror-shatter-layer .crack-line-2 {
+    /* 亀裂が実際に走るアニメーション */
+    .mirror-shatter-layer .crack-path {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.94);
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 0 6px var(--crack-glow, #ffffff));
-      opacity: 0;
-      transition: opacity 0.1s ease;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+      stroke-dasharray: var(--len, 100);
+      stroke-dashoffset: var(--len, 100);
+      transition: stroke-dashoffset var(--draw-dur, 0.14s) cubic-bezier(0.22, 1, 0.36, 1) var(--draw-delay, 0s);
     }
 
-    .live-overlay.is-album-mode.crack-step-1 .mirror-shatter-layer .crack-line-1,
-    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-1 {
+    /* ベースのガラス亀裂（控えめな白） */
+    .mirror-shatter-layer .crack-base {
+      stroke: rgba(255, 255, 255, 0.58);
+    }
+
+    /* 一部だけキラッと光る白いハイライト */
+    .mirror-shatter-layer .crack-glint {
+      stroke: rgba(255, 255, 255, 0.98);
+      filter: drop-shadow(0 0 1.6px rgba(255, 255, 255, 0.95));
+      opacity: 0;
+      transition: opacity 0.12s ease var(--draw-delay, 0s);
+    }
+
+    /* STEP 1: 1発目の亀裂が中心からピキッと走る */
+    .live-overlay.is-album-mode.crack-step-1 .step1-line,
+    .live-overlay.is-album-mode.crack-step-2 .step1-line {
+      stroke-dashoffset: 0;
+    }
+    .live-overlay.is-album-mode.crack-step-1 .step1-glint,
+    .live-overlay.is-album-mode.crack-step-2 .step1-glint {
       opacity: 1;
     }
 
-    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .crack-line-2 {
+    /* STEP 2: 既存線の先＆枝分かれが勢いよく伸びる */
+    .live-overlay.is-album-mode.crack-step-2 .step2-line {
+      stroke-dashoffset: 0;
+    }
+    .live-overlay.is-album-mode.crack-step-2 .step2-glint {
       opacity: 1;
     }
 
-    /* 割れた瞬間（crack-step-3）は中央の線を消して「本当に穴が開いた」感を出す */
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .crack-line-1,
-    .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .crack-line-2 {
+    /* STEP 3: 破砕した瞬間に亀裂線を消して破片にバトンタッチ */
+    .live-overlay.is-album-mode.crack-step-3 .crack-layer-group {
       opacity: 0;
+      transition: opacity 0.04s linear;
+    }
+
+    /* 飛び散る極小ガラス片 */
+    .glass-dust-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glass-chip {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(200, 230, 255, 0.45));
+      clip-path: polygon(50% 0%, 100% 60%, 20% 100%);
+      opacity: 0;
+    }
+    .glass-chip.burst {
+      animation: chipFly var(--dur, 0.55s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes chipFly {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(0.7); }
+      70% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr)) scale(1.2); }
     }
 
     /* 割れた瞬間のスクリーンシェイク（中央配置 translate(-50%, -50%) を維持したまま揺らす） */
