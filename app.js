@@ -124,6 +124,7 @@ const SHEET_CSV_URLS = [
           try {
             localStorage.setItem(BUNDLE_CACHE_KEY, JSON.stringify(bundle));
           } catch (e) {}
+          syncSavedSongsWithMaster(bundle);
           initRandom10MemberOptions();
           renderAll();
           updateFilterPreviewCount();
@@ -2630,6 +2631,54 @@ const SHEET_CSV_URLS = [
         return gNorm === 'boys' || gNorm === 'stpr boys' || gNorm.indexOf('stpr boys') !== -1;
       }
       return String(songGroup || '').trim() === String(filterGroup || '').trim();
+    }
+
+    function syncSavedSongsWithMaster(bundle) {
+      if (!bundle || !Array.isArray(bundle.songs) || bundle.songs.length === 0) return;
+
+      const masterMap = {};
+      bundle.songs.forEach(function(s) {
+        const key = getSongLogKey(s);
+        if (key) masterMap[key] = s;
+      });
+
+      const mergeLatest = function(item) {
+        if (!item) return item;
+        const m = masterMap[getSongLogKey(item)];
+        if (!m) return item;
+
+        return Object.assign({}, item, {
+          spotifyUrl: m.sp || item.spotifyUrl || '',
+          appleMusicUrl: m.am || item.appleMusicUrl || '',
+          youtubeMusicUrl: m.ym || item.youtubeMusicUrl || '',
+          amazonMusicUrl: m.az || item.amazonMusicUrl || '',
+          jacketUrl: m.j || item.jacketUrl || '',
+          albumName: m.al || item.albumName || '',
+          mCol: m.mCol || item.mCol || '',
+          isAlbum: m.isAlbum || item.isAlbum || false
+        });
+      };
+
+      // 1. 過去の半券（履歴）を更新
+      if (Array.isArray(historyList) && historyList.length > 0) {
+        historyList = historyList.map(mergeLatest);
+        saveJson(HISTORY_KEY, historyList);
+      }
+
+      // 2. お気に入り（MY #1 FAVORITE）も更新
+      if (topFavorite) {
+        topFavorite = mergeLatest(topFavorite);
+        saveJson(TOP_FAV_KEY, topFavorite);
+      }
+
+      // 3. セトリ内の曲も更新
+      if (Array.isArray(setlists) && setlists.length > 0) {
+        setlists = setlists.map(function(sl) {
+          if (!sl || !Array.isArray(sl.songs)) return sl;
+          return Object.assign({}, sl, { songs: sl.songs.map(mergeLatest) });
+        });
+        saveJson(SETLISTS_KEY, setlists);
+      }
     }
 
     function renderHistoryPage() {
