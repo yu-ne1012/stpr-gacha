@@ -3726,17 +3726,26 @@
       pointer-events: none;
     }
 
+    /* 割れる前〜1発目は破片の模様・継ぎ目跡を完全に消しておく */
     .mirror-shatter-layer .shard {
+      opacity: 0;
       transition:
         transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.28s ease,
+        opacity 0.18s ease,
         stroke-opacity 0.12s ease,
         filter 0.2s ease;
       stroke-opacity: 0;
       transform-origin: center;
     }
 
+    /* 2発目のヒビが入った後（crack-step-2）に初めて破片の模様・跡が入る */
+    .live-overlay.is-album-mode.crack-step-2 .mirror-shatter-layer .shard {
+      opacity: 1;
+    }
+
+    /* 3発目（破砕）：外側の破片がズレて切断面が光る */
     .live-overlay.is-album-mode.crack-step-3 .mirror-shatter-layer .shard-outer {
+      opacity: 1;
       stroke-opacity: 0.85;
       filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.9));
     }
